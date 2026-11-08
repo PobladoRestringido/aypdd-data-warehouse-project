@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="Claude" pages="2">
+  <diagram name="Logico" id="gQ19MpxGW06Tm3Rk3zwF">
+    <mxGraphModel dx="663" dy="495" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="aYoifL8LzDrUye7YYoJc-5" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;rounded=1;fontSize=14;fontStyle=0;strokeWidth=2;resizeParent=0;resizeLast=1;shadow=0;dashed=0;align=center;arcSize=4;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;gradientColor=#97d077;" value="DIM_ASSET" vertex="1">
+          <mxGeometry height="669" width="390" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="aYoifL8LzDrUye7YYoJc-6" parent="aYoifL8LzDrUye7YYoJc-5" style="align=left;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;fontSize=12;verticalAlign=top;rotatable=0;part=1;html=1;whiteSpace=wrap;" value="&lt;div&gt;&lt;u&gt;+asset_key : INTEGER&lt;/u&gt; &lt;b&gt;[PK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;+Asset ID : VARCHAR(64) &lt;b&gt;[UK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;+Ticker : VARCHAR(32)&lt;/div&gt;&lt;div&gt;+Asset Class : VARCHAR(80)&lt;/div&gt;&lt;div&gt;+Sub-asset class (sector, sovereign vs corporate debt, etc.) : VARCHAR(120)&lt;/div&gt;&lt;div&gt;+Currency_listed : CHAR(3)&lt;/div&gt;&lt;div&gt;+Fecha Creación : DATE&lt;/div&gt;&lt;div&gt;+Tipo vehículo (fondo tradicional vs ETF vs ETC, etc.) : VARCHAR(60)&lt;/div&gt;&lt;div&gt;+Método replicación (físico, sintético, sampling) : VARCHAR(40)&lt;/div&gt;&lt;div&gt;+Política distribución : VARCHAR(40)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+Bolsa_domicile : VARCHAR(100)&lt;/div&gt;&lt;div&gt;+Country_domicile : VARCHAR(80)&lt;/div&gt;&lt;div&gt;+Region_domicile : VARCHAR(80)&lt;/div&gt;&lt;div&gt;+Continent_domicile : VARCHAR(40)&lt;/div&gt;&lt;div&gt;+Developed/Emerging_domicile : VARCHAR(20)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+Spain_exposure : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+China_exposure : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+US_exposure : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+Japan_exposure : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+Canada_exposure : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+America_exposure (derived) : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+Asia_exposure (derived) : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+Europe_exposure : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+Developed_exposure (derived) : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+Emerging_exposure (derived) : DECIMAL(7,4)&lt;/div&gt;&lt;div&gt;+is_global : BOOLEAN&lt;/div&gt;&lt;div&gt;+is_commodity : BOOLEAN&lt;/div&gt;" vertex="1">
+          <mxGeometry height="619" width="390" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="aYoifL8LzDrUye7YYoJc-1" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;rounded=1;fontSize=14;fontStyle=0;strokeWidth=2;resizeParent=0;resizeLast=1;shadow=0;dashed=0;align=center;arcSize=4;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;gradientColor=#97d077;" value="DIM_DATE" vertex="1">
+          <mxGeometry height="178" width="290" x="1110" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="aYoifL8LzDrUye7YYoJc-2" parent="aYoifL8LzDrUye7YYoJc-1" style="align=left;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;fontSize=12;verticalAlign=top;rotatable=0;part=1;html=1;whiteSpace=wrap;" value="&lt;div&gt;&lt;u&gt;+date_key : INTEGER&lt;/u&gt; &lt;b&gt;[PK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;+Day :INTEGER&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+Week_day : VARCHAR(10)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+Month : INTEGER&lt;/div&gt;&lt;div&gt;+Quarter : INTEGER&lt;/div&gt;&lt;div&gt;+Year : INTEGER&lt;/div&gt;" vertex="1">
+          <mxGeometry height="128" width="290" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="aYoifL8LzDrUye7YYoJc-18" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;rounded=1;fontSize=14;fontStyle=0;strokeWidth=2;resizeParent=0;resizeLast=1;shadow=0;dashed=0;align=center;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;gradientColor=#ffd966;" value="FACT_ASSET_PERFORMACE" vertex="1">
+          <mxGeometry height="159" width="330" x="560" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="aYoifL8LzDrUye7YYoJc-19" parent="aYoifL8LzDrUye7YYoJc-18" style="align=left;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;fontSize=12;verticalAlign=top;rotatable=0;part=1;html=1;whiteSpace=wrap;" value="&lt;div&gt;&lt;u&gt;+date_key : INTEGER&lt;/u&gt; &lt;b&gt;[PK, FK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+asset_key : INTEGER&lt;/u&gt; &lt;b&gt;[PK, FK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+geography_key : INTEGER&lt;/u&gt; &lt;b&gt;[PK, FK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;+close_price : DECIMAL(24,10)&lt;/div&gt;&lt;div&gt;+trading_volume : DECIMAL(30,8)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="330" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="DGWFG-bfRDfl17edOGcW-6" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;rounded=1;fontSize=14;fontStyle=0;strokeWidth=2;resizeParent=0;resizeLast=1;shadow=0;dashed=0;align=center;arcSize=4;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;gradientColor=#97d077;" value="DIM_GEOGRAPHY_OF_ANALYSIS" vertex="1">
+          <mxGeometry height="159" width="330" x="560" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="DGWFG-bfRDfl17edOGcW-7" parent="DGWFG-bfRDfl17edOGcW-6" style="align=left;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;fontSize=12;verticalAlign=top;rotatable=0;part=1;html=1;whiteSpace=wrap;" value="&lt;div&gt;&lt;u&gt;+geography_key : INTEGER&lt;/u&gt; &lt;b&gt;[PK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;+Country : VARCHAR(80)&lt;/div&gt;&lt;div&gt;+Region : VARCHAR(80)&lt;/div&gt;&lt;div&gt;+Continent : VARCHAR(40)&lt;/div&gt;&lt;div&gt;+Developed/Emerging : VARCHAR(20)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="330" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="_QW3xlm4DVhmy50tPV-U-1" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;rounded=1;fontSize=14;fontStyle=0;strokeWidth=2;resizeParent=0;resizeLast=1;shadow=0;dashed=0;align=center;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;gradientColor=#ffd966;" value="FACT_MACRO_OBSERVATIONS" vertex="1">
+          <mxGeometry height="235" width="330" x="560" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="_QW3xlm4DVhmy50tPV-U-2" parent="_QW3xlm4DVhmy50tPV-U-1" style="align=left;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;fontSize=12;verticalAlign=top;rotatable=0;part=1;html=1;whiteSpace=wrap;" value="&lt;div&gt;&lt;u&gt;+date_key : INTEGER&lt;/u&gt; &lt;b&gt;[PK, FK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+geography_key : INTEGER&lt;/u&gt; &lt;b&gt;[PK, FK]&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+VIX_level : DECIMAL(24,8)&lt;/div&gt;&lt;div&gt;+CPI_level : DECIMAL(24,8)&lt;/div&gt;&lt;div&gt;+policy_rate : DECIMAL(24,8)&lt;/div&gt;&lt;div&gt;+unemployment_level : DECIMAL(24,8)&lt;/div&gt;&lt;div&gt;+GDP : DECIMAL(24,8)&lt;/div&gt;&lt;div&gt;+CAPE : DECIMAL(24,8)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="185" width="330" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="DGWFG-bfRDfl17edOGcW-3" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.12;entryX=0;entryY=0.45;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DGWFG-bfRDfl17edOGcW-10" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0;exitY=0.45;entryX=1;entryY=0.35;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DGWFG-bfRDfl17edOGcW-8" edge="1" parent="1" source="DGWFG-bfRDfl17edOGcW-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_QW3xlm4DVhmy50tPV-U-3" edge="1" parent="1" source="DGWFG-bfRDfl17edOGcW-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="_QW3xlm4DVhmy50tPV-U-1" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_QW3xlm4DVhmy50tPV-U-4" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=1;entryY=0.45;" target="_QW3xlm4DVhmy50tPV-U-1" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aYoifL8LzDrUye7YYoJc-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div style=&quot;color: rgb(0, 0, 0); text-align: start; font-family: &amp;quot;Segoe UI&amp;quot;; line-height: 20px;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Grain:&lt;/b&gt; One row per Asset x Date x Geography of Analysis&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="420" x="520" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="_QW3xlm4DVhmy50tPV-U-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;Grain: &lt;/b&gt;One row per date x geography&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="360" x="540" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="C_M-IGqrTOKWTX92cQtm-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Atributos derivados en consulta:&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+return (derived)&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+volatility&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+max_drawdown&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+(derivado) sharpe_ratio&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+(derivado) sortino_ratio&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+real_return (derived)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="230" width="310" x="1040" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-key-legend" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Modelo lógico&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PK: clave primaria (subrayada)&lt;/div&gt;&lt;div&gt;FK: clave foránea&lt;/div&gt;&lt;div&gt;UK: clave alternativa única&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PK de cada hecho: combinación de sus FK.&lt;/div&gt;&lt;div&gt;Cada hecho referencia una fila de cada dimensión; una dimensión puede tener 0..N hechos.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="320" x="1040" y="790" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Fisico MySQL 8.0" id="3WQI03deTqSHsbOsVGMc">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1100" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="DIM_DATE" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#F3F6FA;strokeColor=#22405C;" value="&lt;b&gt;DIM_DATE&lt;/b&gt;&lt;hr&gt;PK date_key : INT UNSIGNED NN AI&lt;br&gt;day : DATE NN&lt;br&gt;week_day : VARCHAR(10) NN&lt;br&gt;month : TINYINT UNSIGNED NN&lt;br&gt;quarter : TINYINT UNSIGNED NN&lt;br&gt;year : SMALLINT UNSIGNED NN" vertex="1">
+          <mxGeometry height="137" width="400" x="35" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="DIM_ASSET" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#F3F6FA;strokeColor=#22405C;" value="&lt;b&gt;DIM_ASSET&lt;/b&gt;&lt;hr&gt;PK asset_key : INT UNSIGNED NN AI&lt;br&gt;UK asset_id : VARCHAR(64) NN&lt;br&gt;ticker : VARCHAR(32)&lt;br&gt;asset_class : VARCHAR(80)&lt;br&gt;sub_asset_class : VARCHAR(120)&lt;br&gt;currency_listed : CHAR(3)&lt;br&gt;creation_date : DATE&lt;br&gt;vehicle_type : VARCHAR(60)&lt;br&gt;replication_method : VARCHAR(40)&lt;br&gt;distribution_policy : VARCHAR(40)&lt;br&gt;bolsa_domicile : VARCHAR(100)&lt;br&gt;country_domicile : VARCHAR(80)&lt;br&gt;region_domicile : VARCHAR(80)&lt;br&gt;continent_domicile : VARCHAR(40)&lt;br&gt;development_domicile : VARCHAR(20)&lt;br&gt;spain_exposure : DECIMAL(7,4)&lt;br&gt;china_exposure : DECIMAL(7,4)&lt;br&gt;us_exposure : DECIMAL(7,4)&lt;br&gt;japan_exposure : DECIMAL(7,4)&lt;br&gt;canada_exposure : DECIMAL(7,4)&lt;br&gt;america_exposure : DECIMAL(7,4)&lt;br&gt;asia_exposure : DECIMAL(7,4)&lt;br&gt;europe_exposure : DECIMAL(7,4)&lt;br&gt;developed_exposure : DECIMAL(7,4)&lt;br&gt;emerging_exposure : DECIMAL(7,4)&lt;br&gt;is_global : TINYINT(1)&lt;br&gt;is_commodity : TINYINT(1)" vertex="1">
+          <mxGeometry height="494" width="400" x="35" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="DIM_GEOGRAPHY_OF_ANALYSIS" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#F3F6FA;strokeColor=#22405C;" value="&lt;b&gt;DIM_GEOGRAPHY_OF_ANALYSIS&lt;/b&gt;&lt;hr&gt;PK geography_key : INT UNSIGNED NN AI&lt;br&gt;country : VARCHAR(80) NN&lt;br&gt;region : VARCHAR(80)&lt;br&gt;continent : VARCHAR(40)&lt;br&gt;development : VARCHAR(20)" vertex="1">
+          <mxGeometry height="120" width="415" x="570" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="FACT_ASSET_PERFORMACE" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#F3F6FA;strokeColor=#22405C;" value="&lt;b&gt;FACT_ASSET_PERFORMACE&lt;/b&gt;&lt;hr&gt;PK FK date_key : INT UNSIGNED NN&lt;br&gt;PK FK asset_key : INT UNSIGNED NN&lt;br&gt;PK FK geography_key : INT UNSIGNED NN&lt;br&gt;close_price : DECIMAL(24,10)&lt;br&gt;trading_volume : DECIMAL(30,8)" vertex="1">
+          <mxGeometry height="120" width="415" x="570" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="FACT_MACRO_OBSERVATIONS" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#F3F6FA;strokeColor=#22405C;" value="&lt;b&gt;FACT_MACRO_OBSERVATIONS&lt;/b&gt;&lt;hr&gt;PK FK date_key : INT UNSIGNED NN&lt;br&gt;PK FK geography_key : INT UNSIGNED NN&lt;br&gt;VIX_level : DECIMAL(24,8)&lt;br&gt;CPI_level : DECIMAL(24,8)&lt;br&gt;policy_rate : DECIMAL(24,8)&lt;br&gt;unemployment_level : DECIMAL(24,8)&lt;br&gt;GDP : DECIMAL(24,8)&lt;br&gt;CAPE : DECIMAL(24,8)" vertex="1">
+          <mxGeometry height="171" width="415" x="570" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" edge="1" parent="1" source="DIM_DATE" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=ERone;endArrow=ERzeroToMany;" target="FACT_ASSET_PERFORMACE" value="1 : 0..N | date_key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="DIM_ASSET" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=ERone;endArrow=ERzeroToMany;" target="FACT_ASSET_PERFORMACE" value="1 : 0..N | asset_key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="DIM_GEOGRAPHY_OF_ANALYSIS" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=ERone;endArrow=ERzeroToMany;" target="FACT_ASSET_PERFORMACE" value="1 : 0..N | geography_key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" edge="1" parent="1" source="DIM_DATE" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=ERone;endArrow=ERzeroToMany;" target="FACT_MACRO_OBSERVATIONS" value="1 : 0..N | date_key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" edge="1" parent="1" source="DIM_GEOGRAPHY_OF_ANALYSIS" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=ERone;endArrow=ERzeroToMany;" target="FACT_MACRO_OBSERVATIONS" value="1 : 0..N | geography_key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
