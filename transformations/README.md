@@ -13,3 +13,9 @@ Current transformations with brief explanation:
 
 - `add_fear_bins.ktr`: performs binning on VIX time series and labels days as "Low
   Fear", "Medium Fear" and "High Fear".
+
+- `outliers_nulos.ktr`: analyzes a configurable numeric column, calculates its mean,
+  standard deviation and 5th/95th percentiles, and flags null values and outliers.
+  Nulls are replaced with the mean, while values outside the percentile limits are
+  capped at the corresponding limit. The transformation preserves the original
+  column and writes the corrected values to a new CSV file.
