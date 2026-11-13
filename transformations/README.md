@@ -14,8 +14,11 @@ Current transformations with brief explanation:
 - `add_fear_bins.ktr`: performs binning on VIX time series and labels days as "Low
   Fear", "Medium Fear" and "High Fear".
 
-- `outliers_nulos.ktr`: analyzes a configurable numeric column, calculates its mean,
-  standard deviation and 5th/95th percentiles, and flags null values and outliers.
-  Nulls are replaced with the mean, while values outside the percentile limits are
-  capped at the corresponding limit. The transformation preserves the original
-  column and writes the corrected values to a new CSV file.
+- `outliers.ktr`: analyzes a configurable numeric column and detects outliers using
+  the interquartile range (IQR). Values below `Q1 - 1.5 * IQR` or above
+  `Q3 + 1.5 * IQR` are flagged and capped at the corresponding limit. The original
+  values are preserved and the corrected values are written to a new CSV file.
+
+- `nulos.ktr`: analyzes a configurable numeric column, flags its null values and
+  replaces them with the column mean. The original values are preserved and the
+  corrected values are written to a new CSV file.

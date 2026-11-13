@@ -484,108 +484,6 @@
     </hop>
   </order>
   <step>
-    <name>Introducción del archivo csv</name>
-    <type>CsvInput</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <filename>${INPUT_FILE}</filename>
-    <filename_field/>
-    <rownum_field>source_row_number</rownum_field>
-    <include_filename>N</include_filename>
-    <separator>${DELIMITER}</separator>
-    <enclosure>"</enclosure>
-    <header>Y</header>
-    <buffer_size>50000</buffer_size>
-    <lazy_conversion>Y</lazy_conversion>
-    <add_filename_result>N</add_filename_result>
-    <parallel>N</parallel>
-    <newline_possible>N</newline_possible>
-    <format>mixed</format>
-    <encoding>UTF-8</encoding>
-    <fields>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>288</xloc>
-      <yloc>256</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Media y desviacion estandar</name>
-    <type>GroupBy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <all_rows>Y</all_rows>
-    <ignore_aggregate>N</ignore_aggregate>
-    <field_ignore/>
-    <directory>%%java.io.tmpdir%%</directory>
-    <prefix>grp</prefix>
-    <add_linenr>N</add_linenr>
-    <linenr_fieldname/>
-    <give_back_row>N</give_back_row>
-    <group>
-      </group>
-    <fields>
-      <field>
-        <aggregate>mean</aggregate>
-        <subject>valor_analisis</subject>
-        <type>AVERAGE</type>
-        <valuefield/>
-      </field>
-      <field>
-        <aggregate>std</aggregate>
-        <subject>valor_analisis</subject>
-        <type>STD_DEV</type>
-        <valuefield/>
-      </field>
-      <field>
-        <aggregate>p05</aggregate>
-        <subject>valor_analisis</subject>
-        <type>PERCENTILE</type>
-        <valuefield>5</valuefield>
-      </field>
-      <field>
-        <aggregate>p95</aggregate>
-        <subject>valor_analisis</subject>
-        <type>PERCENTILE</type>
-        <valuefield>95</valuefield>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>528</xloc>
-      <yloc>256</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>Calcular z-score y detectar outlier</name>
     <type>ScriptValueMod</type>
     <description/>
@@ -605,20 +503,22 @@
         <jsScript_script>var z_limit =
 	parseFloat(getVariable("Z_LIMIT", "3.0"));
 
-var lower_limit = p05;
-var upper_limit = p95;
+var iqr = p75-p25
+var lower_limit = p25-iqr*1.5;
+var upper_limit = p75+iqr*1.5;
 
 var is_null = (valor_analisis == null);
 var is_outlier = false;
 
 var valor_corregido = valor_analisis;
 
+
 /* Z-score informativo */
 if (!is_null &amp;&amp; mean != null &amp;&amp; std != null &amp;&amp; std != 0) {
     z_score = (valor_analisis - mean) / std;
 }
 
-/* Límites P05 y P95 */
+/* Límites P25 y P75 */
 if (!is_null &amp;&amp; lower_limit != null &amp;&amp; upper_limit != null) {
 
     if (valor_analisis &lt; lower_limit) {
@@ -629,11 +529,6 @@ if (!is_null &amp;&amp; lower_limit != null &amp;&amp; upper_limit != null) {
         is_outlier = true;
         valor_corregido = upper_limit;
     }
-}
-
-/* Imputación de nulos */
-if (is_null &amp;&amp; mean != null) {
-    valor_corregido = mean;
 }</jsScript_script>
       </jsScript>
     </jsScripts>
@@ -649,14 +544,6 @@ if (is_null &amp;&amp; mean != null) {
       <field>
         <name>is_outlier</name>
         <rename>is_outlier</rename>
-        <type>Boolean</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <replace>N</replace>
-      </field>
-      <field>
-        <name>is_null</name>
-        <rename>is_null</rename>
         <type>Boolean</type>
         <length>-1</length>
         <precision>-1</precision>
@@ -698,6 +585,71 @@ if (is_null &amp;&amp; mean != null) {
     <GUI>
       <xloc>768</xloc>
       <yloc>256</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Crear columna</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+var columna_analizada = getVariable("COLUMNA", "Close");
+
+var indice_columna =
+    getInputRowMeta().indexOfValue(columna_analizada);
+
+if (indice_columna &lt; 0) {
+    throw new Error(
+        "No existe la columna indicada: " + columna_analizada
+    );
+}
+
+var valor_analisis = row[indice_columna];
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>columna_analizada</name>
+        <rename>columna_analizada</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>valor_analisis</name>
+        <rename>valor_analisis</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>144</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -804,7 +756,7 @@ if (is_null &amp;&amp; mean != null) {
         <precision>-1</precision>
       </field>
       <field>
-        <name>p05</name>
+        <name>p25</name>
         <type>Number</type>
         <format>####0.0#########;-####0.0#########</format>
         <currency/>
@@ -816,7 +768,7 @@ if (is_null &amp;&amp; mean != null) {
         <precision>-1</precision>
       </field>
       <field>
-        <name>p95</name>
+        <name>p75</name>
         <type>Number</type>
         <format>####0.0#########;-####0.0#########</format>
         <currency/>
@@ -841,18 +793,6 @@ if (is_null &amp;&amp; mean != null) {
       </field>
       <field>
         <name>is_outlier</name>
-        <type>Boolean</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>is_null</name>
         <type>Boolean</type>
         <format/>
         <currency/>
@@ -915,8 +855,8 @@ if (is_null &amp;&amp; mean != null) {
     </GUI>
   </step>
   <step>
-    <name>Crear columna</name>
-    <type>ScriptValueMod</type>
+    <name>Introducción del archivo csv</name>
+    <type>CsvInput</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -925,44 +865,81 @@ if (is_null &amp;&amp; mean != null) {
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <compatible>N</compatible>
-    <optimizationLevel>9</optimizationLevel>
-    <jsScripts>
-      <jsScript>
-        <jsScript_type>0</jsScript_type>
-        <jsScript_name>Script 1</jsScript_name>
-        <jsScript_script>//Script here
-var columna_analizada = getVariable("COLUMNA", "Close");
-
-var indice_columna =
-    getInputRowMeta().indexOfValue(columna_analizada);
-
-if (indice_columna &lt; 0) {
-    throw new Error(
-        "No existe la columna indicada: " + columna_analizada
-    );
-}
-
-var valor_analisis = row[indice_columna];
-</jsScript_script>
-      </jsScript>
-    </jsScripts>
+    <filename>${INPUT_FILE}</filename>
+    <filename_field/>
+    <rownum_field>source_row_number</rownum_field>
+    <include_filename>N</include_filename>
+    <separator>${DELIMITER}</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>Y</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>N</newline_possible>
+    <format>mixed</format>
+    <encoding>UTF-8</encoding>
+    <fields>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>256</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Media y desviacion estandar</name>
+    <type>GroupBy</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <all_rows>Y</all_rows>
+    <ignore_aggregate>N</ignore_aggregate>
+    <field_ignore/>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>grp</prefix>
+    <add_linenr>N</add_linenr>
+    <linenr_fieldname/>
+    <give_back_row>N</give_back_row>
+    <group>
+      </group>
     <fields>
       <field>
-        <name>columna_analizada</name>
-        <rename>columna_analizada</rename>
-        <type>String</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <replace>N</replace>
+        <aggregate>mean</aggregate>
+        <subject>valor_analisis</subject>
+        <type>AVERAGE</type>
+        <valuefield/>
       </field>
       <field>
-        <name>valor_analisis</name>
-        <rename>valor_analisis</rename>
-        <type>Number</type>
-        <length>-1</length>
-        <precision>-1</precision>
-        <replace>N</replace>
+        <aggregate>std</aggregate>
+        <subject>valor_analisis</subject>
+        <type>STD_DEV</type>
+        <valuefield/>
+      </field>
+      <field>
+        <aggregate>p25</aggregate>
+        <subject>valor_analisis</subject>
+        <type>PERCENTILE</type>
+        <valuefield>25</valuefield>
+      </field>
+      <field>
+        <aggregate>p75</aggregate>
+        <subject>valor_analisis</subject>
+        <type>PERCENTILE</type>
+        <valuefield>75</valuefield>
       </field>
     </fields>
     <attributes/>
@@ -974,8 +951,8 @@ var valor_analisis = row[indice_columna];
       </output>
     </remotesteps>
     <GUI>
-      <xloc>416</xloc>
-      <yloc>144</yloc>
+      <xloc>528</xloc>
+      <yloc>256</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
