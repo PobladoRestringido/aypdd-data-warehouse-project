@@ -7,6 +7,11 @@ There's NO need to run these right now. Not until we also learn about Pentaho jo
 
 Current transformations with brief explanation:
 
+- `add_daily_returns.ktr`: This transformation takes a given ``ANALYSIS_COLUMN`` as input, then
+  creates a new column with the porcentual "row-to-row growth" of said ``ANALYSIS_COLUMN``. This
+  "growth" is computed as the difference between the current and previous values of
+  `ANALYSIS_COLUMN`, divided by the previous value.
+
 - `remove_junk_headers.ktr`: removes the first couple junk rows from the `yfinance`
   financial time series Jorge downloaded. Also renames column appropriately, and
   switches the Price_Close and Price_Open columns.
