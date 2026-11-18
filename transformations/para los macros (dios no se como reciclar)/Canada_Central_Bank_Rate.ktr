@@ -429,11 +429,65 @@
     <created_user>-</created_user>
     <created_date>2026/11/18 00:00:00.000</created_date>
     <modified_user>-</modified_user>
+<<<<<<<< HEAD:transformations/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
     <modified_date>2026/11/18 00:00:00.000</modified_date>
     <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
+========
+    <modified_date>2026/11/06 13:08:34.944</modified_date>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads>
+    <notepad>
+      <note>esa cifra y la raiz doceava
+
+solo b1gq y ya me dirán el país</note>
+      <xloc>240</xloc>
+      <yloc>320</yloc>
+      <width>210</width>
+      <heigth>64</heigth>
+      <fontname>Ubuntu Sans</fontname>
+      <fontsize>11</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>0</fontcolorred>
+      <fontcolorgreen>0</fontcolorgreen>
+      <fontcolorblue>0</fontcolorblue>
+      <backgroundcolorred>255</backgroundcolorred>
+      <backgroundcolorgreen>205</backgroundcolorgreen>
+      <backgroundcolorblue>112</backgroundcolorblue>
+      <bordercolorred>100</bordercolorred>
+      <bordercolorgreen>100</bordercolorgreen>
+      <bordercolorblue>100</bordercolorblue>
+      <drawshadow>Y</drawshadow>
+    </notepad>
+    <notepad>
+      <note>Funciona con canada_gpi, canada_gdp, canada_paro, paro_españa, inflacion_españa, inflacion_h_europa,
+japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0, 
+</note>
+      <xloc>240</xloc>
+      <yloc>560</yloc>
+      <width>706</width>
+      <heigth>64</heigth>
+      <fontname>Ubuntu Sans</fontname>
+      <fontsize>11</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>0</fontcolorred>
+      <fontcolorgreen>0</fontcolorgreen>
+      <fontcolorblue>0</fontcolorblue>
+      <backgroundcolorred>255</backgroundcolorred>
+      <backgroundcolorgreen>205</backgroundcolorgreen>
+      <backgroundcolorblue>112</backgroundcolorblue>
+      <bordercolorred>100</bordercolorred>
+      <bordercolorgreen>100</bordercolorgreen>
+      <bordercolorblue>100</bordercolorblue>
+      <drawshadow>Y</drawshadow>
+    </notepad>
+>>>>>>>> 54b985f (nuevas transformaciones. Todas dirigidas a seleccionar columnas y datos relevantes de cada TIPO de estructura):transformations/seleccionar_columnas_canada_gpi.ktr
   </notepads>
   <order>
     <hop>
@@ -463,7 +517,11 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
+<<<<<<<< HEAD:transformations/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
     <filename>/home/jorge/Documentos/GitHub/aypdd-data-warehouse-project/data/original_data/bank-rate/Canada_Central_Bank_Rate.csv</filename>
+========
+    <filename>/home/julio-alfonso/Documentos/GitHub/aypdd-data-warehouse-project/data/original_data/pib-gdp/canada_gdp.csv</filename>
+>>>>>>>> 54b985f (nuevas transformaciones. Todas dirigidas a seleccionar columnas y datos relevantes de cada TIPO de estructura):transformations/seleccionar_columnas_canada_gpi.ktr
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -659,7 +717,11 @@
     </GUI>
   </step>
   <step>
+<<<<<<<< HEAD:transformations/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
     <name>Salida CSV</name>
+========
+    <name>Salida Fichero de Texto</name>
+>>>>>>>> 54b985f (nuevas transformaciones. Todas dirigidas a seleccionar columnas y datos relevantes de cada TIPO de estructura):transformations/seleccionar_columnas_canada_gpi.ktr
     <type>TextFileOutput</type>
     <description/>
     <distribute>Y</distribute>
@@ -683,7 +745,11 @@
     <fileNameField/>
     <create_parent_folder>Y</create_parent_folder>
     <file>
+<<<<<<<< HEAD:transformations/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
       <name>/home/jorge/Documentos/GitHub/aypdd-data-warehouse-project/data/transformed_data/Canada_Central_Bank_Rate_monthly</name>
+========
+      <name>/home/julio-alfonso/Documentos/GitHub/aypdd-data-warehouse-project/data/transformed_data/pib-gdp/canada_gdp_xd.csv</name>
+>>>>>>>> 54b985f (nuevas transformaciones. Todas dirigidas a seleccionar columnas y datos relevantes de cada TIPO de estructura):transformations/seleccionar_columnas_canada_gpi.ktr
       <servlet_output>N</servlet_output>
       <do_not_open_new_file_init>Y</do_not_open_new_file_init>
       <extention>csv</extention>
@@ -804,6 +870,42 @@
     <GUI>
       <xloc>300</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Selecciona/Renombra valores</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>OBS_VALUE</name>
+        <rename>obs_value</rename>
+      </field>
+      <field>
+        <name>TIME_PERIOD</name>
+        <rename>time_period</rename>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>192</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

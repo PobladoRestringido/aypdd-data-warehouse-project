@@ -1,0 +1,2 @@
+Algunos tienen como delimitador ; y no ,
+Intentar generalizar todo lo posible las transformaciones con variables del tipo ${INPUT_FILE}
