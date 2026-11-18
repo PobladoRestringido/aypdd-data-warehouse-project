@@ -489,7 +489,7 @@ solo b1gq y ya me dirán el país</note>
     </partitioning>
     <filename>/home/jorge/Documentos/GitHub/aypdd-data-warehouse-project/data/original_data/pib-gdp/eurostat_nama_10_gdp.csv</filename>
     <filename_field/>
-    <rownum_field>1</rownum_field>
+    <rownum_field/>
     <include_filename>N</include_filename>
     <separator>,</separator>
     <enclosure>"</enclosure>
@@ -504,8 +504,8 @@ solo b1gq y ya me dirán el país</note>
     <fields>
       <field>
         <name>freq</name>
-        <type>Integer</type>
-        <format>#</format>
+        <type>String</type>
+        <format/>
         <currency>€</currency>
         <decimal>,</decimal>
         <group>.</group>
@@ -1123,231 +1123,35 @@ solo b1gq y ya me dirán el país</note>
     </GUI>
   </step>
   <step>
-    <name>Selecciona/Renombra valores</name>
-    <type>SelectValues</type>
+    <name>Filtrar filas</name>
+    <type>FilterRows</type>
     <description/>
-    <distribute>N</distribute>
+    <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <fields>
-      <field>
-        <name>geo\TIME_PERIOD</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1975</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1976</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1977</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1978</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1979</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1980</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1981</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1982</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1983</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1984</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1985</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1986</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1987</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1988</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1989</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1990</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1991</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1992</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1993</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1994</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1995</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1996</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1997</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1998</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1999</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2000</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2001</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2002</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2003</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2004</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2005</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2006</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2007</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2008</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2009</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2010</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2011</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2012</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2013</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2014</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2015</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2016</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2017</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2018</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2019</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2020</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2021</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2022</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2023</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2024</name>
-        <rename/>
-      </field>
-      <field>
-        <name>2025</name>
-        <rename/>
-      </field>
-      <field>
-        <name>1</name>
-        <rename/>
-      </field>
-      <select_unspecified>N</select_unspecified>
-    </fields>
+    <send_true_to>Selecciona/Renombra valores</send_true_to>
+    <send_false_to/>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>na_item</leftvalue>
+        <function>=</function>
+        <rightvalue/>
+        <value>
+          <name>constant</name>
+          <type>String</type>
+          <text>B1GQ</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+          <mask/>
+        </value>
+      </condition>
+    </compare>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -1357,7 +1161,7 @@ solo b1gq y ya me dirán el país</note>
       </output>
     </remotesteps>
     <GUI>
-      <xloc>464</xloc>
+      <xloc>288</xloc>
       <yloc>192</yloc>
       <draw>Y</draw>
     </GUI>
@@ -1405,6 +1209,18 @@ solo b1gq y ya me dirán el país</note>
     </file>
     <fields>
       <field>
+        <name>unit</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
         <name>geo\TIME_PERIOD</name>
         <type>String</type>
         <format/>
@@ -2028,18 +1844,6 @@ solo b1gq y ya me dirán el país</note>
         <length>-1</length>
         <precision>0</precision>
       </field>
-      <field>
-        <name>1</name>
-        <type>Integer</type>
-        <format>####0;-####0</format>
-        <currency/>
-        <decimal>,</decimal>
-        <group>.</group>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>0</precision>
-      </field>
     </fields>
     <attributes/>
     <cluster_schema/>
@@ -2050,41 +1854,184 @@ solo b1gq y ya me dirán el país</note>
       </output>
     </remotesteps>
     <GUI>
-      <xloc>656</xloc>
+      <xloc>640</xloc>
       <yloc>192</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-    <name>Filtrar filas</name>
-    <type>FilterRows</type>
+    <name>Selecciona/Renombra valores</name>
+    <type>SelectValues</type>
     <description/>
-    <distribute>Y</distribute>
+    <distribute>N</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <send_true_to>Selecciona/Renombra valores</send_true_to>
-    <send_false_to/>
-    <compare>
-      <condition>
-        <negated>N</negated>
-        <leftvalue>na_item</leftvalue>
-        <function>=</function>
-        <rightvalue/>
-        <value>
-          <name>constant</name>
-          <type>String</type>
-          <text>B1GQ</text>
-          <length>-1</length>
-          <precision>-1</precision>
-          <isnull>N</isnull>
-          <mask/>
-        </value>
-      </condition>
-    </compare>
+    <fields>
+      <field>
+        <name>unit</name>
+      </field>
+      <field>
+        <name>geo\TIME_PERIOD</name>
+      </field>
+      <field>
+        <name>1975</name>
+      </field>
+      <field>
+        <name>1976</name>
+      </field>
+      <field>
+        <name>1977</name>
+      </field>
+      <field>
+        <name>1978</name>
+      </field>
+      <field>
+        <name>1979</name>
+      </field>
+      <field>
+        <name>1980</name>
+      </field>
+      <field>
+        <name>1981</name>
+      </field>
+      <field>
+        <name>1982</name>
+      </field>
+      <field>
+        <name>1983</name>
+      </field>
+      <field>
+        <name>1984</name>
+      </field>
+      <field>
+        <name>1985</name>
+      </field>
+      <field>
+        <name>1986</name>
+      </field>
+      <field>
+        <name>1987</name>
+      </field>
+      <field>
+        <name>1988</name>
+      </field>
+      <field>
+        <name>1989</name>
+      </field>
+      <field>
+        <name>1990</name>
+      </field>
+      <field>
+        <name>1991</name>
+      </field>
+      <field>
+        <name>1992</name>
+      </field>
+      <field>
+        <name>1993</name>
+      </field>
+      <field>
+        <name>1994</name>
+      </field>
+      <field>
+        <name>1995</name>
+      </field>
+      <field>
+        <name>1996</name>
+      </field>
+      <field>
+        <name>1997</name>
+      </field>
+      <field>
+        <name>1998</name>
+      </field>
+      <field>
+        <name>1999</name>
+      </field>
+      <field>
+        <name>2000</name>
+      </field>
+      <field>
+        <name>2001</name>
+      </field>
+      <field>
+        <name>2002</name>
+      </field>
+      <field>
+        <name>2003</name>
+      </field>
+      <field>
+        <name>2004</name>
+      </field>
+      <field>
+        <name>2005</name>
+      </field>
+      <field>
+        <name>2006</name>
+      </field>
+      <field>
+        <name>2007</name>
+      </field>
+      <field>
+        <name>2008</name>
+      </field>
+      <field>
+        <name>2009</name>
+      </field>
+      <field>
+        <name>2010</name>
+      </field>
+      <field>
+        <name>2011</name>
+      </field>
+      <field>
+        <name>2012</name>
+      </field>
+      <field>
+        <name>2013</name>
+      </field>
+      <field>
+        <name>2014</name>
+      </field>
+      <field>
+        <name>2015</name>
+      </field>
+      <field>
+        <name>2016</name>
+      </field>
+      <field>
+        <name>2017</name>
+      </field>
+      <field>
+        <name>2018</name>
+      </field>
+      <field>
+        <name>2019</name>
+      </field>
+      <field>
+        <name>2020</name>
+      </field>
+      <field>
+        <name>2021</name>
+      </field>
+      <field>
+        <name>2022</name>
+      </field>
+      <field>
+        <name>2023</name>
+      </field>
+      <field>
+        <name>2024</name>
+      </field>
+      <field>
+        <name>2025</name>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
     <attributes/>
     <cluster_schema/>
     <remotesteps>
@@ -2094,7 +2041,7 @@ solo b1gq y ya me dirán el país</note>
       </output>
     </remotesteps>
     <GUI>
-      <xloc>288</xloc>
+      <xloc>464</xloc>
       <yloc>192</yloc>
       <draw>Y</draw>
     </GUI>
