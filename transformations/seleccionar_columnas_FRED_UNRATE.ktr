@@ -430,7 +430,7 @@
     <created_date>2026/11/18 22:03:46.638</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/11/18 22:03:46.638</modified_date>
-    <key_for_session_key/>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -556,7 +556,7 @@
     <fileNameField/>
     <create_parent_folder>Y</create_parent_folder>
     <file>
-      <name>/home/julio-alfonso/Documentos/GitHub/aypdd-data-warehouse-project/data/transformed_data/pib-gdp/canada_gdp_xd.csv</name>
+      <name>/home/julio-alfonso/Documentos/GitHub/aypdd-data-warehouse-project/data/transformed_data/pib-gdp/canada_gdp_xd.csv.csv</name>
       <servlet_output>N</servlet_output>
       <do_not_open_new_file_init>N</do_not_open_new_file_init>
       <extention>csv</extention>
@@ -574,21 +574,9 @@
     </file>
     <fields>
       <field>
-        <name>obs_value</name>
-        <type>BigNumber</type>
-        <format>#.#</format>
-        <currency>€</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>time_period</name>
-        <type>String</type>
-        <format/>
+        <name>date</name>
+        <type>Date</type>
+        <format>yyyy-MM-dd</format>
         <currency/>
         <decimal/>
         <group/>
@@ -596,6 +584,18 @@
         <trim_type>none</trim_type>
         <length>-1</length>
         <precision>-1</precision>
+      </field>
+      <field>
+        <name>unrate</name>
+        <type>BigNumber</type>
+        <format>#.##</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>15</length>
+        <precision>0</precision>
       </field>
     </fields>
     <attributes/>

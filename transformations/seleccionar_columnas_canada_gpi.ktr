@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
-    <name>Canada_Central_Bank_Rate</name>
-    <description>Mensual: TIME_PERIOD AAAA-MM -> AAAA-MM-01</description>
+    <name>seleccionar_columnas_canada_gpi</name>
+    <description/>
     <extended_description/>
     <trans_version/>
     <trans_type>Normal</trans_type>
@@ -417,7 +417,7 @@
     <shared_objects_file/>
     <capture_step_performance>N</capture_step_performance>
     <step_performance_capturing_delay>1000</step_performance_capturing_delay>
-    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <step_performance_capturing_size_limit/>
     <dependencies>
     </dependencies>
     <partitionschemas>
@@ -426,279 +426,271 @@
     </slaveservers>
     <clusterschemas>
     </clusterschemas>
-    <created_user>-</created_user>
-    <created_date>2026/11/18 00:00:00.000</created_date>
-    <modified_user>-</modified_user>
-<<<<<<<< HEAD:transformations/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
-    <modified_date>2026/11/18 00:00:00.000</modified_date>
-    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
-    <is_key_private>N</is_key_private>
-  </info>
-  <notepads>
-========
-    <modified_date>2026/11/06 13:08:34.944</modified_date>
+    <created_user/>
+    <created_date>2026/11/19 09:50:03.362</created_date>
+    <modified_user/>
+    <modified_date>2026/11/19 09:50:03.362</modified_date>
     <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
-    <notepad>
-      <note>esa cifra y la raiz doceava
-
-solo b1gq y ya me dirán el país</note>
-      <xloc>240</xloc>
-      <yloc>320</yloc>
-      <width>210</width>
-      <heigth>64</heigth>
-      <fontname>Ubuntu Sans</fontname>
-      <fontsize>11</fontsize>
-      <fontbold>N</fontbold>
-      <fontitalic>N</fontitalic>
-      <fontcolorred>0</fontcolorred>
-      <fontcolorgreen>0</fontcolorgreen>
-      <fontcolorblue>0</fontcolorblue>
-      <backgroundcolorred>255</backgroundcolorred>
-      <backgroundcolorgreen>205</backgroundcolorgreen>
-      <backgroundcolorblue>112</backgroundcolorblue>
-      <bordercolorred>100</bordercolorred>
-      <bordercolorgreen>100</bordercolorgreen>
-      <bordercolorblue>100</bordercolorblue>
-      <drawshadow>Y</drawshadow>
-    </notepad>
-    <notepad>
-      <note>Funciona con canada_gpi, canada_gdp, canada_paro, paro_españa, inflacion_españa, inflacion_h_europa,
-japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0, 
-</note>
-      <xloc>240</xloc>
-      <yloc>560</yloc>
-      <width>706</width>
-      <heigth>64</heigth>
-      <fontname>Ubuntu Sans</fontname>
-      <fontsize>11</fontsize>
-      <fontbold>N</fontbold>
-      <fontitalic>N</fontitalic>
-      <fontcolorred>0</fontcolorred>
-      <fontcolorgreen>0</fontcolorgreen>
-      <fontcolorblue>0</fontcolorblue>
-      <backgroundcolorred>255</backgroundcolorred>
-      <backgroundcolorgreen>205</backgroundcolorgreen>
-      <backgroundcolorblue>112</backgroundcolorblue>
-      <bordercolorred>100</bordercolorred>
-      <bordercolorgreen>100</bordercolorgreen>
-      <bordercolorblue>100</bordercolorblue>
-      <drawshadow>Y</drawshadow>
-    </notepad>
->>>>>>>> 54b985f (nuevas transformaciones. Todas dirigidas a seleccionar columnas y datos relevantes de cada TIPO de estructura):transformations/seleccionar_columnas_canada_gpi.ktr
   </notepads>
   <order>
     <hop>
-      <from>Leer CSV</from>
-      <to>time_period = AAAA-MM-01</to>
+      <from>CSV file input</from>
+      <to>Selecciona/Renombra valores</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>time_period = AAAA-MM-01</from>
-      <to>Seleccionar columnas</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Seleccionar columnas</from>
-      <to>Salida CSV</to>
+      <from>Selecciona/Renombra valores</from>
+      <to>Salida Fichero de Texto</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>Leer CSV</name>
+    <name>CSV file input</name>
     <type>CsvInput</type>
     <description/>
-    <distribute>Y</distribute>
+    <distribute>N</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
       <schema_name/>
     </partitioning>
-<<<<<<<< HEAD:transformations/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
-    <filename>/home/jorge/Documentos/GitHub/aypdd-data-warehouse-project/data/original_data/bank-rate/Canada_Central_Bank_Rate.csv</filename>
-========
     <filename>/home/julio-alfonso/Documentos/GitHub/aypdd-data-warehouse-project/data/original_data/pib-gdp/canada_gdp.csv</filename>
->>>>>>>> 54b985f (nuevas transformaciones. Todas dirigidas a seleccionar columnas y datos relevantes de cada TIPO de estructura):transformations/seleccionar_columnas_canada_gpi.ktr
     <filename_field/>
-    <rownum_field/>
+    <rownum_field>1</rownum_field>
     <include_filename>N</include_filename>
     <separator>,</separator>
     <enclosure>"</enclosure>
     <header>Y</header>
     <buffer_size>50000</buffer_size>
-    <lazy_conversion>N</lazy_conversion>
+    <lazy_conversion>Y</lazy_conversion>
     <add_filename_result>N</add_filename_result>
     <parallel>N</parallel>
     <newline_possible>N</newline_possible>
     <format>mixed</format>
-    <encoding>UTF-8</encoding>
+    <encoding/>
     <fields>
+      <field>
+        <name>STRUCTURE</name>
+        <type>String</type>
+        <format/>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>8</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>STRUCTURE_ID</name>
+        <type>String</type>
+        <format/>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>36</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>STRUCTURE_NAME</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>ACTION</name>
+        <type>String</type>
+        <format/>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
       <field>
         <name>FREQ</name>
         <type>String</type>
         <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>1</length>
         <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>TERRITORIAL_LEVEL</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>15</length>
+        <precision>0</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>REF_AREA</name>
         <type>String</type>
         <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>4</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>TERRITORIAL_TYPE</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>MEASURE</name>
+        <type>String</type>
+        <format/>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>3</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>ACTIVITY</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>PRICES</name>
+        <type>String</type>
+        <format/>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>UNIT_MEASURE</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-      </field>
-      <field>
-        <name>UNIT_MULT</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-      </field>
-      <field>
-        <name>TIME_FORMAT</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-      </field>
-      <field>
-        <name>COMPILATION</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-      </field>
-      <field>
-        <name>DECIMALS</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-      </field>
-      <field>
-        <name>SOURCE_REF</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-      </field>
-      <field>
-        <name>SUPP_INFO_BREAKS</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-      </field>
-      <field>
-        <name>TITLE</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>15</length>
+        <precision>0</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>TIME_PERIOD</name>
         <type>String</type>
         <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>3</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>OBS_VALUE</name>
-        <type>Number</type>
+        <type>BigNumber</type>
         <format>#.#</format>
-        <currency/>
+        <currency>€</currency>
         <decimal>.</decimal>
         <group>,</group>
-        <length>-1</length>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>COUNTRY</name>
+        <type>String</type>
+        <format/>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>2</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
         <name>OBS_STATUS</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>REF_YEAR_PRICE</name>
         <type>String</type>
         <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>1</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
-        <name>OBS_CONF</name>
+        <name>UNIT_MULT</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>DECIMALS</name>
         <type>String</type>
         <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>10</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
       </field>
       <field>
-        <name>OBS_PRE_BREAK</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <length>-1</length>
-        <precision>-1</precision>
+        <name>CURRENCY</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>15</length>
+        <precision>0</precision>
         <trim_type>none</trim_type>
       </field>
     </fields>
@@ -711,17 +703,13 @@ japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0,
       </output>
     </remotesteps>
     <GUI>
-      <xloc>100</xloc>
-      <yloc>100</yloc>
+      <xloc>535</xloc>
+      <yloc>189</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-<<<<<<<< HEAD:transformations/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
-    <name>Salida CSV</name>
-========
     <name>Salida Fichero de Texto</name>
->>>>>>>> 54b985f (nuevas transformaciones. Todas dirigidas a seleccionar columnas y datos relevantes de cada TIPO de estructura):transformations/seleccionar_columnas_canada_gpi.ktr
     <type>TextFileOutput</type>
     <description/>
     <distribute>Y</distribute>
@@ -737,7 +725,7 @@ japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0,
     <enclosure_fix_disabled>N</enclosure_fix_disabled>
     <header>Y</header>
     <footer>N</footer>
-    <format>UNIX</format>
+    <format>DOS</format>
     <compression>None</compression>
     <encoding>UTF-8</encoding>
     <endedLine/>
@@ -745,13 +733,9 @@ japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0,
     <fileNameField/>
     <create_parent_folder>Y</create_parent_folder>
     <file>
-<<<<<<<< HEAD:transformations/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
-      <name>/home/jorge/Documentos/GitHub/aypdd-data-warehouse-project/data/transformed_data/Canada_Central_Bank_Rate_monthly</name>
-========
       <name>/home/julio-alfonso/Documentos/GitHub/aypdd-data-warehouse-project/data/transformed_data/pib-gdp/canada_gdp_xd.csv</name>
->>>>>>>> 54b985f (nuevas transformaciones. Todas dirigidas a seleccionar columnas y datos relevantes de cada TIPO de estructura):transformations/seleccionar_columnas_canada_gpi.ktr
       <servlet_output>N</servlet_output>
-      <do_not_open_new_file_init>Y</do_not_open_new_file_init>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
       <extention>csv</extention>
       <append>N</append>
       <split>N</split>
@@ -760,26 +744,14 @@ japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0,
       <add_time>N</add_time>
       <SpecifyFormat>N</SpecifyFormat>
       <date_time_format/>
-      <add_to_result_filenames>N</add_to_result_filenames>
+      <add_to_result_filenames>Y</add_to_result_filenames>
       <pad>N</pad>
       <fast_dump>N</fast_dump>
-      <splitevery>0</splitevery>
+      <splitevery/>
     </file>
     <fields>
       <field>
-        <name>obs_value</name>
-        <type>Number</type>
-        <format>0.0000</format>
-        <currency/>
-        <decimal>.</decimal>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>time_period</name>
+        <name>date</name>
         <type>String</type>
         <format/>
         <currency/>
@@ -787,9 +759,21 @@ japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0,
         <group/>
         <nullif/>
         <trim_type>none</trim_type>
-        <length>-1</length>
+        <length>3</length>
         <precision>-1</precision>
       </field>
+      <field>
+        <name>obs_value</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>15</length>
+        <precision>0</precision>
+      </field>
     </fields>
     <attributes/>
     <cluster_schema/>
@@ -800,76 +784,8 @@ japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0,
       </output>
     </remotesteps>
     <GUI>
-      <xloc>688</xloc>
-      <yloc>96</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Seleccionar columnas</name>
-    <type>SelectValues</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <fields>
-      <field>
-        <name>OBS_VALUE</name>
-        <rename>obs_value</rename>
-      </field>
-      <field>
-        <name>time_period</name>
-      </field>
-      <select_unspecified>N</select_unspecified>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>500</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>time_period = AAAA-MM-01</name>
-    <type>Janino</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <formula>
-      <field_name>time_period</field_name>
-      <formula_string>TIME_PERIOD + "-01"</formula_string>
-      <value_type>String</value_type>
-      <value_length>10</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field>TIME_PERIOD</replace_field>
-    </formula>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>300</xloc>
-      <yloc>100</yloc>
+      <xloc>912</xloc>
+      <yloc>192</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -886,12 +802,12 @@ japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0,
     </partitioning>
     <fields>
       <field>
-        <name>OBS_VALUE</name>
-        <rename>obs_value</rename>
+        <name>TIME_PERIOD</name>
+        <rename>date</rename>
       </field>
       <field>
-        <name>TIME_PERIOD</name>
-        <rename>time_period</rename>
+        <name>OBS_VALUE</name>
+        <rename>obs_value</rename>
       </field>
       <select_unspecified>N</select_unspecified>
     </fields>
@@ -904,7 +820,7 @@ japan_cpi, Canada_Central_Bank_Rate, nama_10_gdp$defaultview_linear_2_0,
       </output>
     </remotesteps>
     <GUI>
-      <xloc>320</xloc>
+      <xloc>720</xloc>
       <yloc>192</yloc>
       <draw>Y</draw>
     </GUI>

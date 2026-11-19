@@ -430,7 +430,7 @@
     <created_date>2026/11/18 22:11:14.891</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/11/18 22:11:14.891</modified_date>
-    <key_for_session_key/>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -564,21 +564,9 @@
     </file>
     <fields>
       <field>
-        <name>obs_value</name>
-        <type>BigNumber</type>
-        <format>#.#</format>
-        <currency>€</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>time_period</name>
-        <type>String</type>
-        <format/>
+        <name>date</name>
+        <type>Date</type>
+        <format>yyyy-MM-dd</format>
         <currency/>
         <decimal/>
         <group/>
@@ -586,6 +574,18 @@
         <trim_type>none</trim_type>
         <length>-1</length>
         <precision>-1</precision>
+      </field>
+      <field>
+        <name>rate</name>
+        <type>BigNumber</type>
+        <format>#.####</format>
+        <currency>€</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>15</length>
+        <precision>0</precision>
       </field>
     </fields>
     <attributes/>

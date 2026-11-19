@@ -557,7 +557,7 @@
     <fileNameField/>
     <create_parent_folder>Y</create_parent_folder>
     <file>
-      <name>/home/julio-alfonso/Documentos/GitHub/aypdd-data-warehouse-project/data/transformed_data/pib-gdp/canada_gdp_xd.csv</name>
+      <name>/home/julio-alfonso/Documentos/GitHub/aypdd-data-warehouse-project/data/transformed_data/pib-gdp/canada_gdp_xd</name>
       <servlet_output>N</servlet_output>
       <do_not_open_new_file_init>N</do_not_open_new_file_init>
       <extention>csv</extention>
@@ -575,19 +575,7 @@
     </file>
     <fields>
       <field>
-        <name>obs_value</name>
-        <type>BigNumber</type>
-        <format>#.#</format>
-        <currency>€</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>time_period</name>
+        <name>grupos</name>
         <type>String</type>
         <format/>
         <currency/>
@@ -595,8 +583,32 @@
         <group/>
         <nullif/>
         <trim_type>none</trim_type>
-        <length>-1</length>
+        <length>85</length>
         <precision>-1</precision>
+      </field>
+      <field>
+        <name>date</name>
+        <type>Integer</type>
+        <format>#</format>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>15</length>
+        <precision>0</precision>
+      </field>
+      <field>
+        <name>total</name>
+        <type>BigNumber</type>
+        <format>#,###.#</format>
+        <currency>€</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <length>7</length>
+        <precision>1</precision>
       </field>
     </fields>
     <attributes/>
@@ -631,7 +643,7 @@
       </field>
       <field>
         <name>Periodo</name>
-        <rename>periodo</rename>
+        <rename>date</rename>
       </field>
       <field>
         <name>Total</name>
