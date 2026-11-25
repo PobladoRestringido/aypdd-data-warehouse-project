@@ -5,8 +5,8 @@ import yfinance as yf
 DATA_DIR = Path("data")
 DATA_DIR.mkdir(exist_ok=True)
 # Download all available historical data
-vt = yf.Ticker("VT")
-df = vt.history(period="max", auto_adjust=False)
+#vt = yf.Ticker("VT")
+df = yf.download("VT", period="max", auto_adjust=True)
 # Save to CSV
 output_file = DATA_DIR / "VT.csv"
 df.to_csv(output_file)
