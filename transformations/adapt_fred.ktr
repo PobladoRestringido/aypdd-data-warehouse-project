@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>adapt_fred</name>
+    <description>FRED (Date,valor). Las fechas ya son AAAA-MM-DD. Descarta valores vacios (p.ej. UNRATE 2025-10, no publicado) y anyade source_code = USA. Salida comun de todos los adaptadores: date (AAAA-MM-DD, primer dia del periodo), source_code (codigo de pais de la fuente), value.</description>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <trans_status>0</trans_status>
+    <directory>/</directory>
+    <parameters><parameter><name>INPUT_FILE</name><default_value></default_value><description>CSV de entrada</description></parameter><parameter><name>OUTPUT_FILE</name><default_value></default_value><description>CSV de salida</description></parameter></parameters>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/11/26 22:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/11/26 22:00:00.000</modified_date>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads></notepads>
+  <order><hop><from>leer_csv_fred</from><to>anyadir_pais</to><enabled>Y</enabled></hop><hop><from>anyadir_pais</from><to>descartar_vacios_y_pre_1990</to><enabled>Y</enabled></hop><hop><from>descartar_vacios_y_pre_1990</from><to>escribir_csv</to><enabled>Y</enabled></hop></order>
+  <step>
+    <name>leer_csv_fred</name>
+    <type>CsvInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <filename>${INPUT_FILE}</filename><filename_field/><rownum_field/><include_filename>N</include_filename>
+    <separator>,</separator><enclosure>"</enclosure><header>Y</header><buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion><add_filename_result>N</add_filename_result><parallel>N</parallel>
+    <newline_possible>N</newline_possible><format>mixed</format><encoding>UTF-8</encoding>
+    <fields><field><name>date</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>value</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>64</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>anyadir_pais</name>
+    <type>Constant</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <fields><field><name>source_code</name><type>String</type><format/><currency/><decimal/><group/><nullif>USA</nullif><length>-1</length><precision>-1</precision><set_empty_string>N</set_empty_string></field></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>256</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>descartar_vacios_y_pre_1990</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <send_true_to>escribir_csv</send_true_to><send_false_to></send_false_to>
+    <compare><condition><negated>N</negated><operator>-</operator><conditions><condition><negated>N</negated><operator>-</operator><leftvalue>value</leftvalue><function>IS NOT NULL</function><rightvalue/></condition><condition><negated>N</negated><operator>AND</operator><leftvalue>value</leftvalue><function>&lt;&gt;</function><rightvalue/><value><name>constant</name><type>String</type><text>.</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition><condition><negated>N</negated><operator>AND</operator><leftvalue>date</leftvalue><function>&gt;=</function><rightvalue/><value><name>constant</name><type>String</type><text>1990-01-01</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition></conditions></condition></compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>448</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>escribir_csv</name>
+    <type>TextFileOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <separator>,</separator><enclosure>"</enclosure><enclosure_forced>N</enclosure_forced><enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header><footer>N</footer><format>UNIX</format><compression>None</compression><encoding>UTF-8</encoding>
+    <endedLine/><fileNameInField>N</fileNameInField><fileNameField/><create_parent_folder>Y</create_parent_folder>
+    <file><name>${OUTPUT_FILE}</name><servlet_output>N</servlet_output><do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extention/><append>N</append><split>N</split><haspartno>N</haspartno><add_date>N</add_date><add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat><date_time_format/><add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad><fast_dump>N</fast_dump><splitevery/></file>
+    <fields><field><name>date</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><nullif/><trim_type>both</trim_type><length>-1</length><precision>-1</precision></field><field><name>source_code</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><nullif/><trim_type>both</trim_type><length>-1</length><precision>-1</precision></field><field><name>value</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><nullif/><trim_type>both</trim_type><length>-1</length><precision>-1</precision></field></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>640</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step_error_handling></step_error_handling>
+  <slave-step-copy-partition-distribution></slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>macro_02_tipos_validacion</name>
+    <description>Convierte tipos (Date, Number) y valida: nulos, longitud del geo_code y rango de cordura del indicador. Cada tipo de fallo va a su fichero de rechazo.</description>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <trans_status>0</trans_status>
+    <directory>/</directory>
+    <parameters><parameter><name>INPUT_FILE</name><default_value></default_value><description>CSV de entrada</description></parameter><parameter><name>OUTPUT_FILE</name><default_value></default_value><description>CSV de salida</description></parameter><parameter><name>VALUE_MIN</name><default_value></default_value><description>Valor minimo admisible</description></parameter><parameter><name>VALUE_MAX</name><default_value></default_value><description>Valor maximo admisible</description></parameter><parameter><name>REJECT_FORMAT_FILE</name><default_value></default_value><description>Filas que fallan la conversion</description></parameter><parameter><name>REJECT_VALUES_FILE</name><default_value></default_value><description>Filas que incumplen reglas</description></parameter><parameter><name>REJECT_RANGE_FILE</name><default_value></default_value><description>Filas fuera de rango</description></parameter></parameters>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/11/26 22:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/11/26 22:00:00.000</modified_date>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads></notepads>
+  <order><hop><from>leer_csv</from><to>convertir_tipos</to><enabled>Y</enabled></hop><hop><from>convertir_tipos</from><to>validar_reglas</to><enabled>Y</enabled></hop><hop><from>validar_reglas</from><to>comprobar_rango</to><enabled>Y</enabled></hop><hop><from>comprobar_rango</from><to>dentro_de_rango</to><enabled>Y</enabled></hop><hop><from>dentro_de_rango</from><to>escribir_csv</to><enabled>Y</enabled></hop><hop><from>dentro_de_rango</from><to>rechazo_rango</to><enabled>Y</enabled></hop><hop><from>convertir_tipos</from><to>rechazo_formato</to><enabled>Y</enabled></hop><hop><from>validar_reglas</from><to>rechazo_valores</to><enabled>Y</enabled></hop></order>
+  <step>
+    <name>leer_csv</name>
+    <type>CsvInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <filename>${INPUT_FILE}</filename><filename_field/><rownum_field/><include_filename>N</include_filename>
+    <separator>,</separator><enclosure>"</enclosure><header>Y</header><buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion><add_filename_result>N</add_filename_result><parallel>N</parallel>
+    <newline_possible>N</newline_possible><format>mixed</format><encoding>UTF-8</encoding>
+    <fields><field><name>date</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>geo_code</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>indicator</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field><field><name>value</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>64</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>convertir_tipos</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <fields><field><name>date</name><rename>date</rename><length>-2</length><precision>-2</precision></field><field><name>geo_code</name><rename>geo_code</rename><length>-2</length><precision>-2</precision></field><field><name>indicator</name><rename>indicator</rename><length>-2</length><precision>-2</precision></field><field><name>value</name><rename>value</rename><length>-2</length><precision>-2</precision></field><select_unspecified>N</select_unspecified><meta><name>date</name><rename>date</rename><type>Date</type><length>-2</length><precision>-2</precision><conversion_mask>yyyy-MM-dd</conversion_mask><date_format_lenient>false</date_format_lenient><date_format_locale/><date_format_timezone/><lenient_string_to_number>false</lenient_string_to_number><encoding/><decimal_symbol/><grouping_symbol/><currency_symbol/><storage_type/></meta>
+<meta><name>value</name><rename>value</rename><type>Number</type><length>-2</length><precision>-2</precision><conversion_mask>#.###############</conversion_mask><date_format_lenient>false</date_format_lenient><date_format_locale/><date_format_timezone/><lenient_string_to_number>false</lenient_string_to_number><encoding/><decimal_symbol>.</decimal_symbol><grouping_symbol/><currency_symbol/><storage_type/></meta></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>256</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>validar_reglas</name>
+    <type>Validator</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <validate_all>Y</validate_all><concat_errors>Y</concat_errors><concat_separator>|</concat_separator>
+    <validator_field><name>date</name><validation_name>fecha_obligatoria</validation_name><max_length></max_length><min_length></min_length>
+<null_allowed>N</null_allowed><only_null_allowed>N</only_null_allowed><only_numeric_allowed>N</only_numeric_allowed>
+<data_type>Date</data_type><data_type_verified>Y</data_type_verified><conversion_mask/><decimal_symbol/><grouping_symbol/>
+<max_value/><min_value/><start_string/><end_string/><start_string_not_allowed/><end_string_not_allowed/>
+<regular_expression/><regular_expression_not_allowed/><error_code/><error_description/><is_sourcing_values>N</is_sourcing_values><sourcing_step/><sourcing_field/><allowed_value/></validator_field><validator_field><name>geo_code</name><validation_name>geo_code_2_3_letras</validation_name><max_length>3</max_length><min_length>2</min_length>
+<null_allowed>N</null_allowed><only_null_allowed>N</only_null_allowed><only_numeric_allowed>N</only_numeric_allowed>
+<data_type>String</data_type><data_type_verified>Y</data_type_verified><conversion_mask/><decimal_symbol/><grouping_symbol/>
+<max_value/><min_value/><start_string/><end_string/><start_string_not_allowed/><end_string_not_allowed/>
+<regular_expression/><regular_expression_not_allowed/><error_code/><error_description/><is_sourcing_values>N</is_sourcing_values><sourcing_step/><sourcing_field/><allowed_value/></validator_field><validator_field><name>indicator</name><validation_name>indicador_obligatorio</validation_name><max_length></max_length><min_length></min_length>
+<null_allowed>N</null_allowed><only_null_allowed>N</only_null_allowed><only_numeric_allowed>N</only_numeric_allowed>
+<data_type>String</data_type><data_type_verified>Y</data_type_verified><conversion_mask/><decimal_symbol/><grouping_symbol/>
+<max_value/><min_value/><start_string/><end_string/><start_string_not_allowed/><end_string_not_allowed/>
+<regular_expression/><regular_expression_not_allowed/><error_code/><error_description/><is_sourcing_values>N</is_sourcing_values><sourcing_step/><sourcing_field/><allowed_value/></validator_field><validator_field><name>value</name><validation_name>valor_numerico</validation_name><max_length></max_length><min_length></min_length>
+<null_allowed>N</null_allowed><only_null_allowed>N</only_null_allowed><only_numeric_allowed>N</only_numeric_allowed>
+<data_type>Number</data_type><data_type_verified>Y</data_type_verified><conversion_mask/><decimal_symbol/><grouping_symbol/>
+<max_value/><min_value/><start_string/><end_string/><start_string_not_allowed/><end_string_not_allowed/>
+<regular_expression/><regular_expression_not_allowed/><error_code/><error_description/><is_sourcing_values>N</is_sourcing_values><sourcing_step/><sourcing_field/><allowed_value/></validator_field>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>448</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>comprobar_rango</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <compatible>N</compatible><optimizationLevel>9</optimizationLevel>
+    <jsScripts><jsScript><jsScript_type>0</jsScript_type><jsScript_name>Script 1</jsScript_name><jsScript_script>// Rango de cordura por indicador (parametros VALUE_MIN / VALUE_MAX del job)
+var vmin = parseFloat(getVariable("VALUE_MIN", "-1e300"));
+var vmax = parseFloat(getVariable("VALUE_MAX", "1e300"));
+var in_range = (value &gt;= vmin &amp;&amp; value &lt;= vmax) ? "Y" : "N";</jsScript_script></jsScript></jsScripts>
+    <fields><field><name>in_range</name><rename>in_range</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>640</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>dentro_de_rango</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <send_true_to>escribir_csv</send_true_to><send_false_to>rechazo_rango</send_false_to>
+    <compare><condition><negated>N</negated><operator>-</operator><leftvalue>in_range</leftvalue><function>=</function><rightvalue/><value><name>constant</name><type>String</type><text>Y</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value></condition></compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>832</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>escribir_csv</name>
+    <type>TextFileOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <separator>,</separator><enclosure>"</enclosure><enclosure_forced>N</enclosure_forced><enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header><footer>N</footer><format>UNIX</format><compression>None</compression><encoding>UTF-8</encoding>
+    <endedLine/><fileNameInField>N</fileNameInField><fileNameField/><create_parent_folder>Y</create_parent_folder>
+    <file><name>${OUTPUT_FILE}</name><servlet_output>N</servlet_output><do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extention/><append>N</append><split>N</split><haspartno>N</haspartno><add_date>N</add_date><add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat><date_time_format/><add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad><fast_dump>N</fast_dump><splitevery/></file>
+    <fields><field><name>date</name><type>Date</type><format>yyyy-MM-dd</format><currency/><decimal>.</decimal><group/><nullif/><trim_type>both</trim_type><length>-1</length><precision>-1</precision></field><field><name>geo_code</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><nullif/><trim_type>both</trim_type><length>-1</length><precision>-1</precision></field><field><name>indicator</name><type>String</type><format></format><currency/><decimal>.</decimal><group/><nullif/><trim_type>both</trim_type><length>-1</length><precision>-1</precision></field><field><name>value</name><type>Number</type><format>0.###############</format><currency/><decimal>.</decimal><group/><nullif/><trim_type>both</trim_type><length>-1</length><precision>-1</precision></field></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>1024</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>rechazo_formato</name>
+    <type>TextFileOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <separator>,</separator><enclosure>"</enclosure><enclosure_forced>N</enclosure_forced><enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header><footer>N</footer><format>UNIX</format><compression>None</compression><encoding>UTF-8</encoding>
+    <endedLine/><fileNameInField>N</fileNameInField><fileNameField/><create_parent_folder>Y</create_parent_folder>
+    <file><name>${REJECT_FORMAT_FILE}</name><servlet_output>N</servlet_output><do_not_open_new_file_init>Y</do_not_open_new_file_init>
+      <extention/><append>N</append><split>N</split><haspartno>N</haspartno><add_date>N</add_date><add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat><date_time_format/><add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad><fast_dump>N</fast_dump><splitevery/></file>
+    <fields></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>256</xloc><yloc>320</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>rechazo_valores</name>
+    <type>TextFileOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <separator>,</separator><enclosure>"</enclosure><enclosure_forced>N</enclosure_forced><enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header><footer>N</footer><format>UNIX</format><compression>None</compression><encoding>UTF-8</encoding>
+    <endedLine/><fileNameInField>N</fileNameInField><fileNameField/><create_parent_folder>Y</create_parent_folder>
+    <file><name>${REJECT_VALUES_FILE}</name><servlet_output>N</servlet_output><do_not_open_new_file_init>Y</do_not_open_new_file_init>
+      <extention/><append>N</append><split>N</split><haspartno>N</haspartno><add_date>N</add_date><add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat><date_time_format/><add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad><fast_dump>N</fast_dump><splitevery/></file>
+    <fields></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>448</xloc><yloc>320</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>rechazo_rango</name>
+    <type>TextFileOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <separator>,</separator><enclosure>"</enclosure><enclosure_forced>N</enclosure_forced><enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header><footer>N</footer><format>UNIX</format><compression>None</compression><encoding>UTF-8</encoding>
+    <endedLine/><fileNameInField>N</fileNameInField><fileNameField/><create_parent_folder>Y</create_parent_folder>
+    <file><name>${REJECT_RANGE_FILE}</name><servlet_output>N</servlet_output><do_not_open_new_file_init>Y</do_not_open_new_file_init>
+      <extention/><append>N</append><split>N</split><haspartno>N</haspartno><add_date>N</add_date><add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat><date_time_format/><add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad><fast_dump>N</fast_dump><splitevery/></file>
+    <fields></fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>832</xloc><yloc>320</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step_error_handling><error><source_step>convertir_tipos</source_step><target_step>rechazo_formato</target_step><is_enabled>Y</is_enabled>
+      <nr_valuename>nr_errors</nr_valuename><descriptions_valuename>error_description</descriptions_valuename>
+      <fields_valuename>error_field</fields_valuename><codes_valuename>error_code</codes_valuename>
+      <max_errors/><max_pct_errors/><min_pct_rows/></error><error><source_step>validar_reglas</source_step><target_step>rechazo_valores</target_step><is_enabled>Y</is_enabled>
+      <nr_valuename>nr_errors</nr_valuename><descriptions_valuename>error_description</descriptions_valuename>
+      <fields_valuename>error_field</fields_valuename><codes_valuename>error_code</codes_valuename>
+      <max_errors/><max_pct_errors/><min_pct_rows/></error></step_error_handling>
+  <slave-step-copy-partition-distribution></slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>
