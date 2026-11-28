@@ -63,13 +63,14 @@ DROP TABLE IF EXISTS `dim_date`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dim_date` (
-  `date_key` int unsigned NOT NULL AUTO_INCREMENT,
-  `day` int NOT NULL,
+  `date_key` int unsigned NOT NULL,
+  `day` date NOT NULL,
   `week_day` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
   `month` tinyint unsigned NOT NULL,
   `quarter` tinyint unsigned NOT NULL,
   `year` smallint unsigned NOT NULL,
-  PRIMARY KEY (`date_key`)
+  PRIMARY KEY (`date_key`),
+  UNIQUE KEY `uq_day` (`day`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -82,11 +83,13 @@ DROP TABLE IF EXISTS `dim_geography_of_analysis`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dim_geography_of_analysis` (
   `geography_key` int unsigned NOT NULL AUTO_INCREMENT,
+  `geo_code` char(3) COLLATE utf8mb4_unicode_ci NOT NULL,
   `country` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
   `region` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `continent` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `development` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  PRIMARY KEY (`geography_key`)
+  PRIMARY KEY (`geography_key`),
+  UNIQUE KEY `uq_geo_code` (`geo_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -127,7 +130,6 @@ CREATE TABLE `fact_macro_observations` (
   `policy_rate` decimal(24,8) DEFAULT NULL,
   `unemployment_level` decimal(24,8) DEFAULT NULL,
   `GDP` decimal(24,8) DEFAULT NULL,
-  `CAPE` decimal(24,8) DEFAULT NULL,
   PRIMARY KEY (`date_key`,`geography_key`),
   KEY `idx_5_geography_key` (`geography_key`),
   CONSTRAINT `fk_4` FOREIGN KEY (`date_key`) REFERENCES `dim_date` (`date_key`) ON DELETE RESTRICT ON UPDATE RESTRICT,
@@ -140,7 +142,6 @@ CREATE TABLE `fact_macro_observations` (
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
 /*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 

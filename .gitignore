@@ -219,3 +219,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 testing.ipynb
+
+tripletas_macro.py
+validar_tripletas_macro.py
