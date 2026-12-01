@@ -27,7 +27,58 @@ outside crisis windows.
   3. **Heatmap** — CPI by country and month, with a crisis rug along the top.
 - Prints a median/mean inflation table for crisis vs. calm months to the console.
 
+**How's "crisis" defined?**
+We define a crisis as:
+- A VIX level > 25.
+- Any country's GDP contracting
+simultaneously
+
 **Run it**
 
 ```bash
 python visualization/crisis_inflation.py
+```
+
+Crisis–Inflation Analysis Redesign
+The original analysis defined crisis periods as:
+
+VIX above a threshold, OR
+any economy experiencing negative GDP growth.
+This mixed global and local signals and made interpretation difficult.
+
+The analysis was redesigned using two independent crisis definitions:
+
+Local crisis
+A country is considered to be in crisis when its own GDP growth is negative:
+
+GDP < 0
+
+This allows country-specific comparisons between recession and non-recession periods.
+
+Global crisis
+A global crisis is defined as:
+
+VIX >= 30
+
+This captures periods of elevated worldwide financial stress.
+
+New visualizations
+The previous VIX-versus-inflation scatter plot was replaced by:
+
+Global crisis timeline
+
+VIX evolution over time.
+Highlighted periods where VIX >= 30.
+Local crisis inflation comparison
+
+Boxplots comparing inflation during GDP contractions versus normal periods.
+Global crisis inflation comparison
+
+Boxplots comparing inflation during high-VIX periods versus normal periods.
+Main findings
+Across the analyzed countries:
+
+Median inflation during local crises was lower than during non-crisis periods.
+Median inflation during global crises was lower than during non-crisis periods.
+Correlation between VIX and inflation was weakly negative (-0.10).
+These results suggest that crisis periods are not generally associated with unusually high inflation in the analyzed dataset.
