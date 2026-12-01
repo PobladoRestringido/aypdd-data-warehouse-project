@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>asset_06_boxplot_arguments</name>
+    <description>Genera una fila de argumentos para que el job ejecute diagrama_caja.py sobre todos los activos.</description>
+    <extended_description/><trans_version/><trans_type>Normal</trans_type><trans_status>0</trans_status><directory>/</directory>
+    <parameters>
+      <parameter><name>SCRIPT_PATH</name><default_value></default_value><description>Ruta de diagrama_caja.py</description></parameter>
+      <parameter><name>INPUT_DIR</name><default_value></default_value><description>Carpeta de CSV yfinance limpios</description></parameter>
+      <parameter><name>OUTPUT_DIR</name><default_value></default_value><description>Carpeta para PNG</description></parameter>
+      <parameter><name>ASSET_FILE</name><default_value></default_value><description>CSV de DIM_ASSET para procesar solo activos catalogados</description></parameter>
+      <parameter><name>PYTHON_EXECUTABLE</name><default_value>python</default_value><description>Comando o ruta absoluta del interprete Python</description></parameter>
+    </parameters>
+    <size_rowset>10000</size_rowset><sleep_time_empty>50</sleep_time_empty><sleep_time_full>50</sleep_time_full><unique_connections>N</unique_connections><feedback_shown>Y</feedback_shown><feedback_size>50000</feedback_size><using_thread_priorities>Y</using_thread_priorities><capture_step_performance>N</capture_step_performance><step_performance_capturing_delay>1000</step_performance_capturing_delay><step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <created_user>-</created_user><created_date>2026/12/01 12:00:00.000</created_date><modified_user>-</modified_user><modified_date>2026/12/01 12:00:00.000</modified_date><is_key_private>N</is_key_private>
+  </info>
+  <notepads></notepads><order><hop><from>generar_fila</from><to>crear_argumentos</to><enabled>Y</enabled></hop><hop><from>crear_argumentos</from><to>seleccionar_argumentos</to><enabled>Y</enabled></hop><hop><from>seleccionar_argumentos</from><to>copiar_argumentos_al_job</to><enabled>Y</enabled></hop></order>
+  <step>
+    <name>generar_fila</name><type>RowGenerator</type><description/><distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+    <fields><field><name>seed</name><type>String</type><format/><currency/><decimal/><group/><nullif>1</nullif><length>-1</length><precision>-1</precision><set_empty_string>N</set_empty_string></field></fields>
+    <limit>1</limit><never_ending>N</never_ending><interval_in_ms/><row_time_field/><last_time_field/>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>128</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>crear_argumentos</name><type>ScriptValueMod</type><description>Lee los parametros de forma explicita para no dejar ${VARIABLES} literales en la linea de comandos.</description><distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+    <compatible>N</compatible><optimizationLevel>9</optimizationLevel>
+    <jsScripts><jsScript><jsScript_type>0</jsScript_type><jsScript_name>Script 1</jsScript_name><jsScript_script>function local_path(value) {
+  var text = String(value);
+  if (text.indexOf("file:///") == 0) {
+    text = text.substring(8);
+  } else if (text.indexOf("file:/") == 0) {
+    text = text.substring(6);
+  }
+  try {
+    text = decodeURIComponent(text);
+  } catch (error) {
+    // Keep the original value if it was not URI encoded.
+  }
+  return text.replace(/\//g, "\\");
+}
+
+var arg_cmd_d = "/D";
+var arg_cmd_c = "/C";
+var arg_python = getVariable("PYTHON_EXECUTABLE", "python");
+var arg_script = local_path(getVariable("SCRIPT_PATH", ""));
+var arg_input_dir = local_path(getVariable("INPUT_DIR", ""));
+var arg_column = "Daily_Return_%";
+var arg_output_dir_flag = "--output-dir";
+var arg_output_dir = local_path(getVariable("OUTPUT_DIR", ""));
+var arg_pattern_flag = "--pattern";
+var arg_pattern = "*_data.csv";
+var arg_assets_file_flag = "--assets-file";
+var arg_assets_file = local_path(getVariable("ASSET_FILE", ""));
+var arg_no_show = "--no-show";</jsScript_script></jsScript></jsScripts>
+    <fields><field><name>arg_cmd_d</name><rename>arg_cmd_d</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_cmd_c</name><rename>arg_cmd_c</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_python</name><rename>arg_python</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_script</name><rename>arg_script</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_input_dir</name><rename>arg_input_dir</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_column</name><rename>arg_column</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_output_dir_flag</name><rename>arg_output_dir_flag</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_output_dir</name><rename>arg_output_dir</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_pattern_flag</name><rename>arg_pattern_flag</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_pattern</name><rename>arg_pattern</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_assets_file_flag</name><rename>arg_assets_file_flag</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_assets_file</name><rename>arg_assets_file</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_no_show</name><rename>arg_no_show</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field></fields>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>352</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>seleccionar_argumentos</name><type>SelectValues</type><description>El orden de estos campos es el orden de los argumentos que recibe Python.</description><distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+    <fields><field><name>arg_cmd_d</name><rename>arg_cmd_d</rename><length>-2</length><precision>-2</precision></field><field><name>arg_cmd_c</name><rename>arg_cmd_c</rename><length>-2</length><precision>-2</precision></field><field><name>arg_python</name><rename>arg_python</rename><length>-2</length><precision>-2</precision></field><field><name>arg_script</name><rename>arg_script</rename><length>-2</length><precision>-2</precision></field><field><name>arg_input_dir</name><rename>arg_input_dir</rename><length>-2</length><precision>-2</precision></field><field><name>arg_column</name><rename>arg_column</rename><length>-2</length><precision>-2</precision></field><field><name>arg_output_dir_flag</name><rename>arg_output_dir_flag</rename><length>-2</length><precision>-2</precision></field><field><name>arg_output_dir</name><rename>arg_output_dir</rename><length>-2</length><precision>-2</precision></field><field><name>arg_pattern_flag</name><rename>arg_pattern_flag</rename><length>-2</length><precision>-2</precision></field><field><name>arg_pattern</name><rename>arg_pattern</rename><length>-2</length><precision>-2</precision></field><field><name>arg_assets_file_flag</name><rename>arg_assets_file_flag</rename><length>-2</length><precision>-2</precision></field><field><name>arg_assets_file</name><rename>arg_assets_file</rename><length>-2</length><precision>-2</precision></field><field><name>arg_no_show</name><rename>arg_no_show</rename><length>-2</length><precision>-2</precision></field><select_unspecified>N</select_unspecified></fields>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>592</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>copiar_argumentos_al_job</name><type>RowsToResult</type><description/><distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning><attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>832</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step_error_handling></step_error_handling><slave-step-copy-partition-distribution></slave-step-copy-partition-distribution><slave_transformation>N</slave_transformation><attributes/>
+</transformation>

@@ -2,13 +2,18 @@
 <transformation>
   <info>
     <name>list_yfinance_files</name>
-    <description>Lists every yfinance CSV and sends one row per file (filename, output_file) to the job result, so the job can run remove_junk_headers once per file.</description>
+    <description>Lists the catalogued yfinance CSV files, excluding mierdecilla files, and sends one row per file to the job result.</description>
     <extended_description/>
     <trans_version/>
     <trans_type>Normal</trans_type>
     <trans_status>0</trans_status>
     <directory>/</directory>
     <parameters>
+      <parameter>
+        <name>DATA_DIR</name>
+        <default_value></default_value>
+        <description>Absolute or job-relative path to the repository data directory</description>
+      </parameter>
     </parameters>
     <log>
       <trans-log-table>
@@ -498,9 +503,9 @@
     <dynamic_include_subfolders>N</dynamic_include_subfolders>
     <limit>0</limit>
     <file>
-      <name>${Internal.Entry.Current.Directory}/../data/original_data/yfinance_data</name>
+      <name>${DATA_DIR}/original_data/yfinance_data</name>
       <filemask>.*\.csv</filemask>
-      <exclude_filemask/>
+      <exclude_filemask>.*mierdecilla.*</exclude_filemask>
       <file_required>N</file_required>
       <include_subfolders>N</include_subfolders>
     </file>

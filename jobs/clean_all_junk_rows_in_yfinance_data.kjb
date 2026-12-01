@@ -316,7 +316,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformations/list_yfinance_files.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/list_yfinance_files.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -339,7 +339,12 @@
       <run_configuration>Pentaho local</run_configuration>
       <suppress_result_data>N</suppress_result_data>
       <parameters>
-        <pass_all_parameters>Y</pass_all_parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name/>
+          <value>${Internal.Entry.Current.Directory}/../data</value>
+        </parameter>
       </parameters>
       <parallel>N</parallel>
       <draw>Y</draw>
@@ -355,7 +360,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformations/remove_junk_headers.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/remove_junk_headers.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>Y</params_from_previous>
@@ -404,7 +409,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformations/list_yfinance_files.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/list_yfinance_files.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
@@ -427,7 +432,12 @@
       <run_configuration>Pentaho local</run_configuration>
       <suppress_result_data>N</suppress_result_data>
       <parameters>
-        <pass_all_parameters>Y</pass_all_parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name/>
+          <value>${Internal.Entry.Current.Directory}/../data</value>
+        </parameter>
       </parameters>
       <parallel>N</parallel>
       <draw>Y</draw>
@@ -443,7 +453,7 @@
       <attributes/>
       <specification_method>filename</specification_method>
       <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformations/add_daily_returns.ktr</filename>
+      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/add_daily_returns.ktr</filename>
       <transname/>
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>Y</params_from_previous>
@@ -493,6 +503,55 @@
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
+      <xloc>1328</xloc>
+      <yloc>144</yloc>
+      <attributes_kjc/>
+    </entry>
+    <entry>
+      <name>add_fear_bins</name>
+      <description>Adds the Fear_Label column to the cleaned VIX data</description>
+      <type>TRANS</type>
+      <attributes/>
+      <specification_method>filename</specification_method>
+      <trans_object_id/>
+      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/add_fear_bins.ktr</filename>
+      <transname/>
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name/>
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>INPUT_FILE</name>
+          <stream_name/>
+          <value>${Internal.Entry.Current.Directory}/../data/cleaned_data/yfinance_data/VIX_data.csv</value>
+        </parameter>
+        <parameter>
+          <name>OUTPUT_FILE</name>
+          <stream_name/>
+          <value>${Internal.Entry.Current.Directory}/../data/transformed_data/VIX_with_fear_bins</value>
+        </parameter>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
       <xloc>1136</xloc>
       <yloc>144</yloc>
       <attributes_kjc/>
@@ -537,6 +596,15 @@
     </hop>
     <hop>
       <from>add_daily_returns</from>
+      <to>add_fear_bins</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>add_fear_bins</from>
       <to>Success</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>

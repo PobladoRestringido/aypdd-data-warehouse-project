@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>asset_01_list_series</name>
+    <description>Lee DIM_ASSET y prepara una fila de parametros por activo. economic_geo_code es la geografia economica principal provisional.</description>
+    <extended_description/><trans_version/><trans_type>Normal</trans_type><trans_status>0</trans_status><directory>/</directory>
+    <parameters><parameter><name>DATA_DIR</name><default_value></default_value><description>Carpeta data/ del repositorio</description></parameter></parameters>
+    <size_rowset>10000</size_rowset><sleep_time_empty>50</sleep_time_empty><sleep_time_full>50</sleep_time_full><unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown><feedback_size>50000</feedback_size><using_thread_priorities>Y</using_thread_priorities>
+    <capture_step_performance>N</capture_step_performance><step_performance_capturing_delay>1000</step_performance_capturing_delay><step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <created_user>-</created_user><created_date>2026/12/01 12:00:00.000</created_date><modified_user>-</modified_user><modified_date>2026/12/01 12:00:00.000</modified_date><is_key_private>N</is_key_private>
+  </info>
+  <notepads></notepads>
+  <order><hop><from>leer_dim_asset</from><to>construir_rutas</to><enabled>Y</enabled></hop><hop><from>construir_rutas</from><to>copiar_filas_al_job</to><enabled>Y</enabled></hop></order>
+  <step>
+    <name>leer_dim_asset</name><type>CsvInput</type><description/><distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+    <filename>${DATA_DIR}/original_data/dimensions/dim_asset.csv</filename><filename_field/><rownum_field/><include_filename>N</include_filename>
+    <separator>,</separator><enclosure>"</enclosure><header>Y</header><buffer_size>50000</buffer_size><lazy_conversion>N</lazy_conversion><add_filename_result>N</add_filename_result><parallel>N</parallel><newline_possible>N</newline_possible><format>mixed</format><encoding>UTF-8</encoding>
+    <fields>
+      <field><name>asset_id</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>ticker</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>asset_class</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>sub_asset_class</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>currency_listed</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>vehicle_type</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>economic_geo_code</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>is_global</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+      <field><name>is_commodity</name><type>String</type><format/><currency/><decimal>.</decimal><group/><length>-1</length><precision>-1</precision><trim_type>both</trim_type></field>
+    </fields>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>96</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>construir_rutas</name><type>ScriptValueMod</type><description>Construye todas las rutas desde DATA_DIR y asset_id; evita depender de nombres descubiertos en el directorio.</description><distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+    <compatible>N</compatible><optimizationLevel>9</optimizationLevel>
+    <jsScripts><jsScript><jsScript_type>0</jsScript_type><jsScript_name>Script 1</jsScript_name><jsScript_script>var data_dir = getVariable("DATA_DIR", "");
+var input_file = data_dir + "/cleaned_data/yfinance_data/" + asset_id + "_data.csv";
+var fact_output_file = data_dir + "/transformed_data/assets/fact/" + asset_id + "_fact.csv";
+var outlier_input_file = data_dir + "/transformed_data/assets/outlier_input/" + asset_id + "_returns.csv";
+var outlier_clean_file = data_dir + "/transformed_data/assets/returns_clean/" + asset_id + "_returns_clean.csv";
+var outlier_report_file = data_dir + "/transformed_data/assets/informes/" + asset_id + "_outliers.csv";</jsScript_script></jsScript></jsScripts>
+    <fields>
+      <field><name>input_file</name><rename>input_file</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field>
+      <field><name>fact_output_file</name><rename>fact_output_file</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field>
+      <field><name>outlier_input_file</name><rename>outlier_input_file</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field>
+      <field><name>outlier_clean_file</name><rename>outlier_clean_file</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field>
+      <field><name>outlier_report_file</name><rename>outlier_report_file</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field>
+    </fields>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>352</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step>
+    <name>copiar_filas_al_job</name><type>RowsToResult</type><description/><distribute>Y</distribute><custom_distribution/><copies>1</copies><partitioning><method>none</method><schema_name/></partitioning>
+    <attributes/><cluster_schema/><remotesteps><input></input><output></output></remotesteps><GUI><xloc>608</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+  </step>
+  <step_error_handling></step_error_handling><slave-step-copy-partition-distribution></slave-step-copy-partition-distribution><slave_transformation>N</slave_transformation><attributes/>
+</transformation>

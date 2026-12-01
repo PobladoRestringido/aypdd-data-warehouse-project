@@ -1,7 +1,10 @@
-"""Create an IQR box plot for a numeric column in a CSV file.
+"""Create IQR box plots for a numeric column in one CSV file or a directory.
 
-Example:
+Examples:
     python diagrama_caja.py data/file.csv Close
+    python diagrama_caja.py data/cleaned_data/yfinance_data Daily_Return_% \
+        --assets-file data/original_data/dimensions/dim_asset.csv \
+        --output-dir data/transformed_data/assets/boxplots --no-show
 """
 
 from __future__ import annotations
@@ -21,13 +24,38 @@ def parse_arguments() -> argparse.Namespace:
             "the Pentaho transformation: Q1 - 1.5*IQR and Q3 + 1.5*IQR."
         )
     )
-    parser.add_argument("csv_file", type=Path, help="Path to the input CSV file.")
+    parser.add_argument(
+        "csv_path",
+        type=Path,
+        help="Path to one input CSV file or to a directory containing CSV files.",
+    )
     parser.add_argument("column", help="Name of the numeric column to plot.")
     parser.add_argument(
         "-o",
         "--output",
         type=Path,
-        help="Output PNG path. By default it is saved next to the CSV file.",
+        help="Output PNG path. It can only be used when csv_path is one file.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help=(
+            "Directory for generated PNG files. By default each image is saved "
+            "next to its source CSV."
+        ),
+    )
+    parser.add_argument(
+        "--pattern",
+        default="*.csv",
+        help="File pattern used when csv_path is a directory (default: *.csv).",
+    )
+    parser.add_argument(
+        "--assets-file",
+        type=Path,
+        help=(
+            "Optional DIM_ASSET CSV. In directory mode, process exactly the files "
+            "named <asset_id>_data.csv from its asset_id column."
+        ),
     )
     parser.add_argument(
         "--delimiter",
@@ -87,9 +115,12 @@ def find_column(dataframe: pd.DataFrame, requested_name: str) -> str:
     )
 
 
-def default_output_path(csv_file: Path, column: str) -> Path:
+def default_output_path(
+    csv_file: Path, column: str, output_directory: Path | None = None
+) -> Path:
     safe_column = re.sub(r"[^A-Za-z0-9_-]+", "_", column).strip("_") or "column"
-    return csv_file.with_name(f"{csv_file.stem}_{safe_column}_boxplot.png")
+    filename = f"{csv_file.stem}_{safe_column}_boxplot.png"
+    return (output_directory / filename) if output_directory else csv_file.with_name(filename)
 
 
 def create_box_plot(
@@ -136,7 +167,7 @@ def create_box_plot(
     axis.set_yticks([1], [column])
     axis.set_xlabel(column)
     axis.set_title(
-        f"Box plot of '{column}' — {csv_file.name}\n"
+        f"Box plot of '{column}' - {csv_file.name}\n"
         f"Q1={q1:.6g} | Median={median:.6g} | Q3={q3:.6g} | "
         f"IQR={iqr:.6g} | Outliers={len(outliers)}"
     )
@@ -166,38 +197,90 @@ def create_box_plot(
     plt.close(figure)
 
 
+def input_files(
+    csv_path: Path, pattern: str, assets_file: Path | None = None
+) -> list[Path]:
+    """Resolve one CSV path or all matching files in a directory."""
+    if csv_path.is_file():
+        if assets_file:
+            raise ValueError("--assets-file can only be used when csv_path is a directory.")
+        return [csv_path]
+    if csv_path.is_dir():
+        if assets_file:
+            if not assets_file.is_file():
+                raise FileNotFoundError(f"DIM_ASSET CSV not found: {assets_file}")
+            assets = pd.read_csv(assets_file, encoding="utf-8-sig")
+            if "asset_id" not in assets.columns:
+                raise KeyError(
+                    f"Column 'asset_id' was not found in DIM_ASSET: {assets_file}"
+                )
+            files = [
+                csv_path / f"{asset_id}_data.csv"
+                for asset_id in assets["asset_id"].dropna().astype(str)
+            ]
+            missing = [path for path in files if not path.is_file()]
+            if missing:
+                names = ", ".join(path.name for path in missing)
+                raise FileNotFoundError(f"Missing asset CSV files: {names}")
+        else:
+            files = sorted(path for path in csv_path.glob(pattern) if path.is_file())
+        if not files:
+            raise FileNotFoundError(
+                f"No files matching '{pattern}' were found in: {csv_path}"
+            )
+        return files
+    raise FileNotFoundError(f"CSV file or directory not found: {csv_path}")
+
+
+def process_file(csv_file: Path, arguments: argparse.Namespace) -> None:
+    dataframe = read_csv(
+        csv_file,
+        arguments.delimiter,
+        arguments.decimal,
+        arguments.encoding,
+    )
+    column = find_column(dataframe, arguments.column)
+    numeric_values = pd.to_numeric(dataframe[column], errors="coerce")
+    invalid_or_null = int(numeric_values.isna().sum())
+    numeric_values = numeric_values.dropna()
+
+    if numeric_values.empty:
+        raise ValueError(f"Column '{column}' does not contain numeric values.")
+
+    if invalid_or_null:
+        print(
+            f"Warning ({csv_file.name}): {invalid_or_null} null or non-numeric "
+            "values were ignored."
+        )
+
+    output_file = arguments.output or default_output_path(
+        csv_file, column, arguments.output_dir
+    )
+    create_box_plot(
+        numeric_values,
+        column,
+        csv_file,
+        output_file,
+        show_plot=not arguments.no_show,
+    )
+
+
 def main() -> int:
     arguments = parse_arguments()
 
     try:
-        dataframe = read_csv(
-            arguments.csv_file,
-            arguments.delimiter,
-            arguments.decimal,
-            arguments.encoding,
+        files = input_files(
+            arguments.csv_path, arguments.pattern, arguments.assets_file
         )
-        column = find_column(dataframe, arguments.column)
-        numeric_values = pd.to_numeric(dataframe[column], errors="coerce")
-        invalid_or_null = int(numeric_values.isna().sum())
-        numeric_values = numeric_values.dropna()
-
-        if numeric_values.empty:
-            raise ValueError(f"Column '{column}' does not contain numeric values.")
-
-        if invalid_or_null:
-            print(
-                f"Warning: {invalid_or_null} null or non-numeric values were ignored.",
-                file=sys.stderr,
+        if arguments.output and len(files) != 1:
+            raise ValueError(
+                "--output can only be used with one CSV file; use --output-dir "
+                "for a directory."
             )
 
-        output_file = arguments.output or default_output_path(arguments.csv_file, column)
-        create_box_plot(
-            numeric_values,
-            column,
-            arguments.csv_file,
-            output_file,
-            show_plot=not arguments.no_show,
-        )
+        for csv_file in files:
+            print(f"Processing: {csv_file}")
+            process_file(csv_file, arguments)
     except (FileNotFoundError, KeyError, OSError, ValueError, RuntimeError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
