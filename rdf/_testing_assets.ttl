@@ -1,0 +1,7 @@
+@prefix ex: <http://example.org/aypdd/> .
+@prefix schema: <https://schema.org/> .
+
+ex:SPY a schema:FinancialProduct ;
+    schema:currency "USD" ;
+    schema:tickerSymbol "SPY" .
+
