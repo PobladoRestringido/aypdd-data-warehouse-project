@@ -168,11 +168,8 @@ def main(entrada: str, salida: str) -> None:
 
     # SPARQL count — g.subjects() devuelve un generador, no una lista
     # SPARQL count — g.query() devuelve SPARQLResult, que soporta indexado pero no next()
-    n_obs = int(
-        g.query(f"SELECT (COUNT(?o) AS ?n) WHERE {{ ?o a <{SCHEMA.Observation}> }}")[0][
-            0
-        ]
-    )
+    # g.subjects() es un generador; sum() lo consume sin necesitar len() ni SPARQL
+    n_obs = sum(1 for _ in g.subjects(RDF.type, SCHEMA.Observation))
 
     print(f"Filas CSV tras limpieza: {len(df)}")
     print(f"Observaciones esperadas (x2 medidas): {len(df) * 2}")
