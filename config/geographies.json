@@ -1,0 +1,65 @@
+[
+  {
+    "geo_code": "USA",
+    "country": "United States",
+    "region": "Northern America",
+    "continent": "America",
+    "development": "Developed"
+  },
+  {
+    "geo_code": "CAN",
+    "country": "Canada",
+    "region": "Northern America",
+    "continent": "America",
+    "development": "Developed"
+  },
+  {
+    "geo_code": "CHN",
+    "country": "China",
+    "region": "Eastern Asia",
+    "continent": "Asia",
+    "development": "Emerging"
+  },
+  {
+    "geo_code": "JPN",
+    "country": "Japan",
+    "region": "Eastern Asia",
+    "continent": "Asia",
+    "development": "Developed"
+  },
+  {
+    "geo_code": "ESP",
+    "country": "Spain",
+    "region": "Southern Europe",
+    "continent": "Europe",
+    "development": "Developed"
+  },
+  {
+    "geo_code": "EA",
+    "country": "N/A",
+    "region": "Euro Area",
+    "continent": "Europe",
+    "development": "Developed"
+  },
+  {
+    "geo_code": "GLOBAL",
+    "country": "N/A",
+    "region": "Global",
+    "continent": "Global",
+    "development": "Mixed"
+  },
+  {
+    "geo_code": "EUROPE",
+    "country": "N/A",
+    "region": "Europe",
+    "continent": "Europe",
+    "development": "Developed"
+  },
+  {
+    "geo_code": "EMERGING_GLOBAL",
+    "country": "N/A",
+    "region": "Global",
+    "continent": "Global",
+    "development": "Emerging"
+  }
+]

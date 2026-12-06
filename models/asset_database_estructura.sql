@@ -83,8 +83,8 @@ DROP TABLE IF EXISTS `dim_geography_of_analysis`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dim_geography_of_analysis` (
   `geography_key` int unsigned NOT NULL AUTO_INCREMENT,
-  `geo_code` char(3) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `country` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `geo_code` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `region` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `continent` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `development` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,

@@ -2,31 +2,237 @@
 <job>
   <name>job_serie_asset</name>
   <description>Procesa un activo: crea filas de hechos, prepara Daily_Return_% y reutiliza macro_04_marcar_outliers para marcar z-score/IQR sin eliminar observaciones.</description>
-  <extended_description/><job_version/><job_status>0</job_status><directory>/</directory><created_user>-</created_user><created_date>2026/12/01 12:00:00.000</created_date><modified_user>-</modified_user><modified_date>2026/12/01 12:00:00.000</modified_date>
+  <extended_description />
+  <job_version />
+  <job_status>0</job_status>
+  <directory>/</directory>
+  <created_user>-</created_user>
+  <created_date>2026/12/01 12:00:00.000</created_date>
+  <modified_user>-</modified_user>
+  <modified_date>2026/12/01 12:00:00.000</modified_date>
   <parameters>
-    <parameter><name>ASSET_ID</name><default_value></default_value><description>Clave natural del activo</description></parameter>
-    <parameter><name>GEO_CODE</name><default_value></default_value><description>Geografia economica principal provisional</description></parameter>
-    <parameter><name>INPUT_FILE</name><default_value></default_value><description>CSV limpio</description></parameter>
-    <parameter><name>FACT_OUTPUT_FILE</name><default_value></default_value><description>CSV de hechos por activo</description></parameter>
-    <parameter><name>OUTLIER_INPUT_FILE</name><default_value></default_value><description>Retornos en formato macro_04</description></parameter>
-    <parameter><name>OUTLIER_CLEAN_FILE</name><default_value></default_value><description>Todos los retornos conservados</description></parameter>
-    <parameter><name>OUTLIER_REPORT_FILE</name><default_value></default_value><description>Solo retornos marcados como outlier</description></parameter>
-  </parameters><slaveservers></slaveservers><pass_batchid>N</pass_batchid><shared_objects_file/>
+    <parameter>
+      <name>ASSET_ID</name>
+      <default_value />
+      <description>Clave natural del activo</description>
+    </parameter>
+    <parameter>
+      <name>GEO_CODE</name>
+      <default_value />
+      <description>Geografia economica principal provisional</description>
+    </parameter>
+    <parameter>
+      <name>INPUT_FILE</name>
+      <default_value />
+      <description>CSV limpio</description>
+    </parameter>
+    <parameter>
+      <name>FACT_OUTPUT_FILE</name>
+      <default_value />
+      <description>CSV de hechos por activo</description>
+    </parameter>
+    <parameter>
+      <name>OUTLIER_INPUT_FILE</name>
+      <default_value />
+      <description>Retornos en formato macro_04</description>
+    </parameter>
+    <parameter>
+      <name>OUTLIER_CLEAN_FILE</name>
+      <default_value />
+      <description>Todos los retornos conservados</description>
+    </parameter>
+    <parameter>
+      <name>OUTLIER_REPORT_FILE</name>
+      <default_value />
+      <description>Solo retornos marcados como outlier</description>
+    </parameter>
+  </parameters>
+  <slaveservers />
+  <pass_batchid>N</pass_batchid>
+  <shared_objects_file />
   <entries>
-    <entry><name>Start</name><description/><type>SPECIAL</type><attributes/><start>Y</start><dummy>N</dummy><repeat>N</repeat><schedulerType>0</schedulerType><intervalSeconds>0</intervalSeconds><intervalMinutes>60</intervalMinutes><hour>12</hour><minutes>0</minutes><weekDay>1</weekDay><DayOfMonth>1</DayOfMonth><parallel>N</parallel><draw>Y</draw><nr>0</nr><xloc>64</xloc><yloc>144</yloc><attributes_kjc/></entry>
-    <entry><name>preparar_fact_y_retornos</name><description/><type>TRANS</type><attributes/><specification_method>filename</specification_method><trans_object_id/><filename>${Internal.Entry.Current.Directory}/../transformations/asset_02_prepare_fact_and_returns.ktr</filename><transname/><arg_from_previous>N</arg_from_previous><params_from_previous>N</params_from_previous><exec_per_row>N</exec_per_row><clear_rows>N</clear_rows><clear_files>N</clear_files><set_logfile>N</set_logfile><logfile/><logext/><add_date>N</add_date><add_time>N</add_time><loglevel>Basic</loglevel><cluster>N</cluster><slave_server_name/><set_append_logfile>N</set_append_logfile><wait_until_finished>Y</wait_until_finished><follow_abort_remote>N</follow_abort_remote><create_parent_folder>N</create_parent_folder><logging_remote_work>N</logging_remote_work><run_configuration>Pentaho local</run_configuration><suppress_result_data>N</suppress_result_data>
-      <parameters><pass_all_parameters>N</pass_all_parameters><parameter><name>INPUT_FILE</name><stream_name></stream_name><value>${INPUT_FILE}</value></parameter><parameter><name>FACT_OUTPUT_FILE</name><stream_name></stream_name><value>${FACT_OUTPUT_FILE}</value></parameter><parameter><name>OUTLIER_INPUT_FILE</name><stream_name></stream_name><value>${OUTLIER_INPUT_FILE}</value></parameter><parameter><name>ASSET_ID</name><stream_name></stream_name><value>${ASSET_ID}</value></parameter><parameter><name>GEO_CODE</name><stream_name></stream_name><value>${GEO_CODE}</value></parameter></parameters>
-      <parallel>N</parallel><draw>Y</draw><nr>0</nr><xloc>288</xloc><yloc>144</yloc><attributes_kjc/>
+    <entry>
+      <name>Start</name>
+      <description />
+      <type>SPECIAL</type>
+      <attributes />
+      <start>Y</start>
+      <dummy>N</dummy>
+      <repeat>N</repeat>
+      <schedulerType>0</schedulerType>
+      <intervalSeconds>0</intervalSeconds>
+      <intervalMinutes>60</intervalMinutes>
+      <hour>12</hour>
+      <minutes>0</minutes>
+      <weekDay>1</weekDay>
+      <DayOfMonth>1</DayOfMonth>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>64</xloc>
+      <yloc>144</yloc>
+      <attributes_kjc />
     </entry>
-    <entry><name>marcar_outliers_daily_return</name><description>Reutiliza el mismo criterio que las macros: abs(z) mayor que 3 o fuera de Q1 +/- 1.5 IQR.</description><type>TRANS</type><attributes/><specification_method>filename</specification_method><trans_object_id/><filename>${Internal.Entry.Current.Directory}/../transformations/macro_04_marcar_outliers.ktr</filename><transname/><arg_from_previous>N</arg_from_previous><params_from_previous>N</params_from_previous><exec_per_row>N</exec_per_row><clear_rows>N</clear_rows><clear_files>N</clear_files><set_logfile>N</set_logfile><logfile/><logext/><add_date>N</add_date><add_time>N</add_time><loglevel>Basic</loglevel><cluster>N</cluster><slave_server_name/><set_append_logfile>N</set_append_logfile><wait_until_finished>Y</wait_until_finished><follow_abort_remote>N</follow_abort_remote><create_parent_folder>N</create_parent_folder><logging_remote_work>N</logging_remote_work><run_configuration>Pentaho local</run_configuration><suppress_result_data>N</suppress_result_data>
-      <parameters><pass_all_parameters>N</pass_all_parameters><parameter><name>INPUT_FILE</name><stream_name></stream_name><value>${OUTLIER_INPUT_FILE}</value></parameter><parameter><name>OUTPUT_FILE</name><stream_name></stream_name><value>${OUTLIER_CLEAN_FILE}</value></parameter><parameter><name>OUTLIER_REPORT_FILE</name><stream_name></stream_name><value>${OUTLIER_REPORT_FILE}</value></parameter></parameters>
-      <parallel>N</parallel><draw>Y</draw><nr>0</nr><xloc>576</xloc><yloc>144</yloc><attributes_kjc/>
+    <entry>
+      <name>preparar_fact_y_retornos</name>
+      <description />
+      <type>TRANS</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/asset_02_prepare_fact_and_returns.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>INPUT_FILE</name>
+          <stream_name />
+          <value>${INPUT_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>FACT_OUTPUT_FILE</name>
+          <stream_name />
+          <value>${FACT_OUTPUT_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>OUTLIER_INPUT_FILE</name>
+          <stream_name />
+          <value>${OUTLIER_INPUT_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>ASSET_ID</name>
+          <stream_name />
+          <value>${ASSET_ID}</value>
+        </parameter>
+        <parameter>
+          <name>GEO_CODE</name>
+          <stream_name />
+          <value>${GEO_CODE}</value>
+        </parameter>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>288</xloc>
+      <yloc>144</yloc>
+      <attributes_kjc />
     </entry>
-    <entry><name>Success</name><description/><type>SUCCESS</type><attributes/><parallel>N</parallel><draw>Y</draw><nr>0</nr><xloc>832</xloc><yloc>144</yloc><attributes_kjc/></entry>
+    <entry>
+      <name>marcar_outliers_daily_return</name>
+      <description>Reutiliza el mismo criterio que las macros: abs(z) mayor que 3 o fuera de Q1 +/- 1.5 IQR.</description>
+      <type>TRANS</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/macro_04_marcar_outliers.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>INPUT_FILE</name>
+          <stream_name />
+          <value>${OUTLIER_INPUT_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>OUTPUT_FILE</name>
+          <stream_name />
+          <value>${OUTLIER_CLEAN_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>OUTLIER_REPORT_FILE</name>
+          <stream_name />
+          <value>${OUTLIER_REPORT_FILE}</value>
+        </parameter>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>576</xloc>
+      <yloc>144</yloc>
+      <attributes_kjc />
+    </entry>
+    <entry>
+      <name>Success</name>
+      <description />
+      <type>SUCCESS</type>
+      <attributes />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>832</xloc>
+      <yloc>144</yloc>
+      <attributes_kjc />
+    </entry>
   </entries>
   <hops>
-    <hop><from>Start</from><to>preparar_fact_y_retornos</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
-    <hop><from>preparar_fact_y_retornos</from><to>marcar_outliers_daily_return</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
-    <hop><from>marcar_outliers_daily_return</from><to>Success</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
-  </hops><notepads></notepads><attributes/>
+    <hop>
+      <from>Start</from>
+      <to>preparar_fact_y_retornos</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>preparar_fact_y_retornos</from>
+      <to>marcar_outliers_daily_return</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>marcar_outliers_daily_return</from>
+      <to>Success</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+  <notepads />
+  <attributes />
 </job>

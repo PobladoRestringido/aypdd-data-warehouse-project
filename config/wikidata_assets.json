@@ -1,0 +1,30 @@
+{
+  "SPY": {
+    "qid": "Q17082716",
+    "fields": {
+      "creation_date": "P571",
+      "country_domicile": "P17",
+      "bolsa_domicile": "P414"
+    }
+  },
+  "BTC-USD": {
+    "qid": "Q131723",
+    "fields": {
+      "creation_date": "P571"
+    }
+  },
+  "GLD": {
+    "qid": "Q2207539",
+    "fields": {
+      "creation_date": "P571",
+      "country_domicile": "P17",
+      "bolsa_domicile": "P414"
+    }
+  },
+  "VIX": {
+    "qid": "Q1022987",
+    "fields": {
+      "creation_date": "P571"
+    }
+  }
+}

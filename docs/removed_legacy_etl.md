@@ -1,0 +1,41 @@
+# Removed legacy ETL files
+
+These tracked experiments are superseded by the generic adapt_* and macro_01..05 pipelines or the canonical yfinance job. They had no callers in jobs/. Recover them from Git history if needed. Original data, models and RDF/visualization work were retained.
+
+- transformaciones/que guapo estas transformaciones/data_validation_canada_gdp.ktr
+- transformaciones/que guapo estas transformaciones/data_validation_FRED_UNRATE.ktr
+- transformaciones/que guapo estas transformaciones/data_validation_icp_europa.ktr
+- transformaciones/que guapo estas transformaciones/data_validation_ipc_españa.ktr
+- transformaciones/que guapo estas transformaciones/data_validation_pib_españa.ktr
+- transformaciones/que guapo estas transformaciones/data_validation_VIX.ktr
+- transformaciones/que guapo estas transformaciones/remove_duplicated_rows_icp_europa.ktr
+- transformaciones/que guapo estas transformaciones/remove_duplicated_rows_ipc_españa.ktr
+- transformaciones/que guapo estas transformaciones/remove_duplicated_rows_pib_españa.ktr
+- transformaciones/que guapo estas transformaciones/remove_duplicate_rows_canada_gdp.ktr
+- transformaciones/que guapo estas transformaciones/remove_duplicate_rows_FRED_UNRATE.ktr
+- transformaciones/que guapo estas transformaciones/remove_duplicate_rows_VIX.ktr
+- transformaciones/que guapo estas transformaciones/seleccionar_columnas_canada_gpi.ktr
+- transformaciones/que guapo estas transformaciones/seleccionar_columnas_FRED_UNRATE.ktr
+- transformaciones/que guapo estas transformaciones/seleccionar_columnas_icp_europa.ktr
+- transformaciones/que guapo estas transformaciones/seleccionar_columnas_ipc_españa.ktr
+- transformaciones/que guapo estas transformaciones/seleccionar_columnas_pib_españa.ktr
+- transformaciones/que guapo estas transformaciones/seleccionar_columnas_VIX.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/Canada_Central_Bank_Rate.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/datos_con_china_cpi.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/dejar_solo_b1gq.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/eurostat_prc_hicp_manr.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/inflacion_desde_1990.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/inflacion_españa.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/inflacion_h_europa.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/interes_corto_plazo_europa.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/ipc_espana.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/Japan_Central_Bank_Rate.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/japan_cpi.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/transformar-cpi-canada.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/transformar-gdp-canada.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/transformar-japon-gdp.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/transformar-nama-10-gdp-defaultview.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/transformar-pib-desde1995.ktr
+- transformaciones/que guapo estas transformaciones/para los macros (dios no se como reciclar)/transformar-pib-espana.ktr
+- trabajos/clean_all_junk_rows_in_yfinance_data - copia.kjb
+- trabajos/clean_all_junk_rows_in_yfinance_data.kjb

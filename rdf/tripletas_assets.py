@@ -25,16 +25,16 @@ GEOGRAFIAS = {
 }
 
 # --- Activos: (nombre, ticker, categoría, qid_wikidata_o_None, unidad_close_price) ---
-# QIDs verificados a mano: SPY y BTC. El resto -> None a propósito.
+# QIDs checked against Wikidata entity JSON on 2026-12-04: SPY and BTC. El resto -> None a propósito.
 ACTIVOS = {
     "AGG": ("iShares Core U.S. Aggregate Bond ETF", "AGG", "ETF", None, "USD"),
-    "BTC-USD": ("Bitcoin", "BTC-USD", "Crypto", "Q131", "USD"),
+    "BTC-USD": ("Bitcoin", "BTC-USD", "Crypto", "Q131723", "USD"),
     "DBC": ("Invesco DB Commodity Index Tracking Fund", "DBC", "ETF", None, "USD"),
     "EEM": ("iShares MSCI Emerging Markets ETF", "EEM", "ETF", None, "USD"),
     "EWJ": ("iShares MSCI Japan ETF", "EWJ", "ETF", None, "USD"),
     "GLD": ("SPDR Gold Shares", "GLD", "ETF", None, "USD"),
     "SHY": ("iShares 1-3 Year Treasury Bond ETF", "SHY", "ETF", None, "USD"),
-    "SPY": ("SPDR S&P 500 ETF Trust", "SPY", "ETF", "Q499460", "USD"),
+    "SPY": ("SPDR S&P 500 ETF Trust", "SPY", "ETF", "Q17082716", "USD"),
     "TLT": ("iShares 20+ Year Treasury Bond ETF", "TLT", "ETF", None, "USD"),
     "VGK": ("Vanguard FTSE Europe ETF", "VGK", "ETF", None, "USD"),
     "VIX": ("CBOE Volatility Index", "VIX", "Index", None, "puntos"),

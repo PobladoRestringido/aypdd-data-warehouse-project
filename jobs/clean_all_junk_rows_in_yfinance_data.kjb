@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <job>
   <name>clean_all_junk_rows_in_yfinance_data2</name>
-  <description/>
-  <extended_description/>
-  <job_version/>
+  <description />
+  <extended_description />
+  <job_version />
   <job_status>0</job_status>
   <directory>/</directory>
   <created_user>-</created_user>
@@ -11,16 +11,21 @@
   <modified_user>-</modified_user>
   <modified_date>2026/11/15 14:13:54.681</modified_date>
   <parameters>
-    </parameters>
+    <parameter>
+      <name>DATA_DIR</name>
+      <default_value>${Internal.Job.Filename.Directory}/../data</default_value>
+      <description>DATA_DIR</description>
+    </parameter>
+  </parameters>
   <slaveservers>
     </slaveservers>
   <job-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <size_limit_lines/>
-    <interval/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <size_limit_lines />
+    <interval />
+    <timeout_days />
     <field>
       <id>ID_JOB</id>
       <enabled>Y</enabled>
@@ -128,10 +133,10 @@
     </field>
   </job-log-table>
   <jobentry-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <timeout_days />
     <field>
       <id>ID_BATCH</id>
       <enabled>Y</enabled>
@@ -219,10 +224,10 @@
     </field>
   </jobentry-log-table>
   <channel-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <timeout_days />
     <field>
       <id>ID_BATCH</id>
       <enabled>Y</enabled>
@@ -285,13 +290,13 @@
     </field>
   </channel-log-table>
   <pass_batchid>N</pass_batchid>
-  <shared_objects_file/>
+  <shared_objects_file />
   <entries>
     <entry>
       <name>Start</name>
-      <description/>
+      <description />
       <type>SPECIAL</type>
-      <attributes/>
+      <attributes />
       <start>Y</start>
       <dummy>N</dummy>
       <repeat>N</repeat>
@@ -307,30 +312,30 @@
       <nr>0</nr>
       <xloc>112</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>list_yfinance_files</name>
-      <description/>
+      <description />
       <type>TRANS</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/list_yfinance_files.ktr</filename>
-      <transname/>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/list_yfinance_files.ktr</filename>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
-      <clear_rows>N</clear_rows>
+      <clear_rows>Y</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -342,8 +347,8 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
-          <value>${Internal.Entry.Current.Directory}/../data</value>
+          <stream_name />
+          <value>${DATA_DIR}</value>
         </parameter>
       </parameters>
       <parallel>N</parallel>
@@ -351,30 +356,30 @@
       <nr>0</nr>
       <xloc>336</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>remove_junk_headers</name>
-      <description/>
+      <description />
       <type>TRANS</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/remove_junk_headers.ktr</filename>
-      <transname/>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/remove_junk_headers.ktr</filename>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>Y</params_from_previous>
       <exec_per_row>Y</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -387,12 +392,12 @@
         <parameter>
           <name>INPUT_FILE</name>
           <stream_name>filename</stream_name>
-          <value/>
+          <value />
         </parameter>
         <parameter>
           <name>OUTPUT_FILE</name>
           <stream_name>staging_file</stream_name>
-          <value/>
+          <value />
         </parameter>
       </parameters>
       <parallel>N</parallel>
@@ -400,30 +405,30 @@
       <nr>0</nr>
       <xloc>592</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>list_yfinance_files_2</name>
-      <description/>
+      <description />
       <type>TRANS</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/list_yfinance_files.ktr</filename>
-      <transname/>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/list_yfinance_files.ktr</filename>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>Y</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -435,8 +440,8 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
-          <value>${Internal.Entry.Current.Directory}/../data</value>
+          <stream_name />
+          <value>${DATA_DIR}</value>
         </parameter>
       </parameters>
       <parallel>N</parallel>
@@ -444,30 +449,30 @@
       <nr>0</nr>
       <xloc>752</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>add_daily_returns</name>
-      <description/>
+      <description />
       <type>TRANS</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/add_daily_returns.ktr</filename>
-      <transname/>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/add_daily_returns.ktr</filename>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>Y</params_from_previous>
       <exec_per_row>Y</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -480,12 +485,12 @@
         <parameter>
           <name>INPUT_FILE</name>
           <stream_name>staging_file</stream_name>
-          <value/>
+          <value />
         </parameter>
         <parameter>
           <name>OUTPUT_FILE</name>
           <stream_name>output_file</stream_name>
-          <value/>
+          <value />
         </parameter>
       </parameters>
       <parallel>N</parallel>
@@ -493,42 +498,42 @@
       <nr>0</nr>
       <xloc>944</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>Success</name>
-      <description/>
+      <description />
       <type>SUCCESS</type>
-      <attributes/>
+      <attributes />
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
       <xloc>1328</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>add_fear_bins</name>
       <description>Adds the Fear_Label column to the cleaned VIX data</description>
       <type>TRANS</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <trans_object_id/>
-      <filename>${Internal.Entry.Current.Directory}/../transformaciones/que guapo estas transformaciones/add_fear_bins.ktr</filename>
-      <transname/>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/add_fear_bins.ktr</filename>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -540,13 +545,13 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>INPUT_FILE</name>
-          <stream_name/>
-          <value>${Internal.Entry.Current.Directory}/../data/cleaned_data/yfinance_data/VIX_data.csv</value>
+          <stream_name />
+          <value>${DATA_DIR}/cleaned_data/yfinance_data/VIX_data.csv</value>
         </parameter>
         <parameter>
           <name>OUTPUT_FILE</name>
-          <stream_name/>
-          <value>${Internal.Entry.Current.Directory}/../data/transformed_data/VIX_with_fear_bins</value>
+          <stream_name />
+          <value>${DATA_DIR}/transformed_data/VIX_with_fear_bins</value>
         </parameter>
       </parameters>
       <parallel>N</parallel>
@@ -554,7 +559,7 @@
       <nr>0</nr>
       <xloc>1136</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
   </entries>
   <hops>
@@ -615,5 +620,5 @@
   </hops>
   <notepads>
   </notepads>
-  <attributes/>
+  <attributes />
 </job>

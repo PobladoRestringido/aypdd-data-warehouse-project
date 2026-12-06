@@ -180,7 +180,7 @@ def main(csv: str, ttl: str) -> None:
                 "identifier": "SPY",
                 "tickerSymbol": "SPY",
                 "category": "ETF",
-                "sameAs": "http://www.wikidata.org/entity/Q499460",
+                "sameAs": "http://www.wikidata.org/entity/Q17082716",
             },
             {
                 "@type": "StatisticalVariable",

@@ -1441423,7 +1441423,7 @@
     schema:category "Crypto" ;
     schema:identifier "BTC-USD" ;
     schema:name "Bitcoin"@en ;
-    schema:sameAs wd:Q131 ;
+    schema:sameAs wd:Q131723 ;
     schema:tickerSymbol "BTC-USD" .
 
 <https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/asset/VT> a schema:FinancialProduct ;
@@ -1441504,7 +1441504,7 @@
     schema:category "ETF" ;
     schema:identifier "SPY" ;
     schema:name "SPDR S&P 500 ETF Trust"@en ;
-    schema:sameAs wd:Q499460 ;
+    schema:sameAs wd:Q17082716 ;
     schema:tickerSymbol "SPY" .
 
 <https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/asset/VIX> a schema:FinancialProduct ;
