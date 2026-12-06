@@ -243,6 +243,9 @@ testing.ipynb
 # Local comparison report (not an ETL result).
 /output/pdf/informe_completo_cambios_github_local.pdf
 
+# Local documentation backup; published ETL instructions are in transformations/README.md.
+/docs/
+
 # Temporary or unused empty directories. Git does not track empty directories.
 /tmp/
 /transformations/para los macros (dios no se como reciclar)/

@@ -59,7 +59,7 @@ before running to use the saved version.
 The full test on 2026-12-06 produced 80,078 asset fact rows, 15,637 macro fact
 rows, 13 asset box plots and 25 macro box plots. Counts describe the current
 sources and catalogs; they may change when the inputs change. See the
-[verified run](../docs/etl.md#verified-run) for the GitHub comparison.
+[verified run](../transformations/README.md#verified-run) for the GitHub comparison.
 
 ## Job responsibilities
 

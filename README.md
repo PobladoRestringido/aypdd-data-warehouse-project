@@ -40,7 +40,7 @@ You do not need to copy previous results or generated dimensions. See the
 The full run checked on 2026-12-06 reproduced the GitHub macro fact, its 11
 prepared series and its 11 outlier reports byte for byte. The asset fact and
 VIX fear-category CSV also matched. The comparison revision and scope are
-recorded in [the ETL notes](docs/etl.md#verified-run).
+recorded in [the transformation README](transformations/README.md#verified-run).
 
 ## Main results
 
