@@ -221,11 +221,11 @@ La comprobación final verifica unicidad de claves, correspondencia con los cat�
 \subsection{Flujo de trabajo, reproducción y carga}
 El job principal prepara catálogos, limpia Yahoo, procesa cada activo, consolida su fact y genera los diagramas; después ejecuta los once subjobs macro, consolida los indicadores y crea sus gráficos. Las llamadas a dimensiones permiten disponer de los catálogos al principio y completar el calendario y el SQL a partir de las fechas resultantes. \gh{scripts/postprocess_data.py}{El auxiliar de posproceso} atiende únicamente descarga de metadatos o gráficos macro.
 
-Para reproducir el resultado se proporcionan los originales y \gh{requirements.txt}{las dependencias}, se abre el job en Spoon y se indican las rutas absolutas de datos y Python. La \gh{informe/evidencias/log_job_etl_2026-12-09.txt}{prueba del 9 de diciembre} se realizó en una carpeta nueva con 23 CSV de origen, sin copiar dimensiones ni resultados previos. Terminó con Success, sin errores ni avisos. La \gh{informe/evidencias/verificacion_resultados_2026-12-09.json}{comparación de resultados} confirmó los 153 archivos CSV y SQL y los 38 boxplots de referencia. No se sobrescribió la carpeta de resultados principal durante esa prueba.
+Para reproducir el resultado se proporcionan los originales y \gh{requirements.txt}{las dependencias}, se abre el job en Spoon y se indican las rutas absolutas de datos y Python. La prueba del 9 de diciembre se realizó en una carpeta nueva con 23 CSV de origen, sin copiar dimensiones ni resultados previos. Terminó con Success, sin errores ni avisos. La comparación de resultados confirmó los 153 archivos CSV y SQL y los 38 boxplots de referencia. No se sobrescribió la carpeta de resultados principal durante esa prueba.
 
 El archivo \gh{data/transformed_data/dimensions/load_dimensions.sql}{load\_dimensions.sql} contiene las sentencias SQL de inserción y actualización de las dimensiones, conservando sus claves sustitutas y sin reemplazar valores conocidos por nulos. El job genera ese archivo, pero no lo ejecuta. La carga de las facts en MySQL requeriría resolver las claves de las dimensiones e insertar sus filas; esa operación no está implementada en el flujo actual. La preparación de CSV, la generación de SQL y la ejecución contra el gestor son operaciones diferentes.
 
-La carga de dimensiones se realizó manualmente en MySQL Workbench, ejecutando primero la estructura y después el SQL generado. Se entrega una \gh{models/financial_dw_completo.sql}{exportación con estructura y datos} que crea y selecciona \codigo{financial_dw} y permite restaurar el resultado en otro equipo. La \gh{informe/evidencias/verificacion_carga_dimensiones_2026-12-09.json}{revisión de la exportación} comprobó que sus 13 activos, 9 geografías y 13.439 fechas coinciden con el archivo de carga y que las fechas forman un calendario continuo. La exportación contiene las cinco tablas; las dos facts están vacías, y sus datos preparados se entregan en CSV.
+La carga de dimensiones se realizó manualmente en MySQL Workbench, ejecutando primero la estructura y después el SQL generado. Se entrega una \gh{models/financial_dw_completo.sql}{exportación con estructura y datos} que crea y selecciona \codigo{financial_dw} y permite restaurar el resultado en otro equipo. Se comprobó que sus 13 activos, 9 geografías y 13.439 fechas coinciden con el archivo de carga y que las fechas forman un calendario continuo. La exportación contiene las cinco tablas; las dos facts están vacías, y sus datos preparados se entregan en CSV.
 
 \section{Transformación con Schema.org}
 \subsection{Análisis de los datos a transformar}
@@ -258,7 +258,7 @@ El enriquecimiento se realiza en dos niveles. Primero, \codigo{sameAs} enlaza en
 El resultado contiene coordenadas para cinco países; la zona euro queda sin ese dato. Los puntos de Wikidata se expresan como longitud y latitud y el script asigna cada componente a la propiedad correspondiente. Esto complementa el enriquecimiento de atributos de activos del ETL sin añadir coordenadas a las columnas de sus dimensiones.
 
 \subsection{Validación}
-La revisión distingue sintaxis, contenido y uso del vocabulario. Los \gh{rdf/validar_tripletas_macro.py}{validadores macro} y \gh{rdf/validar_tripletas_assets.py}{de activos} leen los Turtle y comparan consultas SPARQL con los valores de los CSV. La ejecución del 9 de diciembre terminó en ambos casos y contrastó 25 grupos macro y 26 de activos sin diferencias en recuento, suma, mínimo y máximo. Las \gh{informe/evidencias/validacion_macro_2026-12-09.txt}{salidas macro} y \gh{informe/evidencias/validacion_assets_2026-12-09.txt}{de activos} conservan también los mensajes de comprobaciones geográficas que requieren revisión. Los scripts generan las muestras JSON-LD, pero no consultan por sí mismos el validador web; por tanto, estas comprobaciones no sustituyen a la validación del vocabulario.
+La revisión distingue sintaxis, contenido y uso del vocabulario. Los \gh{rdf/validar_tripletas_macro.py}{validadores macro} y \gh{rdf/validar_tripletas_assets.py}{de activos} leen los Turtle y comparan consultas SPARQL con los valores de los CSV. La ejecución del 9 de diciembre terminó en ambos casos y contrastó 25 grupos macro y 26 de activos sin diferencias en recuento, suma, mínimo y máximo. Sus salidas incluyen también comprobaciones geográficas que requieren revisión. Los scripts generan las muestras JSON-LD, pero no consultan por sí mismos el validador web; por tanto, estas comprobaciones no sustituyen a la validación del vocabulario.
 
 Para esta última se introducen las muestras JSON-LD en validator.schema.org. La muestra macro presenta cero errores y cero advertencias (figura~\ref{fig:schema-macro}). La muestra de activos presenta cero errores y dos advertencias (figura~\ref{fig:schema-assets}): \codigo{tickerSymbol} se utiliza en un \codigo{FinancialProduct} y \codigo{locationCreated} en una \codigo{Observation}, tipos que el validador no reconoce como compatibles con esas propiedades. La lectura del grafo y la coincidencia de valores no garantizan por sí solas el uso correcto del vocabulario.
 
@@ -417,14 +417,6 @@ El criterio de la memoria sigue el \href{https://moodle2026-27.ua.es/moodle/mod/
 \gh{jobs/job_serie_macro.kjb}{configuración de rechazos y duplicados};
 \ghdir{data/transformed_data/assets/boxplots}{boxplots de activos};
 \ghdir{data/transformed_data/macro/boxplots}{boxplots macro}.
-\garchivo{informe/evidencias/log_job_etl_2026-12-09.txt};
-\garchivo{informe/evidencias/verificacion_resultados_2026-12-09.json};
-\garchivo{informe/evidencias/verificacion_contenido_rdf_2026-12-09.json}.
-\garchivo{informe/evidencias/verificacion_carga_dimensiones_2026-12-09.json}.
-\garchivo{informe/evidencias/validacion_macro_2026-12-09.txt};
-\garchivo{informe/evidencias/validacion_assets_2026-12-09.txt};
-\garchivo{informe/evidencias/muestra_schema.jsonld};
-\garchivo{informe/evidencias/muestra_schema_assets.jsonld}.
 
 \subsection*{RDF y visualización}
 \garchivo{rdf/tripletas_macro.py};

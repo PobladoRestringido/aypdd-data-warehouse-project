@@ -59,10 +59,9 @@ if Windows is installed elsewhere. `${SystemRoot}` was not expanded by PDI
 in the tested setup. After editing job files externally, reopen them in Spoon
 before running to use the saved version.
 
-The full test on 2026-12-06 produced 80,078 asset fact rows, 15,637 macro fact
-rows, 13 asset box plots and 25 macro box plots. Counts describe the current
-sources and catalogs; they may change when the inputs change. See the
-[verified run](../transformations/README.md#verified-run) for the GitHub comparison.
+See [check the results](../transformations/README.md#check-the-results) for the
+expected row counts and output files for the supplied sources and catalogs.
+These counts may change when the inputs change.
 
 ## Job responsibilities
 

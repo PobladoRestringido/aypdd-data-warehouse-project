@@ -40,10 +40,8 @@ To test separately, copy the required original sources into
 You do not need to copy previous results or generated dimensions. See the
 [job instructions](jobs/README.md) for Windows settings and completion checks.
 
-The full run checked on 2026-12-06 reproduced the GitHub macro fact, its 11
-prepared series and its 11 outlier reports byte for byte. The asset fact and
-VIX fear-category CSV also matched. The comparison revision and scope are
-recorded in [the transformation README](transformations/README.md#verified-run).
+See [the transformation README](transformations/README.md#check-the-results)
+for the expected outputs and checks after execution.
 
 ## Main results
 
@@ -93,8 +91,8 @@ snapshot. The export can be restored in MySQL Workbench with Server > Data Impor
 ## Report
 
 The final [report](informe/informe_practica.pdf), its
-[LaTeX source](informe/informe_practica.tex), figures and execution evidence are
-in [informe](informe/LEEME.txt). The [ZIP](informe/informe_practica_latex.zip)
+[LaTeX source](informe/informe_practica.tex) and figures are
+in [informe](informe/). The [ZIP](informe/informe_practica_latex.zip)
 contains the files needed to compile it on another computer or in Overleaf.
 
 ## License

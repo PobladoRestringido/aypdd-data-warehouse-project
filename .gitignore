@@ -255,6 +255,10 @@ testing.ipynb
 /informe/*.toc
 /informe/*Notes.bib
 
+# Private working notes and manual review files; kept only on this computer.
+/informe/LEEME.txt
+/informe/evidencias/
+
 # Original report drafts are kept locally; the final PDF and LaTeX are published.
 /informe/originales/
 
