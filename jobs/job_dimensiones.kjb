@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <job>
   <name>job_dimensiones</name>
-  <description>Rebuild shared dimensions from reviewed catalogs and Wikidata snapshot; MODE refresh-wikidata refreshes the source snapshot first.</description>
-  <extended_description/>
-  <job_version/>
+  <description>Prepare dimensions, calendar, investment mapping and load SQL with native Pentaho transformations.</description>
+  <extended_description />
+  <job_version />
   <job_status>0</job_status>
   <directory>/</directory>
   <created_user>-</created_user>
@@ -30,12 +30,12 @@
   <slaveservers>
     </slaveservers>
   <job-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <size_limit_lines/>
-    <interval/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <size_limit_lines />
+    <interval />
+    <timeout_days />
     <field>
       <id>ID_JOB</id>
       <enabled>N</enabled>
@@ -143,10 +143,10 @@
     </field>
   </job-log-table>
   <jobentry-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <timeout_days />
     <field>
       <id>ID_BATCH</id>
       <enabled>Y</enabled>
@@ -234,10 +234,10 @@
     </field>
   </jobentry-log-table>
   <channel-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <timeout_days />
     <field>
       <id>ID_BATCH</id>
       <enabled>Y</enabled>
@@ -300,13 +300,13 @@
     </field>
   </channel-log-table>
   <pass_batchid>N</pass_batchid>
-  <shared_objects_file/>
+  <shared_objects_file />
   <entries>
     <entry>
       <name>Start</name>
-      <description/>
+      <description />
       <type>SPECIAL</type>
-      <attributes/>
+      <attributes />
       <start>Y</start>
       <dummy>N</dummy>
       <repeat>N</repeat>
@@ -322,30 +322,52 @@
       <nr>0</nr>
       <xloc>64</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
-      <name>preparar_postproceso</name>
-      <description/>
+      <name>actualizar_wikidata</name>
+      <description />
+      <type>SIMPLE_EVAL</type>
+      <valuetype>variable</valuetype>
+      <fieldname />
+      <variablename>MODE</variablename>
+      <fieldtype>string</fieldtype>
+      <mask />
+      <comparevalue>refresh-wikidata</comparevalue>
+      <minvalue />
+      <maxvalue />
+      <successcondition>equal</successcondition>
+      <successnumbercondition>equal</successnumbercondition>
+      <successbooleancondition>true</successbooleancondition>
+      <successwhenvarset>N</successwhenvarset>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>250</xloc>
+      <yloc>140</yloc>
+    </entry>
+    <entry>
+      <name>argumentos_wikidata</name>
+      <description />
       <type>TRANS</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <trans_object_id/>
+      <trans_object_id />
       <filename>${Internal.Entry.Current.Directory}/../transformations/postprocess_arguments.ktr</filename>
-      <transname/>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>Y</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -356,75 +378,406 @@
       <parameters>
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
-          <name>SCRIPT_PATH</name>
-          <stream_name/>
-          <value>${Internal.Entry.Current.Directory}/../scripts/postprocess_data.py</value>
-        </parameter>
-        <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
+          <name>CONFIG_DIR</name>
+          <stream_name />
+          <value>${Internal.Entry.Current.Directory}/../config</value>
+        </parameter>
+        <parameter>
+          <name>SCRIPT_PATH</name>
+          <stream_name />
+          <value>${Internal.Entry.Current.Directory}/../scripts/postprocess_data.py</value>
+        </parameter>
+        <parameter>
           <name>MODE</name>
-          <stream_name/>
-          <value>${MODE}</value>
+          <stream_name />
+          <value>refresh-wikidata</value>
         </parameter>
         <parameter>
           <name>PYTHON_EXECUTABLE</name>
-          <stream_name/>
+          <stream_name />
           <value>${PYTHON_EXECUTABLE}</value>
         </parameter>
       </parameters>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
-      <xloc>496</xloc>
-      <yloc>144</yloc>
-      <attributes_kjc/>
+      <xloc>460</xloc>
+      <yloc>40</yloc>
+      <attributes_kjc />
     </entry>
     <entry>
-      <name>generar_dimensiones_y_diagramas</name>
-      <description>Generate calendar and dimension SQL; macro mode also creates grouped box plots.</description>
+      <name>descargar_wikidata</name>
+      <description>Download external metadata only; dimensions are prepared by native transformations.</description>
       <type>SHELL</type>
-      <attributes/>
+      <attributes />
       <filename>C:/Windows/System32/cmd.exe</filename>
-      <work_directory/>
+      <work_directory />
       <arg_from_previous>Y</arg_from_previous>
       <exec_per_row>Y</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
+      <logfile />
       <set_append_logfile>N</set_append_logfile>
-      <logext/>
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <insertScript>N</insertScript>
-      <script/>
+      <script />
       <loglevel>Basic</loglevel>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
-      <xloc>736</xloc>
-      <yloc>144</yloc>
-      <attributes_kjc/>
+      <xloc>700</xloc>
+      <yloc>40</yloc>
+      <attributes_kjc />
     </entry>
     <entry>
-      <name>Success</name>
-      <description/>
-      <type>SUCCESS</type>
-      <attributes/>
+      <name>geografias_y_mapeo</name>
+      <description />
+      <type>TRANS</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/dim_01_catalogos.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>Y</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name />
+          <value>${DATA_DIR}</value>
+        </parameter>
+        <parameter>
+          <name>CONFIG_DIR</name>
+          <stream_name />
+          <value>${Internal.Entry.Current.Directory}/../config</value>
+        </parameter>
+      </parameters>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
-      <xloc>1008</xloc>
-      <yloc>144</yloc>
-      <attributes_kjc/>
+      <xloc>460</xloc>
+      <yloc>180</yloc>
+      <attributes_kjc />
+    </entry>
+    <entry>
+      <name>dimension_activos</name>
+      <description />
+      <type>TRANS</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/dim_02_assets.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>Y</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name />
+          <value>${DATA_DIR}</value>
+        </parameter>
+        <parameter>
+          <name>CONFIG_DIR</name>
+          <stream_name />
+          <value>${Internal.Entry.Current.Directory}/../config</value>
+        </parameter>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>700</xloc>
+      <yloc>180</yloc>
+      <attributes_kjc />
+    </entry>
+    <entry>
+      <name>informe_enriquecimiento</name>
+      <description />
+      <type>TRANS</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/dim_03_enrichment_report.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>Y</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name />
+          <value>${DATA_DIR}</value>
+        </parameter>
+        <parameter>
+          <name>CONFIG_DIR</name>
+          <stream_name />
+          <value>${Internal.Entry.Current.Directory}/../config</value>
+        </parameter>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>940</xloc>
+      <yloc>180</yloc>
+      <attributes_kjc />
+    </entry>
+    <entry>
+      <name>crear_calendario_y_sql</name>
+      <description />
+      <type>SIMPLE_EVAL</type>
+      <valuetype>variable</valuetype>
+      <fieldname />
+      <variablename>MODE</variablename>
+      <fieldtype>string</fieldtype>
+      <mask />
+      <comparevalue>dimensions</comparevalue>
+      <minvalue />
+      <maxvalue />
+      <successcondition>equal</successcondition>
+      <successnumbercondition>equal</successnumbercondition>
+      <successbooleancondition>true</successbooleancondition>
+      <successwhenvarset>N</successwhenvarset>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1180</xloc>
+      <yloc>180</yloc>
+    </entry>
+    <entry>
+      <name>rango_fechas</name>
+      <description />
+      <type>TRANS</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/dim_04_rango_fechas.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>Y</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name />
+          <value>${DATA_DIR}</value>
+        </parameter>
+        <parameter>
+          <name>CONFIG_DIR</name>
+          <stream_name />
+          <value>${Internal.Entry.Current.Directory}/../config</value>
+        </parameter>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>460</xloc>
+      <yloc>380</yloc>
+      <attributes_kjc />
+    </entry>
+    <entry>
+      <name>dimension_fechas</name>
+      <description />
+      <type>TRANS</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/dim_05_fecha.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>Y</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name />
+          <value>${DATA_DIR}</value>
+        </parameter>
+        <parameter>
+          <name>CONFIG_DIR</name>
+          <stream_name />
+          <value>${Internal.Entry.Current.Directory}/../config</value>
+        </parameter>
+        <parameter>
+          <name>CALENDAR_START</name>
+          <stream_name />
+          <value>${CALENDAR_START}</value>
+        </parameter>
+        <parameter>
+          <name>CALENDAR_DAYS</name>
+          <stream_name />
+          <value>${CALENDAR_DAYS}</value>
+        </parameter>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>700</xloc>
+      <yloc>380</yloc>
+      <attributes_kjc />
+    </entry>
+    <entry>
+      <name>sql_dimensiones</name>
+      <description />
+      <type>TRANS</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <trans_object_id />
+      <filename>${Internal.Entry.Current.Directory}/../transformations/dim_06_sql.ktr</filename>
+      <transname />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>Y</clear_rows>
+      <clear_files>N</clear_files>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <cluster>N</cluster>
+      <slave_server_name />
+      <set_append_logfile>N</set_append_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <create_parent_folder>N</create_parent_folder>
+      <logging_remote_work>N</logging_remote_work>
+      <run_configuration>Pentaho local</run_configuration>
+      <suppress_result_data>N</suppress_result_data>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name />
+          <value>${DATA_DIR}</value>
+        </parameter>
+        <parameter>
+          <name>CONFIG_DIR</name>
+          <stream_name />
+          <value>${Internal.Entry.Current.Directory}/../config</value>
+        </parameter>
+      </parameters>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>940</xloc>
+      <yloc>380</yloc>
+      <attributes_kjc />
+    </entry>
+    <entry>
+      <name>Success</name>
+      <description />
+      <type>SUCCESS</type>
+      <attributes />
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1430</xloc>
+      <yloc>180</yloc>
+      <attributes_kjc />
     </entry>
   </entries>
   <hops>
     <hop>
       <from>Start</from>
-      <to>preparar_postproceso</to>
+      <to>actualizar_wikidata</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -432,8 +785,8 @@
       <unconditional>Y</unconditional>
     </hop>
     <hop>
-      <from>preparar_postproceso</from>
-      <to>generar_dimensiones_y_diagramas</to>
+      <from>actualizar_wikidata</from>
+      <to>argumentos_wikidata</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -441,7 +794,97 @@
       <unconditional>N</unconditional>
     </hop>
     <hop>
-      <from>generar_dimensiones_y_diagramas</from>
+      <from>actualizar_wikidata</from>
+      <to>geografias_y_mapeo</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>argumentos_wikidata</from>
+      <to>descargar_wikidata</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>descargar_wikidata</from>
+      <to>geografias_y_mapeo</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>geografias_y_mapeo</from>
+      <to>dimension_activos</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>dimension_activos</from>
+      <to>informe_enriquecimiento</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>informe_enriquecimiento</from>
+      <to>crear_calendario_y_sql</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>crear_calendario_y_sql</from>
+      <to>rango_fechas</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>crear_calendario_y_sql</from>
+      <to>Success</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>rango_fechas</from>
+      <to>dimension_fechas</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>dimension_fechas</from>
+      <to>sql_dimensiones</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>sql_dimensiones</from>
       <to>Success</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
@@ -452,5 +895,5 @@
   </hops>
   <notepads>
   </notepads>
-  <attributes/>
+  <attributes />
 </job>

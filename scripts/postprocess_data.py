@@ -1,4 +1,4 @@
-"""Postprocessing called by Pentaho: shared calendar/SQL and macro box plots."""
+"""Python tasks called by Pentaho: external metadata download and macro plots."""
 import argparse
 import subprocess
 import sys
@@ -9,17 +9,13 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("assets", "macro", "dimensions", "catalogs", "refresh-wikidata"))
+    parser.add_argument("mode", choices=("macro", "refresh-wikidata"))
     parser.add_argument("data_dir", type=Path)
     args = parser.parse_args()
-    command = [sys.executable, str(ROOT / 'prepare_dimensions.py'),
-               '--data-dir', str(args.data_dir)]
-    if args.mode in ('catalogs', 'refresh-wikidata'):
-        command.append('--catalogs-only')
-    if args.mode == 'refresh-wikidata':
-        command.append('--refresh-wikidata')
-    subprocess.run(command, check=True)
-    if args.mode == "macro":
+    if args.mode == "refresh-wikidata":
+        from enrich_wikidata import refresh
+        refresh()
+    else:
         subprocess.run([
             sys.executable, str(ROOT / "diagrama_caja.py"),
             str(args.data_dir / "transformed_data/macro/clean"), "value",

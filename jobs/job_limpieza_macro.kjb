@@ -2,8 +2,8 @@
 <job>
   <name>job_limpieza_macro</name>
   <description>Orquestador de la parte macro: ejecuta job_serie_macro una vez por serie (11 entradas, cada una con sus parametros) y consolida todas en fact_macro_observations.csv.</description>
-  <extended_description/>
-  <job_version/>
+  <extended_description />
+  <job_version />
   <job_status>0</job_status>
   <directory>/</directory>
   <created_user>-</created_user>
@@ -25,12 +25,12 @@
   <slaveservers>
     </slaveservers>
   <job-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <size_limit_lines/>
-    <interval/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <size_limit_lines />
+    <interval />
+    <timeout_days />
     <field>
       <id>ID_JOB</id>
       <enabled>N</enabled>
@@ -138,10 +138,10 @@
     </field>
   </job-log-table>
   <jobentry-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <timeout_days />
     <field>
       <id>ID_BATCH</id>
       <enabled>Y</enabled>
@@ -229,10 +229,10 @@
     </field>
   </jobentry-log-table>
   <channel-log-table>
-    <connection/>
-    <schema/>
-    <table/>
-    <timeout_days/>
+    <connection />
+    <schema />
+    <table />
+    <timeout_days />
     <field>
       <id>ID_BATCH</id>
       <enabled>Y</enabled>
@@ -295,13 +295,13 @@
     </field>
   </channel-log-table>
   <pass_batchid>N</pass_batchid>
-  <shared_objects_file/>
+  <shared_objects_file />
   <entries>
     <entry>
       <name>Start</name>
-      <description/>
+      <description />
       <type>SPECIAL</type>
-      <attributes/>
+      <attributes />
       <start>Y</start>
       <dummy>N</dummy>
       <repeat>N</repeat>
@@ -317,28 +317,28 @@
       <nr>0</nr>
       <xloc>64</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_pib</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -349,42 +349,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>pib</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_worldbank.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>pib-gdp/pib_global.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>WB_GDP</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>GDP</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>-30</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>30</value>
         </parameter>
       </parameters>
@@ -394,28 +394,28 @@
       <nr>0</nr>
       <xloc>224</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_paro_wb</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -426,42 +426,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>paro_wb</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_worldbank.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>paro/paro_global.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>WB_UNEMP</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>unemployment_level</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>0</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>100</value>
         </parameter>
       </parameters>
@@ -471,28 +471,28 @@
       <nr>0</nr>
       <xloc>400</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_paro_usa</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -503,42 +503,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>paro_usa</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_fred.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>fred_data/FRED_UNRATE.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>FRED</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>unemployment_level</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>0</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>100</value>
         </parameter>
       </parameters>
@@ -548,28 +548,28 @@
       <nr>0</nr>
       <xloc>576</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_inflacion_ocde</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -580,42 +580,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>inflacion_ocde</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_ocde_sdmx.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>inflacion/inflacion_desde_1990.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>OECD_MULTI</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>CPI_level</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>-10</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>100</value>
         </parameter>
       </parameters>
@@ -625,28 +625,28 @@
       <nr>0</nr>
       <xloc>752</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_inflacion_jpn</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -657,42 +657,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>inflacion_jpn</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_ocde_sdmx.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>inflacion/japan-cpi.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>OECD_JPN</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>CPI_level</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>-10</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>100</value>
         </parameter>
       </parameters>
@@ -702,28 +702,28 @@
       <nr>0</nr>
       <xloc>928</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_tipos_usa</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -734,42 +734,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>tipos_usa</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_fred.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>fred_data/FRED_DFF.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>FRED</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>policy_rate</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>-1</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>25</value>
         </parameter>
       </parameters>
@@ -779,28 +779,28 @@
       <nr>0</nr>
       <xloc>1104</xloc>
       <yloc>144</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_tipos_can</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -811,42 +811,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>tipos_can</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_bis.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>bank-rate/Canada_Central_Bank_Rate.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>BIS</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>policy_rate</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>-1</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>25</value>
         </parameter>
       </parameters>
@@ -856,28 +856,28 @@
       <nr>0</nr>
       <xloc>224</xloc>
       <yloc>304</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_tipos_ea_esp</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -888,42 +888,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>tipos_ea_esp</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_bis.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>bank-rate/Europe_Central_Bank_Rate.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>BIS</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>policy_rate</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>-1</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>25</value>
         </parameter>
       </parameters>
@@ -933,28 +933,28 @@
       <nr>0</nr>
       <xloc>400</xloc>
       <yloc>304</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_tipos_chn</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -965,42 +965,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>tipos_chn</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_bis.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>bank-rate/China_Central_Bank_Rate.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>BIS</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>policy_rate</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>-1</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>25</value>
         </parameter>
       </parameters>
@@ -1010,28 +1010,28 @@
       <nr>0</nr>
       <xloc>576</xloc>
       <yloc>304</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_tipos_jpn</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -1042,42 +1042,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>tipos_jpn</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_bis.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>bank-rate/Japan_Central_Bank_Rate.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>BIS</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>policy_rate</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>-1</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>25</value>
         </parameter>
       </parameters>
@@ -1087,28 +1087,28 @@
       <nr>0</nr>
       <xloc>752</xloc>
       <yloc>304</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>serie_vix</name>
-      <description/>
+      <description />
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_serie_macro.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -1119,42 +1119,42 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>SERIES</name>
-          <stream_name/>
+          <stream_name />
           <value>vix</value>
         </parameter>
         <parameter>
           <name>ADAPTER</name>
-          <stream_name/>
+          <stream_name />
           <value>adapt_yfinance_close.ktr</value>
         </parameter>
         <parameter>
           <name>SOURCE_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>yfinance_data/VIX_data.csv</value>
         </parameter>
         <parameter>
           <name>SOURCE</name>
-          <stream_name/>
+          <stream_name />
           <value>YF_VIX</value>
         </parameter>
         <parameter>
           <name>INDICATOR</name>
-          <stream_name/>
+          <stream_name />
           <value>VIX_level</value>
         </parameter>
         <parameter>
           <name>VALUE_MIN</name>
-          <stream_name/>
+          <stream_name />
           <value>0</value>
         </parameter>
         <parameter>
           <name>VALUE_MAX</name>
-          <stream_name/>
+          <stream_name />
           <value>150</value>
         </parameter>
       </parameters>
@@ -1164,30 +1164,30 @@
       <nr>0</nr>
       <xloc>928</xloc>
       <yloc>304</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>consolidar_fact_macro</name>
-      <description/>
+      <description />
       <type>TRANS</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <trans_object_id/>
+      <trans_object_id />
       <filename>${Internal.Entry.Current.Directory}/../transformations/macro_05_consolidar_fact.ktr</filename>
-      <transname/>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -1199,12 +1199,12 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>CLEAN_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}/transformed_data/macro/clean</value>
         </parameter>
         <parameter>
           <name>OUTPUT_FILE</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}/transformed_data/macro/fact_macro_observations.csv</value>
         </parameter>
       </parameters>
@@ -1213,42 +1213,42 @@
       <nr>0</nr>
       <xloc>1104</xloc>
       <yloc>320</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>Success</name>
-      <description/>
+      <description />
       <type>SUCCESS</type>
-      <attributes/>
+      <attributes />
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
       <xloc>1408</xloc>
       <yloc>608</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>preparar_postproceso</name>
-      <description/>
+      <description />
       <type>TRANS</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <trans_object_id/>
+      <trans_object_id />
       <filename>${Internal.Entry.Current.Directory}/../transformations/postprocess_arguments.ktr</filename>
-      <transname/>
+      <transname />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>Y</clear_rows>
       <clear_files>N</clear_files>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
       <cluster>N</cluster>
-      <slave_server_name/>
+      <slave_server_name />
       <set_append_logfile>N</set_append_logfile>
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
@@ -1260,22 +1260,22 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>SCRIPT_PATH</name>
-          <stream_name/>
+          <stream_name />
           <value>${Internal.Entry.Current.Directory}/../scripts/postprocess_data.py</value>
         </parameter>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>MODE</name>
-          <stream_name/>
+          <stream_name />
           <value>macro</value>
         </parameter>
         <parameter>
           <name>PYTHON_EXECUTABLE</name>
-          <stream_name/>
+          <stream_name />
           <value>${PYTHON_EXECUTABLE}</value>
         </parameter>
       </parameters>
@@ -1284,53 +1284,53 @@
       <nr>0</nr>
       <xloc>1100</xloc>
       <yloc>600</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
-      <name>generar_dimensiones_y_diagramas</name>
-      <description>Generate calendar and dimension SQL; macro mode also creates grouped box plots.</description>
+      <name>generar_diagramas_macro</name>
+      <description>Generate grouped macro box plots only.</description>
       <type>SHELL</type>
-      <attributes/>
+      <attributes />
       <filename>C:/Windows/System32/cmd.exe</filename>
-      <work_directory/>
+      <work_directory />
       <arg_from_previous>Y</arg_from_previous>
       <exec_per_row>Y</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
+      <logfile />
       <set_append_logfile>N</set_append_logfile>
-      <logext/>
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <insertScript>N</insertScript>
-      <script/>
+      <script />
       <loglevel>Basic</loglevel>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
       <xloc>1264</xloc>
       <yloc>608</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
     </entry>
     <entry>
       <name>preparar_catalogos</name>
       <description>Generate catalog CSVs from config and cached Wikidata before processing sources.</description>
       <type>JOB</type>
-      <attributes/>
+      <attributes />
       <specification_method>filename</specification_method>
-      <job_object_id/>
+      <job_object_id />
       <filename>${Internal.Entry.Current.Directory}/job_dimensiones.kjb</filename>
-      <jobname/>
-      <directory/>
+      <jobname />
+      <directory />
       <arg_from_previous>N</arg_from_previous>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
+      <logfile />
+      <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
       <loglevel>Basic</loglevel>
-      <slave_server_name/>
+      <slave_server_name />
       <wait_until_finished>Y</wait_until_finished>
       <follow_abort_remote>N</follow_abort_remote>
       <expand_remote_job>N</expand_remote_job>
@@ -1341,17 +1341,17 @@
         <pass_all_parameters>N</pass_all_parameters>
         <parameter>
           <name>DATA_DIR</name>
-          <stream_name/>
+          <stream_name />
           <value>${DATA_DIR}</value>
         </parameter>
         <parameter>
           <name>PYTHON_EXECUTABLE</name>
-          <stream_name/>
+          <stream_name />
           <value>${PYTHON_EXECUTABLE}</value>
         </parameter>
         <parameter>
           <name>MODE</name>
-          <stream_name/>
+          <stream_name />
           <value>catalogs</value>
         </parameter>
       </parameters>
@@ -1361,7 +1361,59 @@
       <nr>0</nr>
       <xloc>220</xloc>
       <yloc>40</yloc>
-      <attributes_kjc/>
+      <attributes_kjc />
+    </entry>
+    <entry>
+      <name>generar_dimensiones</name>
+      <description>Generate catalog CSVs from config and cached Wikidata before processing sources.</description>
+      <type>JOB</type>
+      <attributes />
+      <specification_method>filename</specification_method>
+      <job_object_id />
+      <filename>${Internal.Entry.Current.Directory}/job_dimensiones.kjb</filename>
+      <jobname />
+      <directory />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <slave_server_name />
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <expand_remote_job>N</expand_remote_job>
+      <create_parent_folder>N</create_parent_folder>
+      <pass_export>N</pass_export>
+      <run_configuration>Pentaho local</run_configuration>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>DATA_DIR</name>
+          <stream_name />
+          <value>${DATA_DIR}</value>
+        </parameter>
+        <parameter>
+          <name>PYTHON_EXECUTABLE</name>
+          <stream_name />
+          <value>${PYTHON_EXECUTABLE}</value>
+        </parameter>
+        <parameter>
+          <name>MODE</name>
+          <stream_name />
+          <value>dimensions</value>
+        </parameter>
+      </parameters>
+      <set_append_logfile>N</set_append_logfile>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1400</xloc>
+      <yloc>450</yloc>
+      <attributes_kjc />
     </entry>
   </entries>
   <hops>
@@ -1475,7 +1527,7 @@
     </hop>
     <hop>
       <from>consolidar_fact_macro</from>
-      <to>preparar_postproceso</to>
+      <to>generar_dimensiones</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -1484,7 +1536,7 @@
     </hop>
     <hop>
       <from>preparar_postproceso</from>
-      <to>generar_dimensiones_y_diagramas</to>
+      <to>generar_diagramas_macro</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
       <enabled>Y</enabled>
@@ -1492,7 +1544,7 @@
       <unconditional>N</unconditional>
     </hop>
     <hop>
-      <from>generar_dimensiones_y_diagramas</from>
+      <from>generar_diagramas_macro</from>
       <to>Success</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
@@ -1509,8 +1561,17 @@
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
     </hop>
+    <hop>
+      <from>generar_dimensiones</from>
+      <to>preparar_postproceso</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
   </hops>
   <notepads>
   </notepads>
-  <attributes/>
+  <attributes />
 </job>

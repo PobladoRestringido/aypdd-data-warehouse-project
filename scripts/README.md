@@ -3,36 +3,20 @@
 These scripts support the [Pentaho jobs](../jobs/README.md). During the normal
 ETL they run automatically through job Shell entries using `PYTHON_EXECUTABLE`.
 
-Python handles Wikidata requests, dimension/calendar/SQL generation and plotting.
-The time-series cleaning, return calculations, validation, deduplication and
-outlier detection are implemented in Pentaho transformations.
+Python handles Wikidata requests and plotting. Pentaho transformations prepare
+the dimensions, calendar, investment mapping, enrichment report and load SQL,
+as well as time-series cleaning, return calculations, validation, deduplication
+and outlier detection.
 
 ## Scripts
-
-### `prepare_dimensions.py`
-
-Reads the [configuration catalogs](../config/README.md), fills missing asset
-attributes with the saved Wikidata values and writes the dimensions, investment
-mapping and enrichment report. Catalog values already entered take precedence.
-
-It builds `dim_date.csv` from the earliest to latest available fact date, including
-weekends and leap days. It also generates `load_dimensions.sql` for MySQL.
-
-Options:
-
-- `--data-dir`: data root; defaults to the repository's data directory.
-- `--config-dir`: catalog directory; defaults to config/.
-- `--catalogs-only`: generate catalogs without requiring fact files.
-- `--refresh-wikidata`: download metadata before preparing the catalogs.
-
-Blank values and N/A become SQL NULL. The SQL inserts or updates dimension rows
-while preserving database-assigned keys. The script does not connect to MySQL.
 
 ### `enrich_wikidata.py`
 
 Reads each configured Wikidata entity and the properties mapped to existing
 asset columns. It downloads available inception, country and exchange values
-and saves them in `config/wikidata_snapshot.json`.
+and saves the source download in `config/wikidata_snapshot.json` and the values
+and provenance in `config/wikidata_snapshot.csv`. Pentaho reads this CSV and
+combines it with the reviewed catalogs to generate the dimensions.
 
 Only full-date inception values and unambiguous countries/exchanges are imported.
 Bitcoin does not request country metadata. Missing properties remain unfilled.
@@ -47,13 +31,12 @@ Receives a mode and the data directory from Pentaho:
 
 | Mode | Action |
 | --- | --- |
-| `catalogs` | Generate catalogs |
-| `refresh-wikidata` | Update Wikidata and generate catalogs |
-| `assets` or `dimensions` | Generate catalogs, calendar and dimension SQL |
-| `macro` | Generate dimensions/SQL and then macro box plots |
+| `refresh-wikidata` | Download Wikidata metadata; Pentaho prepares the catalogs afterwards |
+| `macro` | Generate macro box plots |
 
-Asset box plots are called separately by the asset job. Subprocess errors are
-returned to the parent job.
+Asset box plots are called separately by the asset job. This helper does not
+generate dimensions, calendar rows or SQL, or connect to MySQL. Subprocess errors
+are returned to the parent job.
 
 ### `diagrama_caja.py`
 

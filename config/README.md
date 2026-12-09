@@ -5,28 +5,32 @@ geography. Change the catalogs here rather than editing the generated dimensions
 
 | File | Contents |
 | --- | --- |
-| `assets.json` | Asset identifiers, tickers and known attributes using SQL column names |
-| `geographies.json` | Geography codes, countries, regions, continents and development classification |
-| `asset_geography.json` | Investment/reference geography assigned to each asset |
+| `assets.csv` | Asset identifiers, tickers and known attributes using SQL column names |
+| `geographies.csv` | Geography codes, countries, regions, continents and development classification |
+| `asset_geography.csv` | Investment/reference geography assigned to each asset |
 | `wikidata_assets.json` | Wikidata entity ID and properties to read for each asset |
-| `wikidata_snapshot.json` | Downloaded metadata used during normal, offline runs |
+| `wikidata_snapshot.json` | Saved Wikidata download with its source metadata |
+| `wikidata_snapshot.csv` | Downloaded values and provenance read by Pentaho during offline runs |
+
+The catalogs are CSV inputs so Pentaho can read and combine them directly with
+CSV input and lookup steps. No Python script prepares the dimensions.
 
 ## Asset attributes
 
 Use `0/1` for boolean flags and `YYYY-MM-DD` for dates. Leave unknown attributes
-empty or omit them. Use `N/A` for text attributes that do not apply. Unknown
+empty. Use `N/A` for text attributes that do not apply. Unknown
 exposure percentages must not be replaced with zero.
 
 For Bitcoin and VIX, zero country-portfolio exposure is a project convention
 because they do not represent a fund portfolio. It is not a measurement of their
 economic relationship with those countries.
 
-Values already supplied in `assets.json` take precedence over downloaded metadata.
-Country-based domicile attributes can be completed using `geographies.json`.
+Values already supplied in `assets.csv` take precedence over downloaded metadata.
+Country-based domicile attributes can be completed using `geographies.csv`.
 
 ## Investment geography
 
-`asset_geography.json` describes where the asset invests, not where the fund is
+`asset_geography.csv` describes where the asset invests, not where the fund is
 legally domiciled or where it trades. For example, SPY uses `USA` and EWJ uses
 `JPN`, even though both trade in USD. VIX uses `USA` as its reference market.
 

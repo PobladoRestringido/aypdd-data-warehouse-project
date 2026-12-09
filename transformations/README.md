@@ -71,11 +71,31 @@ It receives `OUTLIER_REPORT_FILE` for the flagged rows and writes **all** input
 observations to its main output. That output is then consolidated or used for
 plots. No winsorization is applied in the main ETL.
 
+## Shared dimensions
+
+The dimension job runs these native Pentaho transformations:
+
+| Transformation | Purpose |
+| --- | --- |
+| `dim_01_catalogos.ktr` | Read geography and investment-mapping CSV catalogs and write their prepared outputs |
+| `dim_02_assets.ktr` | Join assets, downloaded Wikidata values and country geography with Stream lookup steps; fill missing attributes and write `dim_asset.csv` |
+| `dim_03_enrichment_report.ktr` | Report the downloaded values actually used in the asset dimension |
+| `dim_04_rango_fechas.ktr` | Find minimum/maximum fact dates with Group by and pass the calendar range to the job |
+| `dim_05_fecha.ktr` | Generate one row per calendar day with Generate rows and Add sequence, calculate date attributes and write `dim_date.csv` |
+| `dim_06_sql.ktr` | Generate dimension INSERT/update statements from the prepared CSVs without executing SQL |
+
+Catalogs in `config/` use CSV so they can be read with standard Pentaho steps.
+Reviewed asset attributes take precedence over downloaded values. The SQL maps
+blank values and `N/A` to NULL, preserves zero and updates existing rows without
+changing database-assigned keys. Preparation does not require Python or a MySQL
+connection. Database loading remains a separate operation.
+
 ## Calling Python
 
 `postprocess_arguments.ktr` builds one ordered row of arguments from
 `SCRIPT_PATH`, `DATA_DIR`, `MODE` and `PYTHON_EXECUTABLE`. The job's Shell
-entry uses that row to execute the [Python helper](../scripts/README.md).
+entry uses that row to execute the [Python helper](../scripts/README.md) for
+Wikidata downloading or macro plotting. It does not prepare dimensions.
 `asset_06_boxplot_arguments.ktr` does the equivalent for asset box plots, using
 `INPUT_DIR`, `OUTPUT_DIR` and `ASSET_FILE`.
 
@@ -110,8 +130,8 @@ separately.
 
 ## Dimensions
 
-The input catalogs are in [config](../config/README.md). The jobs read these files
-and the saved Wikidata data to create `dim_asset.csv`,
+The CSV input catalogs are in [config](../config/README.md). The dimension
+transformations read these files and the saved Wikidata values to create `dim_asset.csv`,
 `dim_geography_of_analysis.csv` and `asset_geography.csv`. Change the config files
 instead of editing the generated CSVs.
 
@@ -147,6 +167,15 @@ to reports without removing or capping them. The asset detector uses daily
 returns; the macro detector uses each geography/indicator series.
 
 ## Verified run
+
+On 2026-12-08, the full `job_etl.kjb` was also run from copies of the original
+sources with the native dimension transformations. It finished without errors.
+All three dimension CSVs, the investment mapping and enrichment report retained
+the same columns and values. The two fact CSVs, VIX fear-category CSV and all 24
+outlier report files were byte-identical to the previous outputs. The run
+generated 13 asset box plots and 25 macro box plots. Dimension SQL was generated
+by Pentaho, with INSERT/update statements for 13 assets, 9 geographies and 13,439
+calendar dates; it was not executed against MySQL.
 
 On 2026-12-06, `job_etl.kjb` completed in Spoon using `DATA_DIR=data_prueba`
 (passed as an absolute path). The supplied log contained no errors and ended
@@ -202,10 +231,12 @@ not rerun as part of this verification.
 
 ## MySQL
 
-Select `financial_dw` and execute [the migration](../models/migrate_dimensions.sql)
-if the existing database needs it, then the generated `load_dimensions.sql`.
-The jobs generate this SQL but do not execute it against MySQL. Use the migration
-for an existing database; the structure dump contains `DROP TABLE` statements.
+For a fresh installation, create and select `financial_dw`, execute
+[the current structure](../models/asset_database_estructura.sql), and then execute
+the generated `load_dimensions.sql`. The jobs generate this SQL but do not
+execute it against MySQL. The structure script drops existing tables and their
+data. If the current tables already exist, select `financial_dw` and execute only
+`load_dimensions.sql` to insert or update their dimension rows.
 
 Fact CSVs keep their `date`, `asset_id` and `geo_code` columns for the RDF scripts.
 Database fact loading still needs key lookups and a MySQL connection.

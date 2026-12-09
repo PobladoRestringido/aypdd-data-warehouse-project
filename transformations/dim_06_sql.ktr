@@ -1,0 +1,1160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>dim_06_sql</name>
+    <description>Generate dimension INSERT statements from Pentaho-prepared CSVs; does not execute SQL.</description>
+    <extended_description />
+    <trans_version />
+    <trans_type>Normal</trans_type>
+    <trans_status>0</trans_status>
+    <directory>/</directory>
+    <parameters>
+      <parameter>
+        <name>DATA_DIR</name>
+        <default_value />
+        <description>DATA_DIR</description>
+      </parameter>
+      <parameter>
+        <name>CONFIG_DIR</name>
+        <default_value>${Internal.Transformation.Filename.Directory}/../config</default_value>
+        <description>CONFIG_DIR</description>
+      </parameter>
+    </parameters>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/12/01 12:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/01 12:00:00.000</modified_date>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>leer_dim_asset</from>
+      <to>sql_dim_asset</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>sql_dim_asset</from>
+      <to>seleccionar_dim_asset</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>seleccionar_dim_asset</from>
+      <to>ordenar_sentencias</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>leer_dim_geography_of_analysis</from>
+      <to>sql_dim_geography_of_analysis</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>sql_dim_geography_of_analysis</from>
+      <to>seleccionar_dim_geography_of_analysis</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>seleccionar_dim_geography_of_analysis</from>
+      <to>ordenar_sentencias</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>leer_dim_date</from>
+      <to>sql_dim_date</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>sql_dim_date</from>
+      <to>seleccionar_dim_date</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>seleccionar_dim_date</from>
+      <to>ordenar_sentencias</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>inicio</from>
+      <to>ordenar_sentencias</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>fin</from>
+      <to>ordenar_sentencias</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ordenar_sentencias</from>
+      <to>guardar_sql</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step_error_handling />
+  <slave-step-copy-partition-distribution />
+  <slave_transformation>N</slave_transformation>
+  <attributes />
+  <step>
+    <name>leer_dim_asset</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>N</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <filename>${DATA_DIR}/original_data/dimensions/dim_asset.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>N</newline_possible>
+    <format>mixed</format>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>asset_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>ticker</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>asset_class</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>sub_asset_class</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>currency_listed</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>creation_date</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>vehicle_type</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>replication_method</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>distribution_policy</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>bolsa_domicile</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>country_domicile</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>region_domicile</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>continent_domicile</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>development_domicile</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>spain_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>china_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>us_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>japan_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>canada_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>america_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>asia_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>europe_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>developed_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>emerging_exposure</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>is_global</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>is_commodity</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>sql_dim_asset</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>function sql_value(v) { return v == null || v == "" || v == "N/A" ? "NULL" : "'" + String(v).replace(/\\/g, "\\\\").replace(/'/g, "''") + "'"; }
+var sql_line = "INSERT INTO `dim_asset` (`asset_id`,`ticker`,`asset_class`,`sub_asset_class`,`currency_listed`,`creation_date`,`vehicle_type`,`replication_method`,`distribution_policy`,`bolsa_domicile`,`country_domicile`,`region_domicile`,`continent_domicile`,`development_domicile`,`spain_exposure`,`china_exposure`,`us_exposure`,`japan_exposure`,`canada_exposure`,`america_exposure`,`asia_exposure`,`europe_exposure`,`developed_exposure`,`emerging_exposure`,`is_global`,`is_commodity`) VALUES (" + [asset_id,ticker,asset_class,sub_asset_class,currency_listed,creation_date,vehicle_type,replication_method,distribution_policy,bolsa_domicile,country_domicile,region_domicile,continent_domicile,development_domicile,spain_exposure,china_exposure,us_exposure,japan_exposure,canada_exposure,america_exposure,asia_exposure,europe_exposure,developed_exposure,emerging_exposure,is_global,is_commodity].map(sql_value).join(",") + ") ON DUPLICATE KEY UPDATE `ticker`=COALESCE(VALUES(`ticker`),`ticker`),`asset_class`=COALESCE(VALUES(`asset_class`),`asset_class`),`sub_asset_class`=COALESCE(VALUES(`sub_asset_class`),`sub_asset_class`),`currency_listed`=COALESCE(VALUES(`currency_listed`),`currency_listed`),`creation_date`=COALESCE(VALUES(`creation_date`),`creation_date`),`vehicle_type`=COALESCE(VALUES(`vehicle_type`),`vehicle_type`),`replication_method`=COALESCE(VALUES(`replication_method`),`replication_method`),`distribution_policy`=COALESCE(VALUES(`distribution_policy`),`distribution_policy`),`bolsa_domicile`=COALESCE(VALUES(`bolsa_domicile`),`bolsa_domicile`),`country_domicile`=COALESCE(VALUES(`country_domicile`),`country_domicile`),`region_domicile`=COALESCE(VALUES(`region_domicile`),`region_domicile`),`continent_domicile`=COALESCE(VALUES(`continent_domicile`),`continent_domicile`),`development_domicile`=COALESCE(VALUES(`development_domicile`),`development_domicile`),`spain_exposure`=COALESCE(VALUES(`spain_exposure`),`spain_exposure`),`china_exposure`=COALESCE(VALUES(`china_exposure`),`china_exposure`),`us_exposure`=COALESCE(VALUES(`us_exposure`),`us_exposure`),`japan_exposure`=COALESCE(VALUES(`japan_exposure`),`japan_exposure`),`canada_exposure`=COALESCE(VALUES(`canada_exposure`),`canada_exposure`),`america_exposure`=COALESCE(VALUES(`america_exposure`),`america_exposure`),`asia_exposure`=COALESCE(VALUES(`asia_exposure`),`asia_exposure`),`europe_exposure`=COALESCE(VALUES(`europe_exposure`),`europe_exposure`),`developed_exposure`=COALESCE(VALUES(`developed_exposure`),`developed_exposure`),`emerging_exposure`=COALESCE(VALUES(`emerging_exposure`),`emerging_exposure`),`is_global`=COALESCE(VALUES(`is_global`),`is_global`),`is_commodity`=COALESCE(VALUES(`is_commodity`),`is_commodity`);";
+var sort_order = 1;</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <rename>sql_line</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>sort_order</name>
+        <rename>sort_order</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>350</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>seleccionar_dim_asset</name>
+    <type>SelectValues</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <rename>sql_line</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>sort_order</name>
+        <rename>sort_order</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>600</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>leer_dim_geography_of_analysis</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>N</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <filename>${DATA_DIR}/original_data/dimensions/dim_geography_of_analysis.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>N</newline_possible>
+    <format>mixed</format>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>geo_code</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>country</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>region</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>continent</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>development</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>300</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>sql_dim_geography_of_analysis</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>function sql_value(v) { return v == null || v == "" || v == "N/A" ? "NULL" : "'" + String(v).replace(/\\/g, "\\\\").replace(/'/g, "''") + "'"; }
+var sql_line = "INSERT INTO `dim_geography_of_analysis` (`geo_code`,`country`,`region`,`continent`,`development`) VALUES (" + [geo_code,country,region,continent,development].map(sql_value).join(",") + ") ON DUPLICATE KEY UPDATE `country`=COALESCE(VALUES(`country`),`country`),`region`=COALESCE(VALUES(`region`),`region`),`continent`=COALESCE(VALUES(`continent`),`continent`),`development`=COALESCE(VALUES(`development`),`development`);";
+var sort_order = 2;</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <rename>sql_line</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>sort_order</name>
+        <rename>sort_order</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>350</xloc>
+      <yloc>300</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>seleccionar_dim_geography_of_analysis</name>
+    <type>SelectValues</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <rename>sql_line</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>sort_order</name>
+        <rename>sort_order</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>600</xloc>
+      <yloc>300</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>leer_dim_date</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>N</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <filename>${DATA_DIR}/original_data/dimensions/dim_date.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>N</newline_possible>
+    <format>mixed</format>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>date_key</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>day</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>week_day</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>month</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>quarter</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>year</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>450</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>sql_dim_date</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>function sql_value(v) { return v == null || v == "" || v == "N/A" ? "NULL" : "'" + String(v).replace(/\\/g, "\\\\").replace(/'/g, "''") + "'"; }
+var sql_line = "INSERT INTO `dim_date` (`date_key`,`day`,`week_day`,`month`,`quarter`,`year`) VALUES (" + [date_key,day,week_day,month,quarter,year].map(sql_value).join(",") + ") ON DUPLICATE KEY UPDATE `day`=COALESCE(VALUES(`day`),`day`),`week_day`=COALESCE(VALUES(`week_day`),`week_day`),`month`=COALESCE(VALUES(`month`),`month`),`quarter`=COALESCE(VALUES(`quarter`),`quarter`),`year`=COALESCE(VALUES(`year`),`year`);";
+var sort_order = 3;</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <rename>sql_line</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>sort_order</name>
+        <rename>sort_order</rename>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>350</xloc>
+      <yloc>450</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>seleccionar_dim_date</name>
+    <type>SelectValues</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <rename>sql_line</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>sort_order</name>
+        <rename>sort_order</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>600</xloc>
+      <yloc>450</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>inicio</name>
+    <type>RowGenerator</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif>-- Select financial_dw; tables must already match models/asset_database_estructura.sql.
+START TRANSACTION;</nullif>
+      </field>
+      <field>
+        <name>sort_order</name>
+        <type>Integer</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif>0</nullif>
+      </field>
+    </fields>
+    <limit>1</limit>
+    <never_ending>N</never_ending>
+    <interval_in_ms />
+    <row_time_field />
+    <last_time_field />
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>600</xloc>
+      <yloc>50</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>fin</name>
+    <type>RowGenerator</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif>COMMIT;</nullif>
+      </field>
+      <field>
+        <name>sort_order</name>
+        <type>Integer</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif>4</nullif>
+      </field>
+    </fields>
+    <limit>1</limit>
+    <never_ending>N</never_ending>
+    <interval_in_ms />
+    <row_time_field />
+    <last_time_field />
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>600</xloc>
+      <yloc>600</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>ordenar_sentencias</name>
+    <type>SortRows</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>asset_fact</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory />
+    <compress>N</compress>
+    <compress_variable />
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>sort_order</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>sql_line</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>900</xloc>
+      <yloc>300</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>guardar_sql</name>
+    <type>TextFileOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <separator />
+    <enclosure />
+    <enclosure_forced>N</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>N</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <compression>None</compression>
+    <encoding>UTF-8</encoding>
+    <endedLine />
+    <fileNameInField>N</fileNameInField>
+    <fileNameField />
+    <create_parent_folder>Y</create_parent_folder>
+    <file>
+      <name>${DATA_DIR}/transformed_data/dimensions/load_dimensions.sql</name>
+      <servlet_output>N</servlet_output>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extention />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <date_time_format />
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+      <splitevery />
+    </file>
+    <fields>
+      <field>
+        <name>sql_line</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>1200</xloc>
+      <yloc>300</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+</transformation>

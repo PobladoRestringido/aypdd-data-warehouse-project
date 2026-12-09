@@ -1,84 +1,61 @@
-# visualization/
+# Financial visualizations
 
-Charts and dashboards that turn the raw macro series in `fact_macro_observations.csv` into
-answers to specific questions. Each file here is self-contained: it loads the CSV, derives
-its own indicators, and saves a single image. Nothing in this folder feeds back into the
-data pipeline — it's the last mile, read-only.
+These notebooks read the fact CSVs produced by the Pentaho ETL. They derive
+monthly series for analysis without modifying the facts, dimensions or RDF files.
+They are run separately from `jobs/job_etl.kjb`.
 
----
+## Inflation during crises
 
-## `crisis_inflation.py` → `crisis_inflation.png`
+`crisis_and_inflation.ipynb` answers: **Do crisis periods come with higher inflation?**
 
-**Question it answers:** *Do crisis periods often come with high inflation?*
+The **last cell is the final version**. It includes its own imports, data
+preparation and plotting code, so it can be run in a fresh kernel. Earlier cells
+and their outputs are retained as development history; they are not the current
+analysis and do not need to be executed. There is no `crisis_inflation.py` script.
 
-**Short answer:** Not really. The chart shows a weak link (correlation ≈ +0.1) between
-market stress and inflation, and that the largest inflation episodes in the sample happen
-outside crisis windows.
+The final cell reads `data/transformed_data/macro/fact_macro_observations.csv` and:
 
-**What it does**
+- Aggregates daily US VIX observations to a monthly mean.
+- Builds monthly inflation series from `CPI_level`, which contains year-on-year
+  percentage changes, rather than a price-index level.
+- Uses annual real GDP growth to label each country's months, carrying each
+  annual crisis flag forward within the year.
+- Keeps two separate definitions: a **local crisis** is negative GDP growth for
+  that geography; a **global crisis** is monthly-average VIX **at least 30**.
+  Missing crisis flags are treated as false in the current calculation.
+- Draws a VIX timeline and two box-plot panels comparing inflation in calm and
+  crisis periods. The box plots show medians, means, individual observations and
+  1.5-IQR whiskers; the timeline shades global-crisis months.
 
-- Reshapes the mixed-frequency CSV into a monthly panel: daily VIX → monthly average,
-  monthly CPI → as-is, annual GDP → year-start snapshot.
-- Flags a **crisis month** when the monthly-average VIX ≥ 25 *or* any economy is in a GDP
-  contraction.
-- Renders three linked panels in a dark neon theme:
-  1. **Timeline** — VIX with US CPI overlaid and crisis periods shaded.
-  2. **Scatter** — VIX vs. CPI across six economies, with a binned median trend.
-  3. **Heatmap** — CPI by country and month, with a crisis rug along the top.
-- Prints a median/mean inflation table for crisis vs. calm months to the console.
+The final chart uses a light background with blue for calm periods and red for
+crisis periods. The cell displays it and overwrites `crisis_inflation.png` at
+200 dpi. The PNG is the exported version of this final cell.
 
-**How's "crisis" defined?**
-We define a crisis as:
-- A VIX level > 25.
-- Any country's GDP contracting
-simultaneously
+With the current fact CSV, pooled median inflation is 2.18% in local calm periods
+versus 0.96% in local crises, and 2.11% in global calm periods versus 1.50% in
+global crises. The correlation between monthly VIX and inflation is about -0.10.
+These are descriptive comparisons across the available country-month
+observations; they do not establish that crises cause lower inflation.
 
-**Run it**
+## Asset performance during crises
 
-```bash
-python visualization/crisis_inflation.py
-```
+`crisis_and_asset_performance.ipynb` reads both fact CSVs:
 
-Crisis–Inflation Analysis Redesign
-The original analysis defined crisis periods as:
+- `data/transformed_data/assets/fact_asset_performance.csv`
+- `data/transformed_data/macro/fact_macro_observations.csv`
 
-VIX above a threshold, OR
-any economy experiencing negative GDP growth.
-This mixed global and local signals and made interpretation difficult.
+It uses monthly VIX to identify global-crisis periods and derives monthly asset
+returns from month-end prices. It exports `crisis_asset_performance.png`. This
+notebook is independent of the historical inflation cells.
 
-The analysis was redesigned using two independent crisis definitions:
+## Running the notebooks
 
-Local crisis
-A country is considered to be in crisis when its own GDP growth is negative:
+Install Jupyter support together with `numpy`, `pandas` and `matplotlib`. Open
+the notebooks with `visualization/` as the working directory. For inflation,
+execute only the last cell; it also supports the repository root as the working
+directory. The asset notebook uses paths relative to `visualization/`.
 
-GDP < 0
-
-This allows country-specific comparisons between recession and non-recession periods.
-
-Global crisis
-A global crisis is defined as:
-
-VIX >= 30
-
-This captures periods of elevated worldwide financial stress.
-
-New visualizations
-The previous VIX-versus-inflation scatter plot was replaced by:
-
-Global crisis timeline
-
-VIX evolution over time.
-Highlighted periods where VIX >= 30.
-Local crisis inflation comparison
-
-Boxplots comparing inflation during GDP contractions versus normal periods.
-Global crisis inflation comparison
-
-Boxplots comparing inflation during high-VIX periods versus normal periods.
-Main findings
-Across the analyzed countries:
-
-Median inflation during local crises was lower than during non-crisis periods.
-Median inflation during global crises was lower than during non-crisis periods.
-Correlation between VIX and inflation was weakly negative (-0.10).
-These results suggest that crisis periods are not generally associated with unusually high inflation in the analyzed dataset.
+The notebooks read the main `data/` results. A job run into a test directory does
+not switch these inputs automatically. Change the input path explicitly when
+analyzing test results. No Internet connection or SQL database is needed to draw
+the charts from the existing fact CSVs.

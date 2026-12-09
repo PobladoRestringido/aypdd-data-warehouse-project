@@ -1,0 +1,10 @@
+geo_code,country,region,continent,development
+USA,United States,Northern America,America,Developed
+CAN,Canada,Northern America,America,Developed
+CHN,China,Eastern Asia,Asia,Emerging
+JPN,Japan,Eastern Asia,Asia,Developed
+ESP,Spain,Southern Europe,Europe,Developed
+EA,N/A,Euro Area,Europe,Developed
+GLOBAL,N/A,Global,Global,Mixed
+EUROPE,N/A,Europe,Europe,Developed
+EMERGING_GLOBAL,N/A,Global,Global,Emerging

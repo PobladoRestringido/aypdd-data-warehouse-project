@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>dim_04_rango_fechas</name>
+    <description>Find available fact date limits and pass the calendar range to the parent job.</description>
+    <extended_description />
+    <trans_version />
+    <trans_type>Normal</trans_type>
+    <trans_status>0</trans_status>
+    <directory>/</directory>
+    <parameters>
+      <parameter>
+        <name>DATA_DIR</name>
+        <default_value />
+        <description>DATA_DIR</description>
+      </parameter>
+      <parameter>
+        <name>CONFIG_DIR</name>
+        <default_value>${Internal.Transformation.Filename.Directory}/../config</default_value>
+        <description>CONFIG_DIR</description>
+      </parameter>
+    </parameters>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/12/01 12:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/01 12:00:00.000</modified_date>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>leer_fechas_facts</from>
+      <to>limites_fechas</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>limites_fechas</from>
+      <to>calcular_rango</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>calcular_rango</from>
+      <to>pasar_rango_al_job</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step_error_handling />
+  <slave-step-copy-partition-distribution />
+  <slave_transformation>N</slave_transformation>
+  <attributes />
+  <step>
+    <name>leer_fechas_facts</name>
+    <type>TextFileInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <accept_filenames>N</accept_filenames>
+    <passing_through_fields>N</passing_through_fields>
+    <accept_field />
+    <accept_stepname />
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <enclosure_breaks>N</enclosure_breaks>
+    <escapechar />
+    <header>Y</header>
+    <nr_headerlines>1</nr_headerlines>
+    <footer>N</footer>
+    <nr_footerlines>1</nr_footerlines>
+    <line_wrapped>N</line_wrapped>
+    <nr_wraps>1</nr_wraps>
+    <layout_paged>N</layout_paged>
+    <nr_lines_per_page>80</nr_lines_per_page>
+    <nr_lines_doc_header>0</nr_lines_doc_header>
+    <noempty>Y</noempty>
+    <include>N</include>
+    <include_field />
+    <rownum>N</rownum>
+    <rownumByFile>N</rownumByFile>
+    <rownum_field />
+    <format>mixed</format>
+    <encoding>UTF-8</encoding>
+    <length>Characters</length>
+    <add_to_result_filenames>Y</add_to_result_filenames>
+    <file>
+      <name>${DATA_DIR}/transformed_data</name>
+      <filemask>fact_.*\.csv</filemask>
+      <exclude_filemask />
+      <file_required>N</file_required>
+      <include_subfolders>Y</include_subfolders>
+      <type>CSV</type>
+      <compression>None</compression>
+    </file>
+    <filters />
+    <fields>
+      <field>
+        <name>date</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+    </fields>
+    <limit>0</limit>
+    <error_ignored>N</error_ignored>
+    <skip_bad_files>N</skip_bad_files>
+    <file_error_field />
+    <file_error_message_field />
+    <error_line_skipped>N</error_line_skipped>
+    <error_count_field />
+    <error_fields_field />
+    <error_text_field />
+    <bad_line_files_destination_directory />
+    <bad_line_files_extension>warning</bad_line_files_extension>
+    <error_line_files_destination_directory />
+    <error_line_files_extension>error</error_line_files_extension>
+    <line_number_files_destination_directory />
+    <line_number_files_extension>line</line_number_files_extension>
+    <date_format_lenient>Y</date_format_lenient>
+    <date_format_locale>en_US</date_format_locale>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>limites_fechas</name>
+    <type>GroupBy</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>360</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <all_rows>N</all_rows>
+    <ignore_aggregate>N</ignore_aggregate>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>dim</prefix>
+    <add_linenr>N</add_linenr>
+    <give_back_row>Y</give_back_row>
+    <group />
+    <fields>
+      <field>
+        <aggregate>min_date</aggregate>
+        <subject>date</subject>
+        <type>MIN</type>
+        <value />
+      </field>
+      <field>
+        <aggregate>max_date</aggregate>
+        <subject>date</subject>
+        <type>MAX</type>
+        <value />
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>calcular_rango</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>if (min_date == null || max_date == null) throw new Error("Generate a fact CSV before creating the calendar.");
+function utc_date(s) { var p = String(s).split("-"); return Date.UTC(Number(p[0]), Number(p[1])-1, Number(p[2])); }
+var calendar_start = String(min_date);
+var calendar_days = String(Math.round((utc_date(max_date) - utc_date(min_date)) / 86400000) + 1);</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>calendar_start</name>
+        <rename>calendar_start</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>calendar_days</name>
+        <rename>calendar_days</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>620</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>pasar_rango_al_job</name>
+    <type>SetVariable</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>880</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <fields>
+      <field>
+        <field_name>calendar_start</field_name>
+        <variable_name>CALENDAR_START</variable_name>
+        <variable_type>PARENT_JOB</variable_type>
+        <default_value />
+      </field>
+      <field>
+        <field_name>calendar_days</field_name>
+        <variable_name>CALENDAR_DAYS</variable_name>
+        <variable_type>PARENT_JOB</variable_type>
+        <default_value />
+      </field>
+    </fields>
+    <use_formatting>N</use_formatting>
+  </step>
+</transformation>

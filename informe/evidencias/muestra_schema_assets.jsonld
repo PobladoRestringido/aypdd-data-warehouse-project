@@ -1,0 +1,56 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/dataset/assets",
+      "name": "Precios y volúmenes de activos",
+      "temporalCoverage": "1990-01-02/2026-10-17",
+      "spatialCoverage": {
+        "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/geo/USA"
+      },
+      "variableMeasured": {
+        "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/var/close_price"
+      }
+    },
+    {
+      "@type": "Country",
+      "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/geo/USA",
+      "name": "United States",
+      "identifier": "USA",
+      "sameAs": "http://www.wikidata.org/entity/Q30"
+    },
+    {
+      "@type": "FinancialProduct",
+      "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/asset/SPY",
+      "name": "SPDR S&P 500 ETF Trust",
+      "identifier": "SPY",
+      "tickerSymbol": "SPY",
+      "category": "ETF",
+      "sameAs": "http://www.wikidata.org/entity/Q17082716"
+    },
+    {
+      "@type": "StatisticalVariable",
+      "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/var/close_price",
+      "name": "Precio de cierre",
+      "description": "Precio de cierre del activo en la fecha de observación"
+    },
+    {
+      "@type": "Observation",
+      "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/obs/SPY/close_price/2026-10-07",
+      "observationAbout": {
+        "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/asset/SPY"
+      },
+      "locationCreated": {
+        "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/geo/USA"
+      },
+      "variableMeasured": {
+        "@id": "https://github.com/PobladoRestringido/aypdd-data-warehouse-project/kg/var/close_price"
+      },
+      "observationDate": "2026-10-07",
+      "observationPeriod": "P1D",
+      "value": 777.219970703125,
+      "unitText": "USD"
+    }
+  ]
+}

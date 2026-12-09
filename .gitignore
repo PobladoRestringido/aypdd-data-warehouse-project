@@ -241,7 +241,25 @@ testing.ipynb
 /data.zip
 
 # Local comparison report (not an ETL result).
-/output/pdf/informe_completo_cambios_github_local.pdf
+/informe/archivo/informe_completo_cambios_github_local.pdf
+
+# Local report build files and previous visual reviews.
+/informe/auxiliares/
+/informe/*.aux
+/informe/*.bbl
+/informe/*.blg
+/informe/*.fdb_latexmk
+/informe/*.fls
+/informe/*.out
+/informe/*.synctex.gz
+/informe/*.toc
+/informe/*Notes.bib
+
+# Original report drafts are kept locally; the final PDF and LaTeX are published.
+/informe/originales/
+
+# Course assignment supplied by the professor; not part of the project delivery.
+/33671_TEO1_POR1.2_ Enunciado de la práctica _ Moodle UA 26-27.pdf
 
 # Local documentation backup; published ETL instructions are in transformations/README.md.
 /docs/

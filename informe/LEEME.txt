@@ -1,0 +1,112 @@
+INFORME EN LATEX
+
+Archivo principal: informe_practica.tex
+Imágenes: figuras/
+
+El formato usa article e icml2026.sty, tomado de la plantilla de la práctica 2
+de Fundamentos del Aprendizaje Automático: fuente Times, dos columnas y títulos
+alineados a la izquierda. Hay una portada independiente con los cuatro nombres,
+una página de índice y un cuerpo de hasta 10 páginas. Las referencias empiezan
+en páginas R-1, R-2, etc., fuera del recuento del contenido.
+Los diagramas y gráficos son figuras flotantes, referenciadas desde el texto
+para que este pueda continuar sin forzar saltos de página. El registro de
+compilación imprime BODY_PAGES con el número de páginas del cuerpo.
+
+Para compilar, abre una terminal en esta carpeta y ejecuta tres veces:
+
+pdflatex -interaction=nonstopmode informe_practica.tex
+
+También puedes usar:
+
+latexmk -pdf informe_practica.tex
+
+En Overleaf, selecciona informe_practica.tex como documento principal y pdfLaTeX
+como compilador. Deben conservarse icml2026.sty y la carpeta figuras junto al
+archivo principal.
+
+El contenido se ha reescrito a partir del informe original para explicar los
+activos, macros, dimensiones y resultados con una redacción más continua.
+Los originales se conservan en originales/. Las figuras conceptual y lógica
+proceden de models/; no contienen CAPE. La leyenda del modelo lógico del informe
+usa «clave ajena». El modelo editable no se ha modificado en esta revisión.
+Los enlaces azules remiten a los archivos entregados en la rama main de GitHub.
+La cabecera incluye a Mohamed Arahouani Khallada, Pablo Reig Sánchez,
+Julio Alfonso de la Torre León y Jorge Izquierdo Baeza.
+
+informe_practica.pdf es el informe compilado. El ZIP contiene el LaTeX, las figuras,
+estas instrucciones y el PDF para poder abrirlo en otro equipo o en Overleaf.
+archivo/ conserva el informe anterior de cambios del repositorio.
+auxiliares/ conserva los archivos de compilación y revisiones anteriores.
+
+CAPTURAS
+
+Las seis capturas proporcionadas se conservan en figuras/ y se insertan en el
+informe. Estas instrucciones permiten repetirlas si se actualiza el proyecto.
+Mantén visibles los nombres y los resultados.
+
+1. captura_job_etl.png
+   Abre jobs/job_etl.kjb en Spoon, muestra el lienzo completo con Start, assets,
+   macro y Success, y recorta la captura al flujo.
+2. captura_asset_02.png
+   Abre transformations/asset_02_prepare_fact_and_returns.ktr. Captura sus dos
+   ramas: escritura de la fact y preparación de los retornos para outliers.
+3. captura_dim_02.png
+   Abre transformations/dim_02_assets.ktr. Captura las búsquedas de Wikidata,
+   el completado de atributos y la escritura de la dimensión. Puedes ajustar el
+   zoom o la distribución visual en Spoon; no cambies pasos ni parámetros.
+4. captura_wikidata.png
+   En https://query.wikidata.org muestra la consulta SPARQL y la tabla de
+   resultados de coordenadas. El archivo rdf/wiki_coordenadas.csv contiene los
+   datos guardados. Si conserváis la consulta original, utiliza esa misma.
+   Esta consulta reproduce la selección de entidades y propiedad que se necesita
+   para documentar la extracción; ejecútala en la web antes de hacer la captura:
+
+   SELECT ?item ?itemLabel ?coord WHERE {
+     VALUES ?item { wd:Q16 wd:Q17 wd:Q29 wd:Q30 wd:Q148 wd:Q8268 }
+     OPTIONAL { ?item wdt:P625 ?coord. }
+     SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+   }
+5. captura_schema_macro.png
+   Abre https://validator.schema.org, selecciona «Code Snippet», pega el contenido
+   de informe/evidencias/muestra_schema.jsonld y ejecuta la comprobación. Captura los elementos
+   detectados y los recuentos de errores y advertencias.
+6. captura_schema_assets.png
+   Repite el paso anterior con informe/evidencias/muestra_schema_assets.jsonld.
+
+En Windows puedes usar Win+Mayús+S y guardar los recortes con esos nombres.
+No se han creado capturas simuladas ni resultados de validación inventados.
+Los scripts validar_tripletas_*.py generan muestras JSON-LD y comprueban los
+grafos, pero no consultan por sí mismos el validador web de Schema.org.
+
+EVIDENCIAS
+
+evidencias/ contiene el log original de la prueba de Pentaho del 9 de diciembre
+y las verificaciones de archivos y de valores RDF. Las salidas de los dos
+validadores existentes se conservan también aquí tras su ejecución.
+Son resultados de comprobaciones existentes, no nuevas transformaciones.
+
+REVISIÓN DEL ENUNCIADO
+
+La memoria describe el problema y las 4W, objetivos, casos de uso y métricas;
+necesidades, calidad y selección de datos; modelos conceptual, lógico y físico;
+limpieza, nulos, redundancia, nuevas características, enriquecimiento, outliers,
+validación y flujo; RDF; las dos visualizaciones, resultados y conclusiones.
+La reproducción y los archivos de código y resultados se enlazan a GitHub.
+
+La licencia MIT del proyecto está en LICENSE. Las capturas del validador muestran
+cero errores y cero advertencias para la muestra macro, y cero errores y dos
+advertencias para activos. No se han corregido las tripletas en esta revisión.
+La carga de las facts en MySQL no está implementada y no puede acreditarse solo
+con redacción.
+
+La carga manual de las dimensiones está documentada en el apartado 4.8.
+models/financial_dw_completo.sql contiene la estructura y los registros cargados:
+13 activos, 9 geografías y 13.439 fechas. Las dos facts están vacías en esa copia.
+evidencias/verificacion_carga_dimensiones_2026-12-09.json conserva la revisión de
+la exportación; el modelo models/diagrama_logico.mwb coincide con la estructura.
+
+Para crear una base nueva se crea y selecciona financial_dw, se ejecuta
+models/asset_database_estructura.sql y después load_dimensions.sql. El script
+de estructura elimina las tablas existentes; no se usa para recargar filas.
+Para recargar las dimensiones en tablas actuales se ejecuta solo el archivo
+load_dimensions.sql. No se requiere un script de migración.

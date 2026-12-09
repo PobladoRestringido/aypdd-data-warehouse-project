@@ -1,0 +1,19 @@
+El fichero ttl se lee sin errores
+
+Nº observaciones == celdas con valor True (160156 vs 160156)
+geografias == 5 False (2)
+activos == 13 True (13)
+variables == 2 True (2)
+Todas las observaciones tienen observationAbout True. Faltan 0
+Todas las observaciones tienen locationCreated True. Faltan 0
+Todas las observaciones tienen variableMeasured True. Faltan 0
+Todas las observaciones tienen observationDate True. Faltan 0
+Todas las observaciones tienen observationPeriod True. Faltan 0
+Todas las observaciones tienen value True. Faltan 0
+Todas las observaciones tienen unitText True. Faltan 0
+Ninguna observación contiene dos valores True. Hay 0 dobles
+Conteo, suma, min y max coinciden por (asset, variable) True
+Combinaciones comparadas 26 con 0 diferencias
+BTC-USD close 2026-10-17 = 81382.1484375 True, valor = 81382.1484375
+Generado muestra_schema_assets.jsonld
+Comprobar en https://validator.schema.org

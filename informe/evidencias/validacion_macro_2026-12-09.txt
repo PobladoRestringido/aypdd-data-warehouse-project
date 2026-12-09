@@ -1,0 +1,19 @@
+El fichero ttl se lee sin errores
+
+Nº observaciones == nº celdas con valor True
+geografias == 6 True
+variables == 5 True
+Todas las observaciones tienen observationAbout True. Faltan 0
+Todas las observaciones tienen variableMeasured True. Faltan 0
+Todas las observaciones tienen observationDate True. Faltan 0
+Todas las observaciones tienen observationPeriod True. Faltan 0
+Todas las observaciones tienen value True. Faltan 0
+Todas las observaciones tienen unitText True. Faltan 0
+Ninguna observacion contiene dos valores True. Hay 0 dobles
+Conteo, suma, minimo y maximo coinciden en cada permutacion geo-variable True
+Combinaciones comparadas 25 con 0 diferencias
+Inflación de España en 2022-07 = 10.77025 True, valor = 10.77025
+5 geografias con coordenadas excepto la zona euro True
+Europa sin coordenadas False
+Generado el archivo .jsonld
+Comprobar archivo en https://validator.schema.org

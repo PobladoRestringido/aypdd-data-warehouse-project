@@ -1,5 +1,6 @@
 """Download the available asset metadata from Wikidata."""
 
+import csv
 import json
 import time
 import urllib.request
@@ -63,6 +64,18 @@ def refresh(config_dir=ROOT / "config"):
     # Keep the previous download if an earlier HTTP request failed.
     (config_dir / "wikidata_snapshot.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # This CSV is downloaded source metadata, not a dimension table.
+    with (config_dir / "wikidata_snapshot.csv").open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=[
+            "asset_id", "column", "property", "value", "retrieved_at", "source_url",
+        ])
+        writer.writeheader()
+        for asset, source in data["assets"].items():
+            for column, claim in source["fields"].items():
+                writer.writerow({"asset_id": asset, "column": column,
+                                 "property": claim["property"], "value": claim["value"],
+                                 "retrieved_at": data["retrieved_at"], "source_url": source["source_url"]})
 
 
 if __name__ == "__main__":

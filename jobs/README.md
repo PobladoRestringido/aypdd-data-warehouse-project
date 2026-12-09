@@ -10,11 +10,14 @@ job_etl.kjb
        -> job_dimensiones.kjb (MODE=catalogs)
        -> clean_all_junk_rows_in_yfinance_data.kjb
        -> job_serie_asset.kjb (once per asset)
-       -> consolidate asset facts, create box plots and dimension SQL
+       -> consolidate asset facts and create box plots
+       -> job_dimensiones.kjb (MODE=dimensions)
   -> job_limpieza_macro.kjb
        -> job_dimensiones.kjb (MODE=catalogs)
        -> job_serie_macro.kjb (once per configured series)
-       -> consolidate macro facts, create box plots and dimension SQL
+       -> consolidate macro facts
+       -> job_dimensiones.kjb (MODE=dimensions)
+       -> create macro box plots
 ```
 
 Source CSVs and [../config](../config/README.md) must be available before running.
@@ -89,6 +92,12 @@ limits to `job_serie_macro.kjb`.
 `dimensions` is the default when running the dimension job by itself and needs
 at least one available fact CSV. Each main pipeline calls `catalogs` before it
 processes source data and generates the full dimension outputs at the end.
+
+Dimension preparation is implemented in the six `dim_01` through `dim_06`
+[Pentaho transformations](../transformations/README.md#shared-dimensions).
+They read CSV catalogs, join downloaded Wikidata values, generate calendar rows
+and write dimension CSVs and SQL. Python is used only for downloading Wikidata
+and plotting; `MODE=catalogs` and `MODE=dimensions` do not invoke Python.
 
 Outlier detection preserves the observations and copies anomalies to reports.
 Validation rejections and duplicates have separate reports. The jobs generate

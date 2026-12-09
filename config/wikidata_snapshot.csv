@@ -1,0 +1,5 @@
+asset_id,column,property,value,retrieved_at,source_url
+SPY,creation_date,P571,1993-01-22,2026-12-05T00:31:00.105145+00:00,https://www.wikidata.org/wiki/Special:EntityData/Q17082716.json
+SPY,country_domicile,P17,United States,2026-12-05T00:31:00.105145+00:00,https://www.wikidata.org/wiki/Special:EntityData/Q17082716.json
+BTC-USD,creation_date,P571,2009-01-03,2026-12-05T00:31:00.105145+00:00,https://www.wikidata.org/wiki/Special:EntityData/Q131723.json
+GLD,bolsa_domicile,P414,New York Stock Exchange,2026-12-05T00:31:00.105145+00:00,https://www.wikidata.org/wiki/Special:EntityData/Q2207539.json

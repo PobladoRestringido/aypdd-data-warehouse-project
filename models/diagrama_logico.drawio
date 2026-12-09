@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="app.diagrams.net" agent="Claude" pages="2">
-  <diagram name="Logico" id="gQ19MpxGW06Tm3Rk3zwF">
+  <diagram name="Lógico" id="gQ19MpxGW06Tm3Rk3zwF">
     <mxGraphModel dx="663" dy="495" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1600" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -35,32 +35,32 @@
         <mxCell id="_QW3xlm4DVhmy50tPV-U-2" parent="_QW3xlm4DVhmy50tPV-U-1" style="align=left;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;fontSize=12;verticalAlign=top;rotatable=0;part=1;html=1;whiteSpace=wrap;" value="date_key : INT UNSIGNED [PK, FK, NOT NULL]&lt;br&gt;geography_key : INT UNSIGNED [PK, FK, NOT NULL]&lt;br&gt;VIX_level : DECIMAL(24,8) [NULL]&lt;br&gt;CPI_level : DECIMAL(24,8) [NULL]&lt;br&gt;policy_rate : DECIMAL(24,8) [NULL]&lt;br&gt;unemployment_level : DECIMAL(24,8) [NULL]&lt;br&gt;GDP : DECIMAL(24,8) [NULL]" vertex="1">
           <mxGeometry height="176" width="330" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="DGWFG-bfRDfl17edOGcW-3" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.12;entryX=0;entryY=0.45;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : N">
+        <mxCell id="DGWFG-bfRDfl17edOGcW-3" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.12;entryX=0;entryY=0.45;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : 0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="DGWFG-bfRDfl17edOGcW-10" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0;exitY=0.45;entryX=1;entryY=0.35;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : N">
+        <mxCell id="DGWFG-bfRDfl17edOGcW-10" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0;exitY=0.45;entryX=1;entryY=0.35;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : 0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="DGWFG-bfRDfl17edOGcW-8" edge="1" parent="1" source="DGWFG-bfRDfl17edOGcW-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : N">
+        <mxCell id="DGWFG-bfRDfl17edOGcW-8" edge="1" parent="1" source="DGWFG-bfRDfl17edOGcW-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="aYoifL8LzDrUye7YYoJc-18" value="1 : 0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="_QW3xlm4DVhmy50tPV-U-3" edge="1" parent="1" source="DGWFG-bfRDfl17edOGcW-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="_QW3xlm4DVhmy50tPV-U-1" value="1 : N">
+        <mxCell id="_QW3xlm4DVhmy50tPV-U-3" edge="1" parent="1" source="DGWFG-bfRDfl17edOGcW-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="_QW3xlm4DVhmy50tPV-U-1" value="1 : 0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="_QW3xlm4DVhmy50tPV-U-4" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=1;entryY=0.45;" target="_QW3xlm4DVhmy50tPV-U-1" value="1 : N">
+        <mxCell id="_QW3xlm4DVhmy50tPV-U-4" edge="1" parent="1" source="aYoifL8LzDrUye7YYoJc-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=1;entryY=0.45;" target="_QW3xlm4DVhmy50tPV-U-1" value="1 : 0..N">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1255" y="1140" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="aYoifL8LzDrUye7YYoJc-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div style=&quot;color: rgb(0, 0, 0); text-align: start; font-family: &amp;quot;Segoe UI&amp;quot;; line-height: 20px;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Grain:&lt;/b&gt; One row per Asset x Date x Geography of Analysis&lt;/font&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="aYoifL8LzDrUye7YYoJc-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div style=&quot;color: rgb(0, 0, 0); text-align: start; font-family: &amp;quot;Segoe UI&amp;quot;; line-height: 20px;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Grano:&lt;/b&gt; Una fila por activo x fecha x geografía de análisis&lt;/font&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="65" width="420" x="520" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="_QW3xlm4DVhmy50tPV-U-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;Grain: &lt;/b&gt;One row per date x geography&lt;/font&gt;" vertex="1">
+        <mxCell id="_QW3xlm4DVhmy50tPV-U-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;Grano: &lt;/b&gt;Una fila por fecha x geografía&lt;/font&gt;" vertex="1">
           <mxGeometry height="60" width="360" x="540" y="940" as="geometry" />
         </mxCell>
-        <mxCell id="C_M-IGqrTOKWTX92cQtm-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Atributos derivados en consulta:&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+return (derived)&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+volatility&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+max_drawdown&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+(derivado) sharpe_ratio&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+(derivado) sortino_ratio&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+real_return (derived)&lt;/div&gt;" vertex="1">
+        <mxCell id="C_M-IGqrTOKWTX92cQtm-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Métricas derivadas en consulta:&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+rentabilidad (derivada)&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+volatilidad&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+máxima caída acumulada&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+ratio de Sharpe (derivado)&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+ratio de Sortino (derivado)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;+rentabilidad real (derivada)&lt;/div&gt;" vertex="1">
           <mxGeometry height="230" width="310" x="1040" y="480" as="geometry" />
         </mxCell>
         <mxCell id="logical-key-legend" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Modelo lógico&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PK: clave primaria (subrayada)&lt;/div&gt;&lt;div&gt;FK: clave foránea&lt;/div&gt;&lt;div&gt;UK: clave alternativa única&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PK de cada hecho: combinación de sus FK.&lt;/div&gt;&lt;div&gt;Cada hecho referencia una fila de cada dimensión; una dimensión puede tener 0..N hechos.&lt;/div&gt;" vertex="1">
@@ -69,7 +69,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="Fisico MySQL 8.0" id="3WQI03deTqSHsbOsVGMc">
+  <diagram name="Físico MySQL 8.0" id="3WQI03deTqSHsbOsVGMc">
     <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1100" pageHeight="920" math="0" shadow="0">
       <root>
         <mxCell id="0" />
