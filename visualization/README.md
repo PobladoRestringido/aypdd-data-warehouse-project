@@ -44,9 +44,32 @@ observations; they do not establish that crises cause lower inflation.
 - `data/transformed_data/assets/fact_asset_performance.csv`
 - `data/transformed_data/macro/fact_macro_observations.csv`
 
-It uses monthly VIX to identify global-crisis periods and derives monthly asset
-returns from month-end prices. It exports `crisis_asset_performance.png`. This
-notebook is independent of the historical inflation cells.
+Its first code cell contains the complete analysis; the following cell is empty.
+It resamples US VIX to a monthly mean and defines global-crisis months as VIX
+at least 30. Asset prices are the last available close each month; simple returns
+are `price / previous_price - 1`. The crisis flag is aligned to the monthly return
+index. Assets need at least 24 observed returns, three crisis months and six calm
+months to enter the comparison.
+
+The exported `crisis_asset_performance.png` has three panels:
+
+- A VIX timeline with the threshold and shaded crisis episodes.
+- Median monthly returns in crisis and calm, sorted by crisis performance;
+  color indicates gain/loss and opacity distinguishes the two regimes.
+- A heat map of cumulative returns in each consecutive crisis episode, calculated
+  as `product(1 + monthly_return) - 1`. Empty cells mean no asset observations.
+
+The cell also prints the median comparison, positive-return proportions, sample
+sizes and episode returns. Bitcoin has the highest crisis median in this sample
+(7.37%), but only six crisis months; commodities have the lowest (-3.19%). Gold
+has a 2.89% crisis median and long Treasuries 1.22%. Outcomes vary by episode:
+in the 2008 episode SPY falls about 26.6% while gold gains about 17.7%.
+The current graph uses closing-price returns, not a separately calculated
+reinvested-dividend total-return series. These comparisons describe the available
+history; the notebooks do not change asset prices or remove ETL outliers.
+
+This notebook is independent of the historical inflation cells. It saves the
+PNG in the working directory and displays the figure.
 
 ## Running the notebooks
 

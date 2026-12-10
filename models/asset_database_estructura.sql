@@ -1,28 +1,7 @@
--- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
---
--- Host: localhost    Database: financial_dw
--- ------------------------------------------------------
--- Server version	8.0.46
+-- MySQL 8.0 structure. Select the target database before running.
+-- Existing tables and rows are preserved; use a new database for a clean test.
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!50503 SET NAMES utf8 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-
---
--- Table structure for table `dim_asset`
---
-
-DROP TABLE IF EXISTS `dim_asset`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `dim_asset` (
+CREATE TABLE IF NOT EXISTS `dim_asset` (
   `asset_key` int unsigned NOT NULL AUTO_INCREMENT,
   `asset_id` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
   `ticker` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -53,16 +32,8 @@ CREATE TABLE `dim_asset` (
   PRIMARY KEY (`asset_key`),
   UNIQUE KEY `uq_asset_id` (`asset_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Table structure for table `dim_date`
---
-
-DROP TABLE IF EXISTS `dim_date`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `dim_date` (
+CREATE TABLE IF NOT EXISTS `dim_date` (
   `date_key` int unsigned NOT NULL,
   `day` date NOT NULL,
   `week_day` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -72,16 +43,8 @@ CREATE TABLE `dim_date` (
   PRIMARY KEY (`date_key`),
   UNIQUE KEY `uq_day` (`day`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Table structure for table `dim_geography_of_analysis`
---
-
-DROP TABLE IF EXISTS `dim_geography_of_analysis`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `dim_geography_of_analysis` (
+CREATE TABLE IF NOT EXISTS `dim_geography_of_analysis` (
   `geography_key` int unsigned NOT NULL AUTO_INCREMENT,
   `geo_code` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
   `country` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -91,16 +54,8 @@ CREATE TABLE `dim_geography_of_analysis` (
   PRIMARY KEY (`geography_key`),
   UNIQUE KEY `uq_geo_code` (`geo_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Table structure for table `fact_asset_performace`
---
-
-DROP TABLE IF EXISTS `fact_asset_performace`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `fact_asset_performace` (
+CREATE TABLE IF NOT EXISTS `fact_asset_performace` (
   `date_key` int unsigned NOT NULL,
   `asset_key` int unsigned NOT NULL,
   `geography_key` int unsigned NOT NULL,
@@ -113,16 +68,8 @@ CREATE TABLE `fact_asset_performace` (
   CONSTRAINT `fk_2` FOREIGN KEY (`asset_key`) REFERENCES `dim_asset` (`asset_key`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `fk_3` FOREIGN KEY (`geography_key`) REFERENCES `dim_geography_of_analysis` (`geography_key`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Table structure for table `fact_macro_observations`
---
-
-DROP TABLE IF EXISTS `fact_macro_observations`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `fact_macro_observations` (
+CREATE TABLE IF NOT EXISTS `fact_macro_observations` (
   `date_key` int unsigned NOT NULL,
   `geography_key` int unsigned NOT NULL,
   `VIX_level` decimal(24,8) DEFAULT NULL,
@@ -135,14 +82,3 @@ CREATE TABLE `fact_macro_observations` (
   CONSTRAINT `fk_4` FOREIGN KEY (`date_key`) REFERENCES `dim_date` (`date_key`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `fk_5` FOREIGN KEY (`geography_key`) REFERENCES `dim_geography_of_analysis` (`geography_key`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
-
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-11-08 16:02:11

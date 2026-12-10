@@ -1,10 +1,12 @@
-\documentclass{article}
-% Formato ICML adaptado a la memoria de la asignatura.
+\documentclass[10pt,a4paper]{article}
+% Memoria a una columna, con portada e indice independientes.
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish,provide=*]{babel}
 \usepackage[table]{xcolor}
-\usepackage[accepted]{icml2026}
+\usepackage[margin=18mm,headheight=14pt]{geometry}
+\usepackage{mathptmx}
+\usepackage{fancyhdr}
 \usepackage{amsmath,amssymb,graphicx,booktabs}
 \usepackage{hyperref}
 \usepackage{textcomp}
@@ -21,7 +23,9 @@
  pdftitle={Diseño y construcción de un almacén de datos financiero},
  pdfsubject={Adquisición y Preparación de Datos},
  pdfauthor={Mohamed Arahouani Khallada; Pablo Reig Sánchez; Julio Alfonso de la Torre León; Jorge Izquierdo Baeza}}
-\icmltitlerunning{APD. Almacen de datos financiero}
+\fancyhf{}
+\fancyhead[C]{\small APD. Almacén de datos financiero}
+\fancyfoot[C]{\thepage}
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\dbltopfraction}{0.95}
 \renewcommand{\textfraction}{0.05}
@@ -29,13 +33,13 @@
 \renewcommand{\dblfloatpagefraction}{0.7}
 \setlength{\emergencystretch}{2em}
 \makeatletter
+\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
 \renewcommand{\fnum@figure}{Figura~\thefigure}
 \renewcommand{\fnum@table}{Tabla~\thetable}
-\AtBeginDocument{\global\icml@noticeprintedtrue}
 \makeatother
 \newcommand{\gh}[2]{\href{https://github.com/PobladoRestringido/aypdd-data-warehouse-project/blob/main/#1}{#2}}
 \newcommand{\ghdir}[2]{\href{https://github.com/PobladoRestringido/aypdd-data-warehouse-project/tree/main/#1}{#2}}
-\newcommand{\codigo}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\codigo}[1]{\texttt{\nolinkurl{#1}}}
 \newcommand{\garchivo}[1]{\gh{#1}{\nolinkurl{#1}}}
 \newcommand{\captura}[4]{%
  \IfFileExists{figuras/#1}
@@ -74,7 +78,6 @@ Jorge Izquierdo Baeza\par}
 \tableofcontents
 \clearpage
 \pagenumbering{arabic}
-\twocolumn
 \pagestyle{fancy}
 
 \section{Especificación del problema}
@@ -82,7 +85,17 @@ La temática del proyecto es la integración de datos financieros para estudiar 
 
 El lienzo del problema identifica como destinatarios (\emph{Who}) a estudiantes, docentes, divulgadores e inversores interesados en analizar series históricas. La necesidad (\emph{What}) es disponer de información homogénea, trazable y reutilizable para comparar rentabilidad y riesgo. El contexto (\emph{Where}) comprende mercados internacionales y economías con datos entre 1990 y octubre de 2026. El beneficio (\emph{Why}) es facilitar análisis sustentados en datos y hacer explícitas las decisiones de preparación que condicionan su interpretación.
 
-El objetivo principal es construir una base común de precios y contexto macroeconómico. Se plantean preguntas sobre la comparación de renta variable estadounidense y europea, la diversificación entre bonos y acciones, la protección frente a la inflación y el comportamiento durante las crisis. Como casos de uso, un usuario puede comparar SPY y VGK, estudiar qué activos conservaron mejor su valor en episodios de tensión o contrastar la inflación de los periodos de crisis y de calma. En esta entrega se desarrollan dos visualizaciones que responden a las dos últimas cuestiones; las demás preguntas orientan el diseño y no se presentan como análisis ya implementados.
+El objetivo principal es construir una base común de precios y contexto macroeconómico. Las preguntas que orientan el proyecto son:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\item ¿Qué clases de activo han ofrecido mayor rentabilidad y mejor relación rentabilidad/riesgo (ratios de Sharpe y Sortino)? ¿Cambia la respuesta según la región (EE. UU., Europa, Japón, emergentes, global) o el periodo analizado?
+\item ¿Qué activos se comportan mejor y peor en periodos de crisis?
+\item ¿Qué activos son más volátiles a corto (1--3 años), medio (3--10) y largo plazo (más de 10)?
+\item ¿Qué activos superan a la inflación (rentabilidad real positiva) en horizontes cortos y largos?
+\item ¿Las crisis suelen ir acompañadas de inflación elevada?
+\item ¿Cómo se correlacionan las clases de activo entre sí? ¿Se mantiene esa correlación en periodos de crisis?
+\end{enumerate}
+Como casos de uso, un usuario puede comparar SPY y VGK, estudiar qué activos conservaron mejor su valor en episodios de tensión o contrastar la inflación de los periodos de crisis y de calma. En esta entrega se desarrollan dos visualizaciones que responden a las preguntas 2 y 5; las demás preguntas orientan el diseño y no se presentan como análisis ya implementados.
 
 El cumplimiento se evalúa mediante cobertura, validez, detección de atípicos, reproducibilidad y correspondencia entre CSV y RDF. El resultado actual incluye 13 series de activos y 80.078 observaciones, además de cinco indicadores macroeconómicos de seis geografías, organizados en 15.637 filas. Se generan informes específicos de rechazos, duplicados y outliers. La prueba completa del 9 de diciembre reprodujo 153 CSV y archivos SQL y 38 diagramas de caja de los resultados de referencia. El alcance y las instrucciones se documentan en el \gh{README.md}{README general}, y las dos preguntas resueltas se desarrollan en el apartado~\ref{sec:visualizar}.
 
@@ -105,45 +118,47 @@ La selección evita utilizar varias fuentes para representar el mismo indicador 
 
 \section{Diseño e implementación del almacén de datos}
 \subsection{Diseño conceptual}
-El almacén sigue un esquema en constelación: dos tablas de hechos comparten las dimensiones fecha y geografía. La tabla de rendimiento representa el precio de cierre y el volumen negociado de un activo en una fecha. La dimensión activo permite identificar y comparar instrumentos con características diferentes.
+La figura~\ref{fig:conceptual} presenta el diseño conceptual del almacén, que sigue un esquema en constelación: dos tablas de hechos comparten las dimensiones fecha y geografía. La tabla de rendimiento representa el precio de cierre y el volumen negociado de un activo en una fecha. La dimensión activo permite identificar y comparar instrumentos con características diferentes.
 
 La tabla de observaciones macroeconómicas contiene inflación, tipo oficial, desempleo, PIB de cada economía en cada fecha, y VIX. El VIX es una referencia de estrés financiero del mercado estadounidense y no una medida independiente publicada para cada economía. La dimensión geográfica permite relacionar el contexto económico con el mercado de inversión de cada activo.
 
-El modelo conceptual se recoge en la figura~\ref{fig:conceptual}; su \gh{models/conceptual_star_diagram.xml}{archivo editable} conserva los conceptos y las relaciones. La geografía de inversión se separa del domicilio legal: por ejemplo, EWJ se vincula a Japón por su exposición, aunque cotice en USD.
+Su \gh{models/conceptual_star_diagram.xml}{archivo editable} conserva los conceptos y las relaciones. La geografía de inversión se separa del domicilio legal: por ejemplo, EWJ se vincula a Japón por su exposición, aunque cotice en USD.
 
-\begin{figure*}[tp]
+\begin{figure}[tp]
 \centering
-\includegraphics[width=\textwidth,height=0.57\textheight,keepaspectratio]{figuras/diagrama_conceptual.pdf}
+\includegraphics[width=\textwidth,height=0.50\textheight,keepaspectratio]{figuras/diagrama_conceptual.pdf}
 \caption{Modelo conceptual. El enlace al archivo editable permite ampliar los atributos y las relaciones.}
 \label{fig:conceptual}
-\end{figure*}
+\end{figure}
 
 \subsection{Diseño lógico}
-La granularidad del rendimiento es una fila por activo, fecha y geografía de inversión. Sus medidas son \codigo{close_price} y \codigo{trading_volume}. La granularidad macroeconómica es una fila por fecha y geografía, con columnas para \codigo{VIX_level}, \codigo{CPI_level}, \codigo{policy_rate}, \codigo{unemployment_level} y \codigo{GDP}. Una celda vacía indica que ese indicador no se observó en esa fecha.
+La figura~\ref{fig:logico} resume las tablas, las claves y las relaciones del diseño lógico. La granularidad del rendimiento es una fila por activo, fecha y geografía de inversión. Sus medidas son \codigo{close_price} y \codigo{trading_volume}. La granularidad macroeconómica es una fila por fecha y geografía, con columnas para \codigo{VIX_level}, \codigo{CPI_level}, \codigo{policy_rate}, \codigo{unemployment_level} y \codigo{GDP}. Una celda vacía indica que ese indicador no se observó en esa fecha.
 
 La dimensión fecha contiene el día, día de la semana, mes, trimestre y año, incluyendo fines de semana por la negociación continua de Bitcoin. La dimensión activo reúne ticker, clase y subclase, divisa, vehículo, creación, domicilio y exposiciones conocidas. La dimensión geográfica describe país, región, continente y nivel de desarrollo, junto con agrupaciones analíticas como Europa y Global.
 
 Se mantiene desnormalizada la jerarquía geográfica para reducir los cruces de tablas. Rentabilidad, volatilidad, drawdown, Sharpe, Sortino y rentabilidad real se consideran métricas derivadas: dependen del intervalo analizado y se calculan a partir de precios y de las series o parámetros adicionales que necesita cada medida. El VIX aparece en las dos tablas de hechos. En la de observaciones macro es un indicador que define los periodos de crisis.
 
-La figura~\ref{fig:logico} resume las tablas, las claves y las relaciones; el \gh{models/diagrama_logico.drawio}{documento de diagramas} incluye las vistas lógica y física.
+El \gh{models/diagrama_logico.drawio}{documento de diagramas} incluye las vistas lógica y física.
 
-\begin{figure*}[tp]
+\begin{figure}[tp]
 \centering
-\includegraphics[width=\textwidth,height=0.57\textheight,keepaspectratio]{figuras/diagrama_logico.pdf}
+\includegraphics[width=\textwidth,height=0.50\textheight,keepaspectratio]{figuras/diagrama_logico.pdf}
 \caption{Modelo lógico. Las claves ajenas relacionan los hechos con las dimensiones compartidas.}
 \label{fig:logico}
-\end{figure*}
+\end{figure}
 
 \subsection{Diseño físico e implementación}
-El diseño físico utiliza MySQL 8.0, tablas InnoDB y codificación utf8mb4. El \gh{models/asset_database_estructura.sql}{script de estructura} define columnas, restricciones, índices y relaciones; el \gh{models/diagrama_logico.mwb}{modelo de Workbench} se ha sincronizado con esas cinco tablas y sus 51 columnas. Las dimensiones de activo y geografía tienen claves sustitutas autoincrementales y conservan \codigo{asset_id} y \codigo{geo_code} como identificadores únicos. La fecha utiliza una clave legible con formato AAAAMMDD.
+Las tablas de la figura~\ref{fig:logico} se implementan en MySQL 8.0, con InnoDB y codificación utf8mb4. El \gh{models/asset_database_estructura.sql}{script de estructura} define columnas, restricciones, índices y relaciones; el \gh{models/diagrama_logico.mwb}{modelo de Workbench} se ha sincronizado con esas cinco tablas y sus 51 columnas. Las dimensiones de activo y geografía tienen claves sustitutas autoincrementales y conservan \codigo{asset_id} y \codigo{geo_code} como identificadores únicos. La fecha utiliza una clave legible con formato AAAAMMDD.
 
-Las claves primarias de los hechos son compuestas y sus componentes son también claves ajenas con la regla RESTRICT. Las medidas se definen como DECIMAL y los índices facilitan las búsquedas por dimensiones. Para una instalación nueva se crea y selecciona \codigo{financial_dw}, se ejecuta el script de estructura y después el SQL de carga de dimensiones. El primero elimina las tablas existentes, por lo que no se vuelve a ejecutar para recargar datos.
+Las claves primarias de los hechos son compuestas y sus componentes son también claves ajenas con la regla RESTRICT. Las medidas se definen como DECIMAL y los índices facilitan las búsquedas por dimensiones. El \gh{jobs/job_cargar_dw.kjb}{job de carga} crea la base y ejecuta el script de estructura con \codigo{CREATE TABLE IF NOT EXISTS}, conservando las tablas y filas que ya existen.
 
-La preparación de archivos está separada de su carga en MySQL. El ETL genera los datos de las dimensiones y el archivo de sentencias SQL, que se ejecuta después en Workbench. Las facts conservan sus identificadores naturales en CSV para que RDF y visualización puedan utilizarlas.
+Pentaho prepara los CSV y carga sus datos en MySQL. Las claves sustitutas se resuelven durante la carga; las facts conservan también sus identificadores naturales en los CSV para que RDF y visualización puedan utilizarlas.
 
 \section{ETL}
 \subsection{Organización y extracción}
-La preparación se implementa en Pentaho Data Integration. El \gh{jobs/job_etl.kjb}{job principal} ejecuta primero activos y después macros, y sus subjobs gestionan las dependencias entre transformaciones. \codigo{DATA_DIR} indica la raíz de datos y \codigo{PYTHON_EXECUTABLE} identifica el intérprete utilizado para gráficos o descarga de metadatos. Los parámetros evitan fijar rutas personales en cada transformación; los detalles de ejecución están en los \gh{jobs/README.md}{README de jobs} y \gh{transformations/README.md}{transformaciones}.
+La preparación se implementa en Pentaho Data Integration. El \gh{jobs/job_etl.kjb}{job principal} ejecuta activos, macros y la carga en MySQL; sus subjobs gestionan las dependencias entre transformaciones. \codigo{DATA_DIR} indica la raíz de datos y \codigo{PYTHON_EXECUTABLE} el intérprete utilizado para gráficos o descarga de metadatos. \codigo{DB_HOST}, \codigo{DB_PORT}, \codigo{DB_NAME}, \codigo{DB_USER} y \codigo{DB_PASSWORD} configuran la conexión, sin guardar contraseñas en el repositorio. Los detalles están en los \gh{jobs/README.md}{README de jobs} y \gh{transformations/README.md}{transformaciones}.
+
+La rama de activos se organiza mediante \gh{jobs/job_limpieza_assets.kjb}{el job de activos}, que prepara los catálogos y llama a \gh{jobs/clean_all_junk_rows_in_yfinance_data.kjb}{la limpieza de Yahoo} para extraer y ordenar las cotizaciones, calcular retornos y clasificar el VIX. Después, \gh{jobs/job_serie_asset.kjb}{el subjob de serie} prepara cada activo y sus informes de atípicos; la consolidación reúne sus hechos y se generan los boxplots. Así se mantiene una misma secuencia para las trece series, parametrizando rutas, identificador y geografía.
 
 La canalización macro utiliza cinco adaptadores: \gh{transformations/adapt_worldbank.ktr}{World Bank} transforma columnas anuales en filas; \gh{transformations/adapt_ocde_sdmx.ktr}{OCDE} selecciona la serie de inflación y construye fechas mensuales; \gh{transformations/adapt_bis.ktr}{BIS} extrae los códigos de país y periodo; \gh{transformations/adapt_fred.ktr}{FRED} prepara las series estadounidenses, y \gh{transformations/adapt_yfinance_close.ktr}{Yahoo} incorpora el cierre del VIX. Todos producen el formato común fecha, código de origen y valor.
 
@@ -162,9 +177,9 @@ El \gh{jobs/job_limpieza_assets.kjb}{job de activos} lee los activos y sus geogr
 
 El volumen de negociación se copia del campo Volume; no se calcula multiplicándolo por el precio. Los retornos diarios no se incluyen en la fact final, y marcar un retorno no elimina su fila de precio y volumen. \gh{transformations/asset_05_consolidar_fact.ktr}{La consolidación de activos} reúne y ordena las observaciones individuales en la \gh{data/transformed_data/assets/fact_asset_performance.csv}{fact de rendimiento}. Las capturas de la figura~\ref{fig:etl} permiten situar esta rama y la preparación de dimensiones dentro del flujo.
 
-\begin{figure*}[tp]
+\begin{figure}[tp]
 \centering
-\captura{captura_job_etl.png}{0.9\textwidth}{2.0cm}{Lienzo de Spoon: job principal}
+\includegraphics[width=0.96\textwidth,height=2.8cm,keepaspectratio]{figuras/flujo_etl_carga.pdf}
 \par\medskip
 \begin{minipage}{0.49\textwidth}\centering
 \captura{captura_asset_02.png}{\linewidth}{3.0cm}{Spoon: preparación de facts y retornos de activos}
@@ -172,9 +187,9 @@ El volumen de negociación se copia del campo Volume; no se calcula multiplicán
 \begin{minipage}{0.49\textwidth}\centering
 \captura{captura_dim_02.png}{\linewidth}{3.0cm}{Spoon: construcción de la dimensión activo}
 \end{minipage}
-\caption{Job principal y transformaciones relevantes de activos y dimensiones. Los archivos enlazados en el texto contienen sus pasos y parámetros.}
+\caption{Esquema del job principal con la carga MySQL y capturas de Spoon de las transformaciones de activos y dimensiones. Los archivos enlazados contienen sus pasos y parámetros.}
 \label{fig:etl}
-\end{figure*}
+\end{figure}
 
 \subsection{Construcción de dimensiones}
 Las dimensiones compartidas se preparan en Pentaho mediante \gh{jobs/job_dimensiones.kjb}{el job de dimensiones}. \gh{transformations/dim_01_catalogos.ktr}{La primera transformación} lee los catálogos de \ghdir{config}{configuración} y escribe geografías y asociaciones de inversión. \gh{transformations/dim_02_assets.ktr}{La segunda} combina los activos con los valores descargados de Wikidata mediante Stream lookup por identificador. Solo completa atributos vacíos, conservando los valores revisados. A partir del país de domicilio puede completar región, continente y nivel de desarrollo; esto no modifica la geografía de inversión.
@@ -193,7 +208,7 @@ Además del retorno diario, se crea una variable categórica de miedo mediante \
 
 El \gh{scripts/enrich_wikidata.py}{script de descarga} consulta las entidades y propiedades de \gh{config/wikidata_assets.json}{la configuración de Wikidata}. Guarda una copia JSON y un \gh{config/wikidata_snapshot.csv}{CSV con valores y procedencia}, que Pentaho integra en las dimensiones. La descarga disponible aporta cuatro valores para SPY, Bitcoin y GLD. Las ejecuciones normales reutilizan esa copia; no consultan Internet cada vez. El \gh{data/original_data/enrichment/wikidata_asset_metadata.csv}{informe de enriquecimiento} permite rastrear los valores conservados.
 
-Python se reserva para esa descarga y para los gráficos. La preparación de dimensiones, el calendario y su SQL se realizan mediante las transformaciones nativas descritas antes; ya no dependen de un generador Python de dimensiones.
+Python se reserva para esa descarga y para los gráficos. La preparación de dimensiones, el calendario y su SQL se realizan mediante las transformaciones nativas descritas antes.
 
 \subsection{Detección y tratamiento de atípicos}
 \gh{transformations/macro_04_marcar_outliers.ktr}{El detector compartido} calcula media, desviación típica y cuartiles por geografía e indicador. Marca una observación cuando $|z|>3$ o queda fuera de
@@ -208,7 +223,7 @@ Se detectaron 4.382 atípicos de activos y 589 macro. El \gh{scripts/diagrama_ca
 
 \begin{figure}[tp]
 \centering
-\includegraphics[width=\linewidth]{figuras/boxplot_spy.png}
+\includegraphics[width=0.90\linewidth]{figuras/boxplot_spy.png}
 \caption{Retornos diarios de SPY: caja, mediana, límites IQR y observaciones extremas. \gh{data/transformed_data/assets/boxplots/SPY_data_Daily_Return_boxplot.png}{Gráfico original}.}
 \label{fig:boxplot}
 \end{figure}
@@ -219,13 +234,30 @@ Se detectaron 4.382 atípicos de activos y 589 macro. El \gh{scripts/diagrama_ca
 La comprobación final verifica unicidad de claves, correspondencia con los catálogos y continuidad del calendario. La fact de activos no contiene precios ni volúmenes vacíos en la ejecución revisada.
 
 \subsection{Flujo de trabajo, reproducción y carga}
-El job principal prepara catálogos, limpia Yahoo, procesa cada activo, consolida su fact y genera los diagramas; después ejecuta los once subjobs macro, consolida los indicadores y crea sus gráficos. Las llamadas a dimensiones permiten disponer de los catálogos al principio y completar el calendario y el SQL a partir de las fechas resultantes. \gh{scripts/postprocess_data.py}{El auxiliar de posproceso} atiende únicamente descarga de metadatos o gráficos macro.
+El job principal prepara catálogos, limpia Yahoo, procesa cada activo, consolida su fact y genera los diagramas; después ejecuta los once subjobs macro, consolida los indicadores y crea sus gráficos. Las llamadas a dimensiones preparan los catálogos al principio y completan calendario y SQL a partir de las fechas resultantes. Finalmente, \gh{jobs/job_cargar_dw.kjb}{el job de carga} escribe las cinco tablas en MySQL. \codigo{LOAD_TO_DB=N} permite ejecutar solo la preparación de archivos.
 
-Para reproducir el resultado se proporcionan los originales y \gh{requirements.txt}{las dependencias}, se abre el job en Spoon y se indican las rutas absolutas de datos y Python. La prueba del 6 de diciembre comprobó la coincidencia byte a byte con una \href{https://github.com/PobladoRestringido/aypdd-data-warehouse-project/commit/8ebbba90e3883c8e1f4e3c4a4621c92b0954e579}{revisión de GitHub} de la fact macro, sus once series preparadas y once informes de atípicos, además de la fact de activos y el CSV de categorías del VIX. El 9 de diciembre se repitió el flujo en una carpeta nueva con 23 CSV de origen, sin copiar dimensiones ni resultados previos. Terminó con Success, sin errores ni avisos: los 153 archivos CSV y SQL y los 38 boxplots coincidieron byte a byte con las copias locales de referencia. No se sobrescribió la carpeta principal durante esa prueba.
+Dentro de este flujo, Python se utiliza para generar los boxplots con \gh{scripts/diagrama_caja.py}{Matplotlib} y descargar los metadatos de Wikidata con \gh{scripts/enrich_wikidata.py}{el auxiliar de descarga}. \gh{scripts/postprocess_data.py}{El auxiliar de posproceso} coordina la descarga o los gráficos macro. Estas tareas se delegan por la facilidad de consultar el servicio y dibujar gráficos reproducibles. Pentaho ejecuta las transformaciones de limpieza, retornos, validación, deduplicación, dimensiones y carga de datos, y sus jobs coordinan el proceso. Los scripts Python de RDF, validación de tripletas y visualización analítica se ejecutan por separado y se describen en los apartados siguientes.
 
-El archivo \gh{data/transformed_data/dimensions/load_dimensions.sql}{load\_dimensions.sql} contiene las sentencias SQL de inserción y actualización de las dimensiones, conservando sus claves sustitutas y sin reemplazar valores conocidos por nulos. El job genera ese archivo y la carga se realiza ejecutándolo en MySQL Workbench.
+Para reproducir el resultado se proporcionan los originales y \gh{requirements.txt}{las dependencias}, se abre el job en Spoon y se indican las rutas absolutas de datos y Python. La prueba del 6 de diciembre comprobó la coincidencia byte a byte con una \href{https://github.com/PobladoRestringido/aypdd-data-warehouse-project/commit/8ebbba90e3883c8e1f4e3c4a4621c92b0954e579}{revisión de GitHub} de la fact macro, sus once series preparadas y once informes de atípicos, además de la fact de activos y el CSV de categorías del VIX. El 9 de diciembre se repitió el flujo en una carpeta nueva con 23 CSV de origen, sin copiar dimensiones ni resultados previos. Terminó con Success, sin errores ni avisos: los 153 archivos CSV y SQL y los 38 boxplots coincidieron byte a byte con las copias locales de referencia.
 
-La carga de dimensiones se realizó manualmente en MySQL Workbench, ejecutando primero la estructura y después el SQL generado. Se entrega una \gh{models/financial_dw_completo.sql}{exportación de la estructura y los datos de las dimensiones} que crea y selecciona \codigo{financial_dw} y permite restaurar el resultado en otro equipo. Se comprobó que sus 13 activos, 9 geografías y 13.439 fechas coinciden con el archivo de carga y que las fechas forman un calendario continuo. Los datos preparados de las facts se entregan en CSV.
+El archivo \gh{data/transformed_data/dimensions/load_dimensions.sql}{load\_dimensions.sql} contiene las sentencias de inserción y actualización de las dimensiones, conservando sus claves sustitutas y sin reemplazar valores conocidos por nulos. Un paso SQL nativo del job ejecuta ese archivo después de crear la estructura. La carga ya no requiere ejecutar las sentencias manualmente en Workbench.
+
+Las transformaciones \gh{transformations/dw_01_cargar_fact_assets.ktr}{de carga de activos} y \gh{transformations/dw_02_cargar_fact_macro.ktr}{de carga macro} leen sus CSV y utilizan Database lookup para obtener \codigo{date_key}, \codigo{asset_key} y \codigo{geography_key} a partir de la fecha, \codigo{asset_id} y \codigo{geo_code}. La carga se detiene si falta una dimensión. Insert/Update busca la clave compuesta y crea o actualiza cada observación, por lo que repetir el job no duplica filas. Los outliers conservan sus valores y los indicadores macro ausentes se insertan como nulos.
+
+La \gh{transformations/dw_03_comprobar_carga.ktr}{comprobación final} consulta los recuentos de las cinco tablas y los guarda en \gh{data/transformed_data/dw/conteos_carga.csv}{un CSV de resultados}. Las claves ajenas de MySQL comprueban las relaciones durante la inserción. Se entrega además una \gh{models/financial_dw_completo.sql}{exportación restaurable} con la estructura y los datos cargados.
+
+La figura~\ref{fig:carga} muestra el job de carga ejecutado y los pasos nativos que resuelven las claves e insertan los hechos de activos; la transformación macro utiliza la misma lógica con fecha y geografía.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{figuras/captura_job_cargar_dw.png}
+\par\medskip
+\includegraphics[width=\linewidth]{figuras/captura_dw_01_assets.png}
+\caption{Capturas de Spoon: job de carga de las cinco tablas y transformación de carga de hechos de activos.}
+\label{fig:carga}
+\end{figure}
+
+El 10 de diciembre se comprobó también la carga nativa en una instancia MySQL aislada: el job completo terminó sin errores y cargó 13 activos, 9 geografías, 13.439 fechas, 80.078 hechos de activos y 15.637 macro. Se contrastaron todas las medidas con los CSV, respetando la precisión DECIMAL. Una segunda carga mantuvo los recuentos y las claves, sin duplicados. Las facts CSV conservaron su contenido byte a byte.
 
 \section{Transformación con Schema.org}
 \subsection{Análisis de los datos a transformar}
@@ -246,7 +278,7 @@ Los resultados son \gh{rdf/macro_observations.ttl}{el Turtle macro} y \gh{rdf/as
 \subsection{Enriquecimiento con Wikidata}
 El enriquecimiento se realiza en dos niveles. Primero, \codigo{sameAs} enlaza entidades con Wikidata: Estados Unidos, España, Japón, Canadá, China, zona euro y Europa, además de SPY y Bitcoin. Las agrupaciones Global y Emerging Global se mantienen como recursos propios del proyecto, sin atribuirles una entidad externa que no las represente.
 
-\textbf{2. Importación de datos nuevos: coordenadas.} Obtenemos las coordenadas de cada país mediante una consulta SPARQL en el Wikidata Query Service. La figura~\ref{fig:wikidata} muestra su resultado, que se conserva en \gh{rdf/wiki_coordenadas.csv}{el CSV de coordenadas}.
+El segundo nivel incorpora datos nuevos: obtenemos las coordenadas de cada país mediante una consulta SPARQL en el Wikidata Query Service. La figura~\ref{fig:wikidata} muestra su resultado, que se conserva en \gh{rdf/wiki_coordenadas.csv}{el CSV de coordenadas}.
 
 \begin{figure}[tp]
 \centering
@@ -262,7 +294,7 @@ La revisión distingue sintaxis, contenido y uso del vocabulario. Los \gh{rdf/va
 
 Para esta última se introducen las muestras JSON-LD en validator.schema.org. La muestra macro presenta cero errores y cero advertencias (figura~\ref{fig:schema-macro}). La muestra de activos presenta cero errores y dos advertencias (figura~\ref{fig:schema-assets}): \codigo{tickerSymbol} se utiliza en un \codigo{FinancialProduct} y \codigo{locationCreated} en una \codigo{Observation}, tipos que el validador no reconoce como compatibles con esas propiedades.
 
-\begin{figure*}[tp]
+\begin{figure}[tp]
 \centering
 \begin{minipage}{0.49\textwidth}\centering
 \captura{captura_schema_macro.png}{\linewidth}{3.5cm}{Resultado real de validator.schema.org: muestra macro}
@@ -274,7 +306,7 @@ Para esta última se introducen las muestras JSON-LD en validator.schema.org. La
 \caption{Validación de vocabulario de la muestra de activos.}
 \label{fig:schema-assets}
 \end{minipage}
-\end{figure*}
+\end{figure}
 
 \section{Visualización de resultados}
 \label{sec:visualizar}
@@ -289,22 +321,22 @@ En la clasificación local, la mediana es del $2{,}18\,\%$ en calma y del $0{,}9
 
 La clasificación global muestra una separación menor: la mediana pasa del $2{,}11\,\%$ al $1{,}50\,\%$, unos $-0{,}61$ puntos. La correlación entre VIX e inflación es aproximadamente $-0{,}10$, una asociación lineal negativa débil en este panel. Por tanto, el estrés financiero definido por el VIX no coincide sistemáticamente con inflación elevada en las economías analizadas. La diferencia respecto al criterio local también muestra que la respuesta depende de cómo se defina una crisis: VIX y PIB no describen el mismo fenómeno.
 
-\begin{figure*}[tp]
+\begin{figure}[tp]
 \centering
-\includegraphics[width=\textwidth,height=0.61\textheight,keepaspectratio]{figuras/inflacion_crisis.png}
+\includegraphics[width=\textwidth,height=0.50\textheight,keepaspectratio]{figuras/inflacion_crisis.png}
 \caption{Inflación durante crisis locales y globales: VIX mensual y distribuciones de inflación.}
 \label{fig:inflacion}
-\end{figure*}
+\end{figure}
 
 \subsection{¿Qué activos se comportan mejor durante las crisis?}
 El \gh{visualization/crisis_and_asset_performance.ipynb}{notebook de rendimiento} combina las facts de activos y macros. Selecciona el último cierre disponible de cada mes y calcula la variación porcentual respecto al mes anterior; después alinea esos rendimientos con el mismo umbral de VIX mensual para distinguir crisis y calma. Los retornos diarios del detector de outliers no se utilizan como rendimientos mensuales.
 
-\begin{figure*}[tp]
+\begin{figure}[tp]
 \centering
-\includegraphics[width=\textwidth,height=0.61\textheight,keepaspectratio]{figuras/rendimiento_activos_crisis.png}
+\includegraphics[width=\textwidth,height=0.50\textheight,keepaspectratio]{figuras/rendimiento_activos_crisis.png}
 \caption{Rendimiento mensual de los activos en crisis y calma y comparación entre episodios.}
 \label{fig:activos}
-\end{figure*}
+\end{figure}
 
 La figura~\ref{fig:activos} reúne tres lecturas complementarias. El primer panel sitúa los meses de estrés en la trayectoria del VIX. El segundo ordena los activos por su rendimiento mensual mediano durante las crisis y lo compara con la calma, representada por barras de menor intensidad. Se utiliza la mediana para reducir la influencia de unos pocos meses extremos. El tercero muestra el rendimiento acumulado de cada episodio, calculado multiplicando los factores mensuales $1+r_t$. El \gh{visualization/crisis_asset_performance.png}{gráfico original} permite ampliar valores y etiquetas.
 
@@ -323,7 +355,7 @@ El proyecto integra fuentes heterogéneas mediante un modelo compartido y un flu
 
 La prueba completa confirmó la reproducción de las facts, dimensiones, informes, SQL y diagramas. Las visualizaciones muestran que la relación entre crisis e inflación no es uniforme y que el comportamiento de los activos depende del periodo y de los episodios incluidos. La representación RDF facilita reutilizar las observaciones con identificadores comunes y enlaces externos.
 
-Las dimensiones cargadas se entregan en una exportación restaurable. Los archivos de datos, transformaciones, scripts y modelos enlazados en la memoria permiten reproducir la preparación y consultar los resultados del proyecto.
+La carga de dimensiones y facts queda integrada en Pentaho, con resolución de claves, actualización por clave compuesta y comprobación de recuentos. La exportación restaurable y los archivos, transformaciones, scripts y modelos enlazados permiten reproducir la preparación, la carga y la consulta de los resultados.
 
 % Vaciar las figuras antes de cerrar el recuento del contenido.
 \clearpage
@@ -335,12 +367,15 @@ Las dimensiones cargadas se entregan en una exportación restaurable. Los archiv
 \renewcommand{\thepage}{R-\arabic{page}}
 \section*{Referencias y evidencias del repositorio}
 \addcontentsline{toc}{section}{Referencias y evidencias del repositorio}
+\raggedright
+\small
 Todos los enlaces de archivos apuntan a la rama \codigo{main} del \href{https://github.com/PobladoRestringido/aypdd-data-warehouse-project}{repositorio GitHub}, donde se entregan el código, los modelos, los datos y las evidencias descritos. Los intermediarios reproducibles no sustituyen a los originales, al código ni a los resultados entregados.
 
 \subsection*{Documentación, requisitos y fuentes}
 \garchivo{README.md}; \garchivo{LICENSE}; \garchivo{requirements.txt}; \garchivo{data/README.md};
 \garchivo{config/README.md}; \garchivo{jobs/README.md}; \garchivo{transformations/README.md};
 \garchivo{scripts/README.md}; \garchivo{visualization/README.md};
+\garchivo{models/README.md}; \garchivo{rdf/README.md};
 \garchivo{download_yfinance_data.py}.
 Los originales se agrupan en \ghdir{data/original_data/yfinance_data}{Yahoo Finance},
 \ghdir{data/original_data/inflacion}{inflación},
@@ -375,6 +410,7 @@ El criterio de la memoria sigue el \href{https://moodle2026-27.ua.es/moodle/mod/
 
 \subsection*{Jobs y transformaciones}
 \garchivo{jobs/job_etl.kjb};
+\garchivo{jobs/job_cargar_dw.kjb};
 \garchivo{jobs/job_limpieza_assets.kjb};
 \garchivo{jobs/job_limpieza_macro.kjb};
 \garchivo{jobs/clean_all_junk_rows_in_yfinance_data.kjb};
@@ -408,6 +444,9 @@ El criterio de la memoria sigue el \href{https://moodle2026-27.ua.es/moodle/mod/
 \garchivo{transformations/dim_04_rango_fechas.ktr};
 \garchivo{transformations/dim_05_fecha.ktr};
 \garchivo{transformations/dim_06_sql.ktr};
+\garchivo{transformations/dw_01_cargar_fact_assets.ktr};
+\garchivo{transformations/dw_02_cargar_fact_macro.ktr};
+\garchivo{transformations/dw_03_comprobar_carga.ktr};
 \garchivo{transformations/postprocess_arguments.ktr};
 \garchivo{scripts/enrich_wikidata.py};
 \garchivo{scripts/postprocess_data.py};
@@ -421,6 +460,7 @@ El criterio de la memoria sigue el \href{https://moodle2026-27.ua.es/moodle/mod/
 \garchivo{data/original_data/dimensions/dim_date.csv};
 \garchivo{data/original_data/enrichment/wikidata_asset_metadata.csv};
 \garchivo{data/transformed_data/dimensions/load_dimensions.sql};
+\garchivo{data/transformed_data/dw/conteos_carga.csv};
 \garchivo{data/transformed_data/VIX_with_fear_bins.csv}.
 \ghdir{data/transformed_data/assets/informes}{Informes de outliers de activos};
 \ghdir{data/transformed_data/macro/informes}{informes macro};
