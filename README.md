@@ -38,6 +38,10 @@ foreign keys and inserts or updates both fact tables.
    The jobs also invoke the Python helpers, so no separate Python execution is
    needed for the normal workflow.
 
+Python is launched through a shared Java ProcessBuilder job on Windows, Linux
+and macOS. Set `PYTHON_EXECUTABLE` to the Python executable on the machine that
+runs Spoon (or a name on its PATH). No Windows command shell is hard-coded.
+
 Normal runs use the saved Wikidata data and do not require a Wikidata connection.
 To download metadata again, run [job_dimensiones.kjb](jobs/job_dimensiones.kjb)
 with `MODE=refresh-wikidata`.
@@ -46,7 +50,7 @@ To test separately, copy the required original sources into
 `data_prueba/original_data/` and set `DATA_DIR` to the absolute path of
 `data_prueba`. The jobs create their outputs there using the repository's config.
 You do not need to copy previous results or generated dimensions. See the
-[job instructions](jobs/README.md) for Windows settings and completion checks.
+[job instructions](jobs/README.md) for Windows, Linux and macOS settings and completion checks.
 
 See [the transformation README](transformations/README.md#check-the-results)
 for the expected outputs and checks after execution.

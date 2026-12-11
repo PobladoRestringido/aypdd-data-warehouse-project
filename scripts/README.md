@@ -1,7 +1,9 @@
 # Python helpers
 
 These scripts support the [Pentaho jobs](../jobs/README.md). During the normal
-ETL they run automatically through job Shell entries using `PYTHON_EXECUTABLE`.
+ETL they run automatically through `job_ejecutar_python.kjb` using
+`PYTHON_EXECUTABLE`. The shared launcher uses Java ProcessBuilder on Windows,
+Linux and macOS and selects a headless plotting backend.
 
 Python handles Wikidata requests and plotting. Pentaho transformations prepare
 the dimensions, calendar, investment mapping, enrichment report and load SQL,

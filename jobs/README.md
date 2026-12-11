@@ -68,11 +68,14 @@ of `data_prueba`; configuration still comes from the repository's `config/`.
 The jobs generate their working files and results automatically. Running again
 rewrites the configured output files, so deleting results first is unnecessary.
 
-The Python Shell entries currently use `C:/Windows/System32/cmd.exe`. Adjust
-this path in `job_dimensiones`, `job_limpieza_assets` and `job_limpieza_macro`
-if Windows is installed elsewhere. `${SystemRoot}` was not expanded by PDI
-in the tested setup. After editing job files externally, reopen them in Spoon
-before running to use the saved version.
+Python calls use [job_ejecutar_python.kjb](job_ejecutar_python.kjb), which
+launches the executable and its arguments through Java ProcessBuilder. No
+Windows command shell, batch file or Unix shell is required. Paths with spaces
+are passed as individual arguments; do not add quote characters to the parameter
+values in Spoon. File URIs are converted using Java's native path handling.
+The launcher writes Python output to the job log and fails on a nonzero exit
+code. It sets UTF-8 output and Matplotlib's Agg backend for headless plotting.
+After editing KJB/KTR files outside Spoon, reopen them before running.
 
 See [check the results](../transformations/README.md#check-the-results) for the
 expected row counts and output files for the supplied sources and catalogs.
@@ -83,6 +86,7 @@ These counts may change when the inputs change.
 | Job | Purpose |
 | --- | --- |
 | `job_etl.kjb` | Run assets, macros and optionally the MySQL load |
+| `job_ejecutar_python.kjb` | Shared Windows/Linux/macOS launcher; execute the command supplied by one result row and propagate failures |
 | `job_cargar_dw.kjb` | Create the target schema/tables if absent, load dimensions, resolve keys and insert/update both facts, then save table counts |
 | `job_limpieza_assets.kjb` | Prepare catalogs, clean Yahoo files, process each asset, consolidate facts and create asset box plots |
 | `clean_all_junk_rows_in_yfinance_data.kjb` | Remove Yahoo metadata rows, calculate daily returns and add VIX fear categories |
@@ -173,3 +177,40 @@ are not deleted automatically: use a new database for a comparison from zero.
 
 `LOAD_TO_DB=N` lets you prepare CSVs/plots without MySQL. The final main-job
 success then refers only to file preparation, not database loading.
+
+## Windows, Linux and macOS setup
+
+Use Pentaho Data Integration with a Java runtime supported by that PDI version
+(the project is tested with PDI 10.2 and Java 17). Install a PDI distribution
+matching your system and processor, particularly on Apple Silicon. Install
+Python 3.11 or later and run `python -m pip install -r requirements.txt` from
+the repository root; on Linux/macOS the command may be `python3` instead.
+A virtual environment is supported and avoids changing global packages.
+
+Set `PYTHON_EXECUTABLE` to that environment's executable, for example:
+
+| Platform | Example parameter value |
+| --- | --- |
+| Windows | `C:/path/to/venv/Scripts/python.exe` |
+| Linux | `/home/user/venv/bin/python` |
+| macOS | `/Users/user/venv/bin/python` |
+
+An executable name on PATH, such as `python` or `python3`, also works. This
+parameter is one executable, not a command containing flags. `DATA_DIR` is the
+absolute local path to the data root on that machine. Keep the repository's
+folder layout and filename capitalization. Normal ETL runs use saved Wikidata
+metadata and do not require Internet access; refreshing Wikidata does.
+
+For MySQL, copy Connector/J to that PDI installation's `lib/`, restart Spoon,
+and set the host, port, schema and credentials belonging to the professors'
+installation. These connection values are not portable credentials. Run
+`job_etl.kjb` with `LOAD_TO_DB=Y` to include loading. The same row-count checks
+and repeat-load instructions above apply on every supported platform.
+
+The complete file-preparation flow (`LOAD_TO_DB=N`) has been tested with PDI
+10.2 and Java 17 on Windows and Ubuntu under WSL. Both runs generated the same
+fact CSVs, three dimensions, dimension SQL and outlier reports byte for byte,
+and each produced 38 box plots. A deliberate Python exit code 7 was also
+checked to fail the parent job. MySQL loading uses the unchanged native PDI
+steps documented above. The launcher and path handling support macOS too,
+but no run on a Mac has been performed in this environment.

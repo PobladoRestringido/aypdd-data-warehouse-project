@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <job>
   <name>job_limpieza_macro</name>
   <description>Orquestador de la parte macro: ejecuta job_serie_macro una vez por serie (11 entradas, cada una con sus parametros) y consolida todas en fact_macro_observations.csv.</description>
@@ -1288,22 +1288,34 @@
     </entry>
     <entry>
       <name>generar_diagramas_macro</name>
-      <description>Generate grouped macro box plots only.</description>
-      <type>SHELL</type>
+      <description>Run Python through the shared cross-platform launcher.</description>
+      <type>JOB</type>
       <attributes />
-      <filename>C:/Windows/System32/cmd.exe</filename>
-      <work_directory />
-      <arg_from_previous>Y</arg_from_previous>
-      <exec_per_row>Y</exec_per_row>
+      <specification_method>filename</specification_method>
+      <job_object_id />
+      <filename>${Internal.Entry.Current.Directory}/job_ejecutar_python.kjb</filename>
+      <jobname />
+      <directory />
+      <arg_from_previous>N</arg_from_previous>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
       <set_logfile>N</set_logfile>
       <logfile />
-      <set_append_logfile>N</set_append_logfile>
       <logext />
       <add_date>N</add_date>
       <add_time>N</add_time>
-      <insertScript>N</insertScript>
-      <script />
       <loglevel>Basic</loglevel>
+      <slave_server_name />
+      <wait_until_finished>Y</wait_until_finished>
+      <follow_abort_remote>N</follow_abort_remote>
+      <expand_remote_job>N</expand_remote_job>
+      <create_parent_folder>N</create_parent_folder>
+      <pass_export>N</pass_export>
+      <run_configuration>Pentaho local</run_configuration>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+      </parameters>
+      <set_append_logfile>N</set_append_logfile>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>

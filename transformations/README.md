@@ -95,11 +95,14 @@ connection. The main job subsequently calls the native loading job.
 ## Calling Python
 
 `postprocess_arguments.ktr` builds one ordered row of arguments from
-`SCRIPT_PATH`, `DATA_DIR`, `MODE` and `PYTHON_EXECUTABLE`. The job's Shell
-entry uses that row to execute the [Python helper](../scripts/README.md) for
+`SCRIPT_PATH`, `DATA_DIR`, `MODE` and `PYTHON_EXECUTABLE`. The shared
+`job_ejecutar_python.kjb` uses that row to execute the [Python helper](../scripts/README.md) for
 Wikidata downloading or macro plotting. It does not prepare dimensions.
 `asset_06_boxplot_arguments.ktr` does the equivalent for asset box plots, using
-`INPUT_DIR`, `OUTPUT_DIR` and `ASSET_FILE`.
+`INPUT_DIR`, `OUTPUT_DIR` and `ASSET_FILE`. Paths are preserved for the current
+OS, and file URIs are converted with Java. The first field is the Python
+executable and each following field is one argument; no shell quoting or
+Windows `/D /C` flags are added.
 
 ## Optional standalone utilities
 
@@ -124,7 +127,7 @@ Open `jobs/job_etl.kjb` in Spoon. It runs assets, macros and the MySQL load
 in that order. Set `DATA_DIR` to the absolute path of the data root containing
 `original_data/`, and `PYTHON_EXECUTABLE` to your Python executable if its default
 value does not work. Python needs pandas and matplotlib. The
-[job README](../jobs/README.md) explains the Windows Shell settings and run checks.
+[job README](../jobs/README.md) explains cross-platform setup and run checks.
 
 All jobs are in `jobs/` and all transformations are in `transformations/`. The
 Python files in `scripts/` are called by the jobs; you do not have to run them

@@ -2,7 +2,7 @@
 <transformation>
   <info>
     <name>postprocess_arguments</name>
-    <description>Build Windows arguments for Wikidata downloading or macro plots.</description>
+    <description>Build Python arguments for Wikidata downloading or macro plots on any platform.</description>
     <extended_description /><trans_version /><trans_type>Normal</trans_type><trans_status>0</trans_status><directory>/</directory>
     <parameters><parameter><name>SCRIPT_PATH</name><default_value /><description>SCRIPT_PATH</description></parameter><parameter><name>DATA_DIR</name><default_value /><description>DATA_DIR</description></parameter><parameter><name>MODE</name><default_value>macro</default_value><description>MODE</description></parameter><parameter><name>PYTHON_EXECUTABLE</name><default_value>python</default_value><description>PYTHON_EXECUTABLE</description></parameter></parameters><size_rowset>10000</size_rowset><sleep_time_empty>50</sleep_time_empty><sleep_time_full>50</sleep_time_full><unique_connections>N</unique_connections><feedback_shown>Y</feedback_shown><feedback_size>50000</feedback_size><using_thread_priorities>Y</using_thread_priorities><capture_step_performance>N</capture_step_performance><step_performance_capturing_delay>1000</step_performance_capturing_delay><step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
     <created_user>-</created_user><created_date>2026/12/01 12:00:00.000</created_date><modified_user>-</modified_user><modified_date>2026/12/01 12:00:00.000</modified_date><is_key_private>N</is_key_private>
@@ -19,30 +19,21 @@
     <compatible>N</compatible><optimizationLevel>9</optimizationLevel>
     <jsScripts><jsScript><jsScript_type>0</jsScript_type><jsScript_name>Script 1</jsScript_name><jsScript_script>function local_path(value) {
   var text = String(value);
-  if (text.indexOf("file:///") == 0) {
-    text = text.substring(8);
-  } else if (text.indexOf("file:/") == 0) {
-    text = text.substring(6);
+  if (text.indexOf("file:") == 0) {
+    return String(new java.io.File(new java.net.URI(text.replace(/ /g, "%20"))).getPath());
   }
-  try {
-    text = decodeURIComponent(text);
-  } catch (error) {
-    // Keep the original value if it was not URI encoded.
-  }
-  return text.replace(/\//g, "\\");
+  return text;
 }
 
-var arg_cmd_d = "/D";
-var arg_cmd_c = "/C";
-var arg_python = getVariable("PYTHON_EXECUTABLE", "python");
+var arg_python = local_path(getVariable("PYTHON_EXECUTABLE", "python"));
 var arg_script = local_path(getVariable("SCRIPT_PATH", ""));
 var arg_mode = getVariable("MODE", "macro");
 var arg_data_dir = local_path(getVariable("DATA_DIR", ""));</jsScript_script></jsScript></jsScripts>
-    <fields><field><name>arg_cmd_d</name><rename>arg_cmd_d</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_cmd_c</name><rename>arg_cmd_c</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_python</name><rename>arg_python</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_script</name><rename>arg_script</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_mode</name><rename>arg_mode</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_data_dir</name><rename>arg_data_dir</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field></fields><attributes /><cluster_schema /><remotesteps><input /><output /></remotesteps><GUI><xloc>352</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+    <fields><field><name>arg_python</name><rename>arg_python</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_script</name><rename>arg_script</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_mode</name><rename>arg_mode</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field><field><name>arg_data_dir</name><rename>arg_data_dir</rename><type>String</type><length>-1</length><precision>-1</precision><replace>N</replace></field></fields><attributes /><cluster_schema /><remotesteps><input /><output /></remotesteps><GUI><xloc>352</xloc><yloc>160</yloc><draw>Y</draw></GUI>
   </step>
   <step>
     <name>seleccionar_argumentos</name><type>SelectValues</type><description>El orden de estos campos es el orden de los argumentos que recibe Python.</description><distribute>Y</distribute><custom_distribution /><copies>1</copies><partitioning><method>none</method><schema_name /></partitioning>
-    <fields><field><name>arg_cmd_d</name><rename>arg_cmd_d</rename><length>-2</length><precision>-2</precision></field><field><name>arg_cmd_c</name><rename>arg_cmd_c</rename><length>-2</length><precision>-2</precision></field><field><name>arg_python</name><rename>arg_python</rename><length>-2</length><precision>-2</precision></field><field><name>arg_script</name><rename>arg_script</rename><length>-2</length><precision>-2</precision></field><field><name>arg_mode</name><rename>arg_mode</rename><length>-2</length><precision>-2</precision></field><field><name>arg_data_dir</name><rename>arg_data_dir</rename><length>-2</length><precision>-2</precision></field><select_unspecified>N</select_unspecified></fields><attributes /><cluster_schema /><remotesteps><input /><output /></remotesteps><GUI><xloc>592</xloc><yloc>160</yloc><draw>Y</draw></GUI>
+    <fields><field><name>arg_python</name><rename>arg_python</rename><length>-2</length><precision>-2</precision></field><field><name>arg_script</name><rename>arg_script</rename><length>-2</length><precision>-2</precision></field><field><name>arg_mode</name><rename>arg_mode</rename><length>-2</length><precision>-2</precision></field><field><name>arg_data_dir</name><rename>arg_data_dir</rename><length>-2</length><precision>-2</precision></field><select_unspecified>N</select_unspecified></fields><attributes /><cluster_schema /><remotesteps><input /><output /></remotesteps><GUI><xloc>592</xloc><yloc>160</yloc><draw>Y</draw></GUI>
   </step>
   <step>
     <name>copiar_argumentos_al_job</name><type>RowsToResult</type><description /><distribute>Y</distribute><custom_distribution /><copies>1</copies><partitioning><method>none</method><schema_name /></partitioning><attributes /><cluster_schema /><remotesteps><input /><output /></remotesteps><GUI><xloc>832</xloc><yloc>160</yloc><draw>Y</draw></GUI>
