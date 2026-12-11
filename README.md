@@ -1,125 +1,61 @@
 # Financial Data Warehouse
 
-University project for preparing financial asset and macroeconomic time series
-with Pentaho Data Integration (PDI). The project also includes RDF/Schema.org
-exports and visualizations of financial crises.
+University project integrating financial asset prices and macroeconomic context
+with Pentaho Data Integration, MySQL, RDF/Schema.org and analytical visualizations.
 
-The ETL prepares asset prices and trading volumes, macroeconomic observations,
-shared dimensions, outlier reports and box plots. It also calculates daily returns,
-adds fear categories to the VIX and enriches available asset attributes with Wikidata.
+**Authors:** Mohamed Arahouani Khallada, Pablo Reig Sánchez,
+Julio Alfonso de la Torre León and Jorge Izquierdo Baeza.
 
-Pentaho transformations also prepare the shared dimensions, calendar and dimension
-load SQL. Python is reserved for downloading Wikidata metadata and drawing box plots.
-Pentaho also creates the MySQL schema when absent, loads dimensions, resolves
-foreign keys and inserts or updates both fact tables.
+## Questions
 
-## Run the ETL
+1. Which asset classes offer higher returns and better Sharpe/Sortino ratios, and how does this vary by region and period?
+2. Which assets perform best/worst in crises?
+3. Which assets are more volatile over short, medium and long horizons?
+4. Which assets beat inflation over short and long horizons?
+5. Do crises coincide with high inflation?
+6. How do asset correlations change between calm and crisis periods?
 
-1. Install Pentaho Data Integration and a Python environment with the dependencies
-   listed in [requirements.txt](requirements.txt).
-2. Start MySQL 8 and install MySQL Connector/J in Pentaho's `lib/` directory,
-   then restart Spoon. See [connection setup](jobs/README.md#mysql-connection).
-3. Keep the downloaded source CSVs under [data/original_data](data/original_data).
-   The required source names are listed in the [data README](data/README.md).
-4. Check the asset and geography catalogs in [config](config/README.md).
-5. Open [jobs/job_etl.kjb](jobs/job_etl.kjb) in Spoon.
-6. Set these parameters if their defaults do not match your installation:
+The report develops questions 2 and 5, implemented in the
+[visualization notebooks](visualization/README.md), separately from the ETL.
+The other questions guide the warehouse design.
 
-   | Parameter | Meaning |
-   | --- | --- |
-   | `DATA_DIR` | Absolute path to the data root containing `original_data/`; defaults to the repository's `data` directory |
-   | `PYTHON_EXECUTABLE` | Python command or absolute path to the Python executable |
-   | `LOAD_TO_DB` | `Y` loads MySQL after preparing CSVs; `N` prepares CSVs and plots only |
-   | `DB_HOST`, `DB_PORT` | MySQL address; defaults `localhost`, `3306` |
-   | `DB_NAME` | Target schema; default `financial_dw`. Use `financial_dw_prueba` for a separate test |
-   | `DB_USER`, `DB_PASSWORD` | Your MySQL credentials; do not save passwords in versioned files |
+[![Conceptual model](informe/figuras/diagrama_conceptual.png)](models/conceptual_star_diagram.xml)
 
-7. Run the job. It executes assets, macros and the MySQL load in that order.
-   The jobs also invoke the Python helpers, so no separate Python execution is
-   needed for the normal workflow.
+## Quick start
 
-Python is launched through a shared Java ProcessBuilder job on Windows, Linux
-and macOS. Set `PYTHON_EXECUTABLE` to the Python executable on the machine that
-runs Spoon (or a name on its PATH). No Windows command shell is hard-coded.
+1. Retrieve the data with Git LFS; install PDI/Java, Python dependencies and MySQL Connector/J.
+2. Open `jobs/job_etl.kjb`, configure the local data/Python paths and database connection, and run.
+3. Follow [instrucciones.md](instrucciones.md) for exact parameters, success checks, RDF and graph commands.
 
-Normal runs use the saved Wikidata data and do not require a Wikidata connection.
-To download metadata again, run [job_dimensiones.kjb](jobs/job_dimensiones.kjb)
-with `MODE=refresh-wikidata`.
+The launcher supports Windows, Linux and macOS. File preparation has been tested
+on Windows and Ubuntu; a native Mac run is not claimed. Normal ETL runs reuse
+saved Wikidata metadata. Outliers remain in the facts and are copied to reports.
+The supplied inputs produce 80,078 asset facts, 15,637 macro rows and three shared
+dimensions. Data licences and acquisition references are documented with the sources.
 
-To test separately, copy the required original sources into
-`data_prueba/original_data/` and set `DATA_DIR` to the absolute path of
-`data_prueba`. The jobs create their outputs there using the repository's config.
-You do not need to copy previous results or generated dimensions. See the
-[job instructions](jobs/README.md) for Windows, Linux and macOS settings and completion checks.
+Temporary ETL files and local execution logs are intentionally omitted from Git.
+Running `jobs/job_etl.kjb` regenerates the intermediate files and all ETL results
+from the supplied original data and `config/`: dimensions, facts, reports and
+box plots, plus MySQL loading when `LOAD_TO_DB=Y`. RDF and the analytical
+notebooks are run separately as described in the instructions.
 
-See [the transformation README](transformations/README.md#check-the-results)
-for the expected outputs and checks after execution.
-
-## Main results
-
-- `dim_asset.csv`, `dim_geography_of_analysis.csv` and `dim_date.csv`.
-- `fact_asset_performance.csv`: one observation per asset, date and investment geography.
-- `fact_macro_observations.csv`: one row per date and geography, with indicator columns.
-- Asset and macro outlier reports and box plots.
-- Macro validation rejection and duplicate reports.
-- `VIX_with_fear_bins.csv`: VIX data with Low, Medium or High Fear categories.
-- Asset enrichment report and SQL to load the dimensions.
-- Populated MySQL dimensions and fact tables, and `transformed_data/dw/conteos_carga.csv`.
-
-Outliers remain in the fact outputs with their original values. The ETL copies
-them to separate reports; it does not automatically cap or remove them.
-
-## Project components
+## Repository map
 
 | Location | Purpose |
 | --- | --- |
-| [config](config/README.md) | Input catalogs, investment geography and Wikidata settings |
-| [jobs](jobs/README.md) | Execution order and job parameters |
-| [transformations](transformations/README.md) | Extraction, preparation and validation steps |
-| [scripts](scripts/README.md) | Python helpers invoked by the jobs |
-| [data](data/README.md) | Source files and final results |
-| [models](models/README.md) | Conceptual/logical diagrams and MySQL schema |
-| [rdf](rdf/README.md) | Triplet generators, validators and Schema.org examples |
-| [visualization](visualization/README.md) | Crisis analysis notebooks and figures |
+| [data](data/README.md) | Source URLs, series codes, acquisition references, discarded inputs, units, coverage and results |
+| [config](config/README.md) | Reviewed catalogs, investment geography and Wikidata settings |
+| [jobs](jobs/README.md) | Workflow and job responsibilities |
+| [transformations](transformations/README.md) | Every transformation and its business rules |
+| [scripts](scripts/README.md) | Wikidata and box-plot helpers |
+| [models](models/README.md) | Warehouse diagrams, schema and populated SQL export |
+| [rdf](rdf/README.md) | Triplet generation and validation |
+| [visualization](visualization/README.md) | Two analytical notebooks and report charts |
+| [download_yfinance_data.py](download_yfinance_data.py) | Standalone Yahoo VT download example |
+| [informe](informe/informe_practica.pdf) | Report; LaTeX source and compilation ZIP alongside it |
 
-The RDF and analytical visualization scripts are separate from `job_etl.kjb`.
-[download_yfinance_data.py](download_yfinance_data.py) is a standalone Yahoo
-Finance download example: currently it downloads VT to `data/VT.csv`. It is not
-the batch acquisition step for all ETL inputs; the ETL reads the supplied source
-CSVs listed in the data README.
+## Licence
 
-## MySQL
-
-[job_cargar_dw.kjb](jobs/job_cargar_dw.kjb), called by the main job, creates
-missing tables using [the schema](models/asset_database_estructura.sql),
-executes Pentaho's generated `load_dimensions.sql`, and runs the two native
-fact-loading transformations. Database lookup steps resolve `date`, `asset_id`
-and `geo_code` to their database keys; Insert/update steps preserve the composite
-keys on repeat runs. Existing tables are not dropped. A different existing table
-layout must be brought into agreement with the schema before loading.
-
-CSV facts keep their natural identifiers for RDF and notebooks. SQL loading
-preserves null measurements and outliers. The final transformation saves the
-five table counts. With the supplied data these are 13 assets, 9 geographies,
-13,439 dates, 80,078 asset facts and 15,637 macro facts.
-
-[financial_dw_completo.sql](models/financial_dw_completo.sql) is a restorable
-export of the five populated tables. It is an alternative delivery artifact;
-normal preparation and loading run through Pentaho. See the
-[job README](jobs/README.md) for a complete test and rerun instructions.
-
-## Report
-
-The final [report](informe/informe_practica.pdf), its
-[LaTeX source](informe/informe_practica.tex) and figures are
-in [informe](informe/). The [ZIP](informe/informe_practica_latex.zip)
-contains the files needed to compile it on another computer or in Overleaf.
-The report uses a single-column article layout: 10 content pages, plus cover,
-index and references. Compile `informe_practica.tex` with pdfLaTeX twice to update
-the index and figure references.
-
-## License
-
-Original project code and documentation are licensed under the [MIT License](LICENSE).
-Third-party datasets, libraries and templates retain their original licenses
-and terms of use; the project license does not replace those conditions.
+Original code/documentation use the [MIT licence](LICENSE). Provider datasets keep
+their own terms, listed in [data](data/README.md#source-terms). The MIT licence does
+not grant new rights over Yahoo, FRED, BIS or other providers' data.

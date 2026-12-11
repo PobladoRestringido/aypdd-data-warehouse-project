@@ -8,10 +8,9 @@ They are run separately from `jobs/job_etl.kjb`.
 
 `crisis_and_inflation.ipynb` answers: **Do crisis periods come with higher inflation?**
 
-The **last cell is the final version**. It includes its own imports, data
-preparation and plotting code, so it can be run in a fresh kernel. Earlier cells
-and their outputs are retained as development history; they are not the current
-analysis and do not need to be executed. There is no `crisis_inflation.py` script.
+The last code cell is the final implementation and can run in a fresh kernel.
+Earlier cells are retained as development history; they are not required to
+reproduce the final figure.
 
 The final cell reads `data/transformed_data/macro/fact_macro_observations.csv` and:
 
@@ -28,8 +27,8 @@ The final cell reads `data/transformed_data/macro/fact_macro_observations.csv` a
   1.5-IQR whiskers; the timeline shades global-crisis months.
 
 The final chart uses a light background with blue for calm periods and red for
-crisis periods. The cell displays it and overwrites `crisis_inflation.png` at
-200 dpi. The PNG is the exported version of this final cell.
+crisis periods. The final cell displays it and overwrites `crisis_inflation.png` at
+200 dpi. The calculations of the existing final figure are preserved.
 
 With the current fact CSV, pooled median inflation is 2.18% in local calm periods
 versus 0.96% in local crises, and 2.11% in global calm periods versus 1.50% in
@@ -44,7 +43,7 @@ observations; they do not establish that crises cause lower inflation.
 - `data/transformed_data/assets/fact_asset_performance.csv`
 - `data/transformed_data/macro/fact_macro_observations.csv`
 
-Its first code cell contains the complete analysis; the following cell is empty.
+The first code cell contains the complete asset analysis.
 It resamples US VIX to a monthly mean and defines global-crisis months as VIX
 at least 30. Asset prices are the last available close each month; simple returns
 are `price / previous_price - 1`. The crisis flag is aligned to the monthly return
@@ -68,17 +67,10 @@ The current graph uses closing-price returns, not a separately calculated
 reinvested-dividend total-return series. These comparisons describe the available
 history; the notebooks do not change asset prices or remove ETL outliers.
 
-This notebook is independent of the historical inflation cells. It saves the
-PNG in the working directory and displays the figure.
-
 ## Running the notebooks
 
-Install Jupyter support together with `numpy`, `pandas` and `matplotlib`. Open
-the notebooks with `visualization/` as the working directory. For inflation,
-execute only the last cell; it also supports the repository root as the working
-directory. The asset notebook uses paths relative to `visualization/`.
-
-The notebooks read the main `data/` results. A job run into a test directory does
-not switch these inputs automatically. Change the input path explicitly when
-analyzing test results. No Internet connection or SQL database is needed to draw
-the charts from the existing fact CSVs.
+Open the notebooks with `visualization/` as their working directory. Run the
+last code cell for inflation and the first code cell for asset performance.
+They read the main `data/` facts and save the PNGs in `visualization/`.
+Commands and environment setup are in [instrucciones.md](../instrucciones.md).
+No SQL connection or Internet access is needed for these figures.
